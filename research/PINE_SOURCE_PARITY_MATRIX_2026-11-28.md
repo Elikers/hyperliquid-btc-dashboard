@@ -104,3 +104,8 @@ The private Library Pine v6 source was materialized again (64,246 bytes; SHA-256
 Rechecked the current Python mapping: Macro-Off uses seven factors and clamps a requested threshold of 8 to 7; session/weekend checks use the closed candle's bar-open timestamp and America/New_York; UTC-day HLC3 VWAP and UTC ADR are explicitly approximations; 15m confirmation selects the latest completed 15m candle at or before the higher-timeframe close. The forward ledger's first-open-after-observation fill is intentionally distinct from the Pine indicator's visual signal-close tracker.
 
 No independent contiguous TradingView Pine exports with all bars, factor booleans, scores, crossovers, gate reasons, ADR/ATR and zero-signal bars were available for 15m/30m/1h. The +0.2978 USDC screenshot stop difference remains unresolved. No source setting or calculation was tuned; full numerical parity remains unverified.
+
+
+## Source recheck — 2026-11-29 06:16 Asia/Manila
+
+The original Library Pine v6 source was re-materialized again during the 06:16 Manila QA run: 64,246 bytes; SHA-256 remains `00d41c3abfccb3747506185bf0515684b5d8cdaa4b85c4546384914e623f34de`. The explicit Macro-Off selection and its EMA9/21, 5/7, 15m RSI14, ADR14, ATR14×1.5 and 1R/2R/3R settings were rechecked against the source inputs and formulas. This confirms source identity and input mapping only; it adds no independent TradingView bar-by-bar reference data. VWAP/session anchoring, 15m `request.security` merging, DMI/ATR initialization, ADR daily boundaries and the +0.2978 USDC screenshot stop difference remain unresolved. No calculation or setting was tuned. Macro-On eight-factor research and the experimental Lab remain separate; numerical parity and profitability remain unverified.
