@@ -2,7 +2,19 @@
 
 **Repo:** https://github.com/Elikers/hyperliquid-btc-dashboard
 **Dashboard:** https://elikers.github.io/hyperliquid-btc-dashboard/
-**Last reviewed:** 2026-11-29 02:16 Asia/Manila
+**Last reviewed:** 2026-11-29 02:48 Asia/Manila
+
+## Fresh connected-GitHub QA snapshot — 2026-11-29 02:48 Asia/Manila (2026-11-28 18:48 UTC)
+
+- Current main: `f14d0c2536637e70af25971edc0ebc626ea1ad01`. Latest 100 Actions records: 393 total runs, 100 returned. The current main commit after capture #46174352936 is documentation-only relative to capture SHA `cce3217`; no source or workflow code changed.
+- Capture workflow: 63/63 `event=schedule` successes, 0 failures; 62 adjacent run-start gaps 41.68m min / 58.34m median / 88m max. Latest #46174352936 started 18:10:02Z; no newer capture run appears by 18:48Z. Do not call this 15m continuity or infer exact missed cron slots. The latest-100 count fell from 65 to 63 because two older runs rolled off the page after newer CI runs.
+- Latest capture #46174352936: all four ZIP CRCs and GitHub SHA-256 digests passed; inner forward/Lab/history digests recomputed and matched. Raw 15m/30m/1h bars 2600/1300/650, zero duplicates/internal gaps/misalignment/invalid OHLCV; 30m and 1h reconstruct exactly from 15m. Historical-only archive 96/48/24 is not forward evidence. Compact observation has no new EMA cross/candidate and is weekend-blocked.
+- Current latest-100 has two genuine scheduled daily audits, #45915791456 and #46086453006, both successful on pre-causal-fix SHA `24ca357`. Each has 23 records, 0 duplicates, no artifact truncation and 7 bps/side illustrative costs. Nov 27 has no candidates/trades; Nov 28 reports one noncausal 1h SHORT SL (15:00Z exit candle open precedes 15:40:23Z first observation), which must be discarded. Missing bars are 70/24/1; 24h coverage remains sparse (22/96–23/96 15m, 22/48 30m, 22/24 1h).
+- Corrected #46144647222 is **event=push**, not schedule: 24 records, 0 duplicates, missing bars 66/22/0, one 1h SHORT OPEN after 20 bars, zero resolved. First causal entry 16:00Z at 60,089 USDC; 7 bps/side illustrative only. The next 23:28Z scheduled audit is still future at this 18:48Z snapshot.
+- #44898036259 is the Nov 21 **push** smoke (two records, no candidates/trades, insufficient sample); #44897289838 is the first genuine **scheduled** capture. Neither establishes profitability. No capture or daily-audit failure appears in latest-100. Prior historical-backtest push #46147683092 failed on missing `Counter`; rerun #46147969896 passed.
+- Main safety #46176147827 passed **316 tests**; job log confirms count. Original Pine source re-materialized at 64,246 bytes and same SHA `00d41c3abfccb3747506185bf0515684b5d8cdaa4b85c4546384914e623f34de`. Macro-Off remains EMA9/21, 5/7 of seven, ADR14, ATR14×1.5, 1R/2R/3R. Numerical parity remains unverified (VWAP/session anchor, 15m `request.security` merge, DMI/ATR initialization, ADR daily boundaries and +0.2978 USDC stop mismatch); no independent contiguous 15m/30m/1h Pine exports including zero-signal bars exist.
+- No code change was justified. Preserve Macro-On eight-factor, Lab, Pages and original settings; keep Pine/Discord/automatic-trading/profitability flags false. No paid feeds, secrets, live alerts, wallet orders or automatic trading.
+
 
 ## Fresh connected-GitHub QA snapshot — 2026-11-29 02:16 Asia/Manila
 

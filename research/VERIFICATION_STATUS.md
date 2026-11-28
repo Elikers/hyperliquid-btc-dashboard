@@ -1,5 +1,15 @@
 # Signal-engine verification status
-Updated: 2026-11-29 02:16 Asia/Manila (fresh Actions/artifact audit at 2026-11-28 18:16 UTC)
+Updated: 2026-11-29 02:48 Asia/Manila (fresh Actions/artifact audit at 2026-11-28 18:48 UTC)
+
+## Fresh connected-GitHub verification — 2026-11-29 02:48 Asia/Manila
+
+- Current main `f14d0c2536637e70af25971edc0ebc626ea1ad01`; Actions latest-100 page has 393 total/100 returned. Compared with the capture's `cce3217a448c46bee83b77b753381716eadc8de8`, current main changes only documentation.
+- 63/63 capture runs in the page are completed `event=schedule` successes, 0 failures; 62 adjacent start gaps 41.68m minimum / 58.34m median / 88m maximum. Latest #46174352936 started 18:10:02Z; no newer capture run appears by 18:48Z. This is not continuous 15m coverage or exact missed-cron proof.
+- All four #46174352936 artifacts downloaded; ZIP CRC and GitHub SHA-256 matched. Inner forward/Lab/history hashes matched. Raw bars: 2600/1300/650; zero duplicates, internal gaps, misaligned opens or invalid OHLCV; 30m and 1h exactly reconstruct from 15m. Historical-only archive is 96/48/24, not forward evidence.
+- Two actual scheduled daily audits in latest-100: #45915791456 and #46086453006, both successful on pre-causal-fix SHA 24ca357; both JSON ZIPs verified. Each collected 23 records, zero duplicates and no truncation; internal missing bars 70/24/1. Nov 27 had no candidates/trades. Nov 28's reported 1h SHORT SL is noncausal (exit bar opened 15:00Z before first observation 15:40:23Z) and must be discarded. 24h observed coverage is sparse: 22–23/96 15m, 22/48 30m, 22/24 1h.
+- Corrected #46144647222 is a **push** smoke, not schedule: 24 records, zero duplicates, missing bars 66/22/0, one 1h SHORT OPEN after 20 bars, zero resolved; first causal entry 16:00Z at 60,089. The 7 bps/side fee/slippage is illustrative. No post-fix scheduled audit yet.
+- #44898036259 is a **push** daily-audit smoke with two source records; #44897289838 is the first **scheduled** capture. The former explicitly has insufficient sample for any profitability claim. No capture/daily-audit failures in latest-100. Historical push #46147683092's missing `Counter` was repaired and rerun #46147969896 succeeded.
+- Main safety #46176147827 passed 316 tests; log confirms `Ran 316 tests`. Original Pine Library file SHA and size unchanged. Macro-Off source mapping confirmed; independent numerical parity still blocked by absent contiguous 15m/30m/1h Pine exports with zero-signal bars. Outstanding VWAP, `request.security`, DMI/ATR, ADR boundary and ATR-stop discrepancy remain open. All source-verification/Discord/trading/profitability flags false.
 
 ## Fresh connected-GitHub verification — 2026-11-29 02:16 Asia/Manila
 
