@@ -1,4 +1,4 @@
-# Original Viprasol Pine v6 source-to-research parity matrix — 2026-11-28
+# Original Viprasol Pine v6 source-to-research parity matrix — 2026-11-29
 
 ## Provenance and scope
 
@@ -89,3 +89,10 @@ The macro symbol default is `CME_MINI:NQ1!`, but it is not required in Macro-Off
 - The current scheduled raw artifact [#46165868476](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46165868476) contains the 2026-11-20 14:15–14:30 UTC 15m candle with OHLC 61,893 / 62,150 / 61,837 / 62,077, matching the saved screenshot note. Recomputed Python Wilder ATR14 from that historical candle and the full available raw series is 273.068130152965; 1.5× risk is 409.602195229447. The screenshot stop 61,667.1 implies about 409.9 risk, retaining the +0.2978 USDC difference. Starting the RMA history 0, 1, 10, 50, 100, 200, 500 or 1,000 earlier bars before the target yields the same ATR to displayed precision; simple warmup-length truncation does not explain the mismatch.
 - A fresh Library search found the existing 15m comparison note only; no independent 30m/1h reference exports or contiguous zero-signal-inclusive per-bar factor exports were found. This remains a genuine evidence blocker. Do not tune ATR or claim parity from one 15m screenshot.
 - No strategy code or settings changed. Macro-Off remains EMA9/21, seven factors with 5/7, ADR14, ATR14×1.5 and 1R/2R/3R; Macro-On eight-factor and Lab remain separate. Numerical Pine parity and profitability remain unverified.
+
+
+## Source recheck — 2026-11-29 02:16 Asia/Manila
+
+The private Library source was re-materialized again and its 64,246-byte SHA-256 still matches `00d41c3abfccb3747506185bf0515684b5d8cdaa4b85c4546384914e623f34de`. Relevant source anchors were re-read: EMA 9/21 and bar-close input (45–50); Macro-Off is an explicit override of the source's Macro-On default and reduces the denominator to seven (65, 245–246); core `ta.vwap`, `ta.atr`, `ta.rsi`, 15m `request.security`, `ta.macd`, `ta.dmi` (208–216); technical factor formulas (257–280); daily ADR request/current-day range (307–324); crossover and final gates (468–481).
+
+The current main evaluator still intentionally uses UTC-day VWAP/ADR approximations and a conservative missing-ADR block. No independent TradingView exports with all closed bars, factor values and zero-signal bars for 15m/30m/1h were available in this audit. The existing +0.2978 USDC 15m stop difference remains unresolved; no ATR parameter was changed to fit the single screenshot. Macro-On and Lab remain separate. Numerical parity is still unverified.
