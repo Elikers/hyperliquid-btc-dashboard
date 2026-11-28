@@ -1,5 +1,5 @@
 # PROJECT_STATE — Hyperliquid BTC / Viprasol Research
-**Last reviewed:** 2026-11-29 02:16 (Asia/Manila; 2026-11-28 18:16 UTC)
+**Last reviewed:** 2026-11-29 02:48 (Asia/Manila; 2026-11-28 18:48 UTC)
 **Authoritative repository:** https://github.com/Elikers/hyperliquid-btc-dashboard
 **Public chart:** https://elikers.github.io/hyperliquid-btc-dashboard/
 **How to resume:** Read this file, [DECISIONS.md](DECISIONS.md), [HANDOFF.md](HANDOFF.md), then check current `main`, GitHub Actions runs and the relevant source files. GitHub is the technical source of truth; this document is a dated snapshot, not a substitute for current CI evidence.
