@@ -2,7 +2,17 @@
 
 **Repo:** https://github.com/Elikers/hyperliquid-btc-dashboard
 **Dashboard:** https://elikers.github.io/hyperliquid-btc-dashboard/
-**Last reviewed:** 2026-11-29 00:50 Asia/Manila
+**Last reviewed:** 2026-11-29 02:16 Asia/Manila
+
+## Fresh connected-GitHub QA snapshot — 2026-11-29 02:16 Asia/Manila
+
+- Main: `cce3217a448c46bee83b77b753381716eadc8de8`; latest-100 Actions page: 391 total, 100 returned.
+- Capture workflow: **65/65** `event=schedule` successes, 0 failures; run-start intervals 41.68m min / 58.60m median / 88m max. Latest [#46174352936](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46174352936) on current main at 18:10:02Z. Do not call this 15m continuity; all 64 adjacent gaps exceed 15m.
+- Downloaded latest capture artifacts #46174352936: all 4 ZIP CRCs and GitHub SHA-256 digests passed; inner forward, historical and Lab hashes passed. Raw bars 2,600/1,300/650; no duplicates/internal gaps/invalid OHLCV; all 30m/1h bars independently reconstruct from 15m. Historical-only archive 96/48/24 is not forward evidence.
+- Scheduled daily audits in latest-100: #45915791456 and #46086453006, both successful but pre-causal-fix SHA `24ca357`. #460864's 1h SHORT SL is noncausal (15:00Z exit-bar open precedes 15:40:23Z first observation); discard. Corrected #46144647222 is **push**, not schedule; one hypothetical 1h SHORT remains OPEN, zero resolved. Next daily schedule 23:28Z was still future at this snapshot.
+- Main safety CI #46168259712 passed 316 tests. Historical backtest push #46147683092 failed on missing `Counter`; rerun #46147969896 passed. No capture or daily-audit failures.
+- Original Pine source SHA reverified: `00d41c3abfccb3747506185bf0515684b5d8cdaa4b85c4546384914e623f34de` (64,246 bytes). Exact source mapping was rechecked; VWAP anchor, 15m `request.security` merge, DMI/ATR warmup and ADR day boundary still lack independent all-bars Pine exports. Do not claim parity.
+- Next: verify the first post-fix **scheduled** daily audit after 23:28Z; keep investigating capture gaps; obtain independent 15m/30m/1h Pine outputs including zero-signal bars. Preserve Macro-On, Lab, Pages and settings. No live alerts, orders or profitability claims.
 
 ## Mandatory bootstrap (do this instead of asking the user to repeat prior work)
 1. Use the connected GitHub integration to read `PROJECT_STATE.md`, `DECISIONS.md`, `HANDOFF.md` and `research/VERIFICATION_STATUS.md`. These are state snapshots, not proof that current CI is healthy.
