@@ -1,5 +1,14 @@
 # Signal-engine verification status
-Updated: 2026-11-29 00:50 Asia/Manila (fresh Actions/artifact audit at 2026-11-28 16:50 UTC)
+Updated: 2026-11-29 02:16 Asia/Manila (fresh Actions/artifact audit at 2026-11-28 18:16 UTC)
+
+## Fresh connected-GitHub verification — 2026-11-29 02:16 Asia/Manila
+
+- Main `cce3217a448c46bee83b77b753381716eadc8de8`; latest 100 Actions records contain 65/65 successful scheduled capture runs and 0 capture failures. Adjacent run-start gaps: 41.68m min, 58.60m median, 88m max. This is not 15m continuity or an exact missed-cron count.
+- Latest capture [#46174352936](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46174352936): all steps succeeded. Four artifact ZIP digests and CRCs passed; inner forward/history/Lab digests passed. Raw 15m/30m/1h counts 2600/1300/650, zero duplicates/internal gaps/invalid OHLCV; independently checked all 30m and 1h aggregation from 15m with zero mismatches.
+- Two genuine scheduled daily audits in latest-100: #45915791456 and #46086453006, both pre-causal-fix SHA 24ca357, both successful. Both artifacts contain 23 records and zero duplicate observations; missing bars 70/24/1. Nov 27: no candidates/trades. Nov 28 pre-fix: one reported 1h SHORT SL is noncausal (exit candle opened 15:00Z before first observation 15:40:23Z); discard. 7 bps per-side costs are illustrative.
+- Corrected #46144647222 remains a **push** smoke, not a scheduled audit; one 1h SHORT is OPEN, zero resolved. The next scheduled daily audit at 23:28Z had not occurred at 18:16Z. #44898036259 is still a two-record push smoke; #44897289838 is first scheduled capture.
+- Main safety CI #46168259712 passed 316 tests. Historical backtest push #46147683092 failed with `NameError: Counter not defined`; rerun #46147969896 passed. No capture or daily-audit failures in latest-100.
+- Original Pine source SHA reverified (64,246 bytes). Source line mapping reconfirmed: EMA/cross settings 45–50 and 468–481; Macro-Off factor count 245–246; indicators 208–216; seven factors 257–280; ADR 307–324. Python VWAP UTC anchor, lower-timeframe RSI merge, DMI/ATR initialization and ADR daily-boundary equivalence remain unverified. No independent contiguous Pine exports for all three timeframes, including zero-signal bars, are available. No strategy code changes justified; original-Pine, Discord, auto-trading and profitability flags remain false.
 
 ## Reality check
 
