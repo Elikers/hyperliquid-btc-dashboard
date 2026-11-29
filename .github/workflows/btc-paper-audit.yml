@@ -22,9 +22,9 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Verify research safety before API reads
@@ -41,7 +41,7 @@ jobs:
             --max-artifacts 250 \
             --out paper-output/daily_forward_audit.json
       - name: Upload read-only paper audit
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: btc-paper-audit-${{ github.run_id }}
           path: paper-output/daily_forward_audit.json
