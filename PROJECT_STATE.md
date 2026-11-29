@@ -1,7 +1,41 @@
 # PROJECT_STATE — Hyperliquid BTC / Viprasol Research
-**Last reviewed:** 2026-11-30 01:15:44 Asia/Manila (2026-11-29 17:15:44 UTC)
+**Last reviewed:** 2026-11-30 01:29:16 Asia/Manila (2026-11-29 17:29:16 UTC)
 **Authoritative repository:** https://github.com/Elikers/hyperliquid-btc-dashboard
 **Public chart:** https://elikers.github.io/hyperliquid-btc-dashboard/
+
+## Full scheduled daily-audit history clarification — 2026-11-30 01:29:16 Asia/Manila (2026-11-29 17:29:16 UTC)
+
+This expands the narrower latest-100-only daily-audit count in the snapshot below. The unfiltered latest-100 Actions page contains only the Nov 29 daily audit, but paginating the repository-wide `event=schedule` Actions results (all 234 scheduled runs, three pages) finds **8 genuine scheduled BTC paper research daily audits**, all completed successfully. No scheduled daily-audit failure was found. There is no `event=schedule` daily-audit run for **Nov 22**; the observed dates are Nov 21 and Nov 23–29. The workflow's configured cron is `28 23 * * *` UTC. Run creation/start times are not exact cron firing times.
+
+| Scheduled date UTC | Run | Source records | Duplicates | Missing closed bars 15m/30m/1h | Legacy trade rows |
+|---|---:|---:|---:|---:|---|
+| Nov 21 | [#44964265413](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44964265413) | 19 | 6 | 33/9/0 | 0 |
+| Nov 23 | [#45086242420](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/45086242420) | 29 | 7 | 66/20/0 | 0 |
+| Nov 24 | [#45294870463](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/45294870463) | 22 | 0 | 70/24/2 | 1 DATA_GAP |
+| Nov 25 | [#45515555131](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/45515555131) | 23 | 0 | 71/24/1 | 2 DATA_GAP |
+| Nov 26 | [#45726652713](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/45726652713) | 23 | 1 | 71/24/2 | 2 DATA_GAP + 1 OPEN |
+| Nov 27 | [#45915791456](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/45915791456) | 23 | 0 | 70/24/1 | 0 |
+| Nov 28 | [#46086453006](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46086453006) | 23 | 0 | 70/24/1 | 1 legacy SL |
+| Nov 29 | [#46204558396](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46204558396) | 27 | 3 | 67/21/0 | 0 |
+
+All eight `btc-paper-audit-*` ZIPs were downloaded, passed ZIP CRC tests, and their SHA-256 digests matched GitHub artifact metadata:
+
+| Run | Artifact ID | SHA-256 |
+|---|---:|---|
+| #44964265413 | 14729919613 | `6848eb0beb2acaa329072e976e9ec668c99298ffb0d7b839ec9a8b4c826c3230` |
+| #45086242420 | 14779148578 | `e92e0c627d4e344acd7f175da9acdb2920850a25b714296070847237c86213e1` |
+| #45294870463 | 14875024558 | `a9ef824d090a59bd898a4cf100f361484ad593556ab318e31a5dc625aaf15132` |
+| #45515555131 | 14975899439 | `7579f15eef6c1bed381b62e8ec6b746e18987df79ae9cc1444122ad89fa959d8` |
+| #45726652713 | 15074552333 | `cb03b641f8892dc6b786344ab37444072b24b568045b49918b60dc1e852b0aa6` |
+| #45915791456 | 15161958107 | `dd48e6c174e28aef8139be354023bb0fe4f17af05c0dc7f40dcd6fd0a58f3e0a` |
+| #46086453006 | 15239147281 | `99f7cb975e3eb298cabf9a530dd8cea9f7fddce960301abc7a174f398b9e05a2` |
+| #46204558396 | 15287296240 | `6748ee3a24b315723edc29812e58f806fbb5458eb1d7b5ea93298384fe9764f6` |
+
+**Causality correction:** the Nov 24/25 `DATA_GAP` rows are unresolved, not wins/losses. The Nov 26 1h `OPEN` row is also not a causal entry: it was first observed at 21:40:00Z, while its signal bar had closed at 20:59:59.999Z and the next hourly candle had already opened at 21:00Z. The Nov 28 1h SHORT `SL` is noncausal for the same reason: first observed at 15:40:23Z, while the exit candle had opened at 15:00Z. **Discard both legacy v1 rows as performance outcomes.** A separate push follow-up [#46144647222](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46144647222) used the first eligible 16:00Z open and remained OPEN after 20 observed bars; it is a push-triggered causal follow-up, not a scheduled audit and not a resolved outcome. The Nov 29 v2 `research_only_forward_paper_replay_v2_causal_open` report has 0 candidates, 0 open, 0 closed and 0 resolved trades. Thus the scheduled history has **no valid resolved causal trade outcome**.
+
+All eight artifacts use the illustrative **7 bps one-way-per-side** cost assumption, not measured fills. Across all eight, `originalViprasolVerified`, `discordEligible`, `automaticTrading`, `profitableStrategyVerified` and `profitabilityClaimAllowed` remain false. Sparse 15m/30m coverage and unresolved DATA_GAP/OPEN rows remain insufficient for profitability conclusions.
+
+At this follow-up, main is `88c3d623e4cd6a432a22eb913bbfa17cee2b23bc`. PR [#58](https://github.com/Elikers/hyperliquid-btc-dashboard/pull/58) merged the Nov 30 audit documentation to `5bb96927dd346184a3dcaa0910d0f6214a1c5d0d`; PR CI [#46289606443](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46289606443) and post-merge safety run [#46289683770](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46289683770) both passed **316 tests**. The only later main commit `88c3d623` changes the `PROJECT_STATE.md` review timestamp only; no research source or workflow code changed.
 
 ## Fresh connected-GitHub QA snapshot — 2026-11-30 01:15:44 Asia/Manila (2026-11-29 17:15:44 UTC)
 
