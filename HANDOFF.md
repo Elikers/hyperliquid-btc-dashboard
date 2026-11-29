@@ -2,7 +2,17 @@
 
 **Repo:** https://github.com/Elikers/hyperliquid-btc-dashboard
 **Dashboard:** https://elikers.github.io/hyperliquid-btc-dashboard/
-**Last reviewed:** 2026-11-29 07:21 Asia/Manila
+**Last reviewed:** 2026-11-29 08:13 Asia/Manila
+
+## Fresh connected-GitHub QA snapshot — 2026-11-29 08:13 Asia/Manila (2026-11-29 00:13 UTC)
+
+- Current `main`: [`ac64c8697fd4491bc49f49458e919385e271b8ec`](https://github.com/Elikers/hyperliquid-btc-dashboard/commit/ac64c8697fd4491bc49f49458e919385e271b8ec); latest-100 Actions page: 410 total runs. Current-main capture #46202929788 and first post-correction scheduled daily audit #46204558396 both succeeded and each ran compile checks plus 316 tests.
+- Latest genuine scheduled capture #46202929788: 54/54 scheduled captures in latest-100 succeeded, 0 failures; adjacent starts 41.15m min / 56.47m median / 88m max. The 24h daily audit measured 27 successful scheduled captures against 192 configured opportunities (14.1% run/opportunity volume ratio, not exact missed slots); 27/27 had compact evidence. Capture artifacts all passed ZIP CRC, GitHub SHA-256 and embedded-hash checks. Raw candles: 2,600/1,300/650 15m/30m/1h; no duplicates, internal gaps or invalid OHLCV; 1h has one leading archive-edge partial group when reconstructed from 15m.
+- **Post-fix scheduled confirmation is now present:** [#46204558396](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46204558396), event=schedule, current main, successful. Artifact 15287296240 passed ZIP CRC/SHA. v2 causal-open report: 27 records, 3 repeated observations deduplicated, internal missing 67/21/0; bounded coverage 27/96, 26/48, 23/24. No candidates and no trades (therefore no open/closed outcome). 7 bps/side remains illustrative, not measured. All verification/trading/profitability flags remain false. The 24h pilot is ready for evidence review, not a reliability pass.
+- Older scheduled audits #45915791456 and #46086453006 are pre-fix v1; the latter's reported SHORT SL is noncausal and discarded. Corrected #46144647222 was a **push** smoke only. Historical #44898036259 is also a two-record **push** smoke; #44897289838 is the first scheduled capture.
+- One unrelated historical-backtest push failed #46147683092 due missing `Counter`; rerun #46147969896 passed with 316 tests. No scheduled capture/daily-audit failure. Latest capture cadence remains roughly hourly despite eight configured cron opportunities/hour; GitHub run creation timestamps cannot prove exact missed slots.
+- Original Pine source rechecked: 64,246 bytes, SHA-256 `00d41c3abfccb3747506185bf0515684b5d8cdaa4b85c4546384914e623f34de`. Macro-Off remains EMA9/21, 5/7 of seven, 15m RSI14, ADR14, ATR14×1.5 and 1R/2R/3R. VWAP anchor, MTF RSI merge, DMI/ATR initialization, ADR daily boundaries and +0.2978 USDC stop discrepancy remain unverified. Macro-On eight-factor and experimental Lab remain separate; no settings changed.
+- Next: monitor capture continuity; use the first scheduled v2 artifact as the new causal-ledger baseline; obtain independent Pine exports for 15m/30m/1h. Do not infer profitability from zero trades or the historical two-record smoke. No paid feeds, secrets, live alerts, wallet orders or automatic trading.
 
 ## Fresh connected-GitHub QA snapshot — 2026-11-29 07:21 Asia/Manila (2026-11-28 23:21 UTC)
 
