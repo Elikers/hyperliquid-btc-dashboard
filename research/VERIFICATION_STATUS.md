@@ -1,5 +1,16 @@
 # Signal-engine verification status
-Updated: 2026-11-29 08:13 Asia/Manila (fresh Actions/artifact audit at 2026-11-29 00:13 UTC)
+Updated: 2026-11-29 09:09 Asia/Manila (fresh Actions/artifact audit at 2026-11-29 01:09 UTC)
+
+## Fresh connected-GitHub QA snapshot — 2026-11-29 09:09 Asia/Manila (2026-11-29 01:09 UTC)
+
+- Current main: `8d092524ffbbf1bcfb7032de71bf2f70fed11a49`; PR #41 is merged and documentation-only. Main safety CI #46205823956 passed 316 tests. Latest capture #46206479234 is a genuine `event=schedule` success on current main; its pre-sampling compile/test step passed 316 tests.
+- **Capture schedule:** latest-100 contains 51/51 completed scheduled capture successes, 0 failures and 0 non-completed runs. Adjacent run-start gaps: 41.15m min / 55.825m median / 88m max. The latest run began 00:27:37Z; no later run appeared by 01:09Z. Configured eight opportunities/hour still deliver roughly hourly. Exact missed cron slots are not verified.
+- **Capture artifact #46206479234:** all four ZIPs passed CRC and GitHub SHA-256 checks; compact/Lab/historical embedded hashes recomputed. Raw 15m/30m/1h bars: 2,600/1,300/650, no duplicates, internal gaps, misalignment or invalid OHLCV. 30m reconstruction 1,299/1,300; 1h 649/650; one leading archive-edge partial group in each higher timeframe, zero mismatches among complete groups. Historical-only 96/48/24 remains excluded from forward evidence.
+- **Latest Classic Macro-Off observation:** 15m raw SHORT crossover, 1/5 bull/bear score and blocked by session/weekend; 30m 3/3 and 1h 2/4 with no new crossover. No candidate. The generic Macro-On eight-factor output remains separately blocked by NQ1! provenance; Lab is separate.
+- **Daily audit artifacts:** #46086453006 is pre-fix scheduled v1 (23 records, 0 duplicates, missing 70/24/1); its 1h SHORT SL is noncausal and discarded. #46144647222 is corrected push-only (24 records, 0 duplicates, missing 66/22/0; one 1h SHORT OPEN after 20 bars; first causal entry 16:00Z at 60,089; 0 resolved). #46204558396 is the first corrected genuine scheduled v2 (27 records, 3 duplicates deduplicated, missing 67/21/0, 24h coverage 27/96, 26/48, 23/24; 0 candidates/trades). All three JSON ZIPs passed CRC and GitHub SHA-256. The 7 bps one-way-per-side cost is illustrative, not measured; all safety/profitability flags false.
+- Historical #44898036259 is a two-record **push** smoke with profitability explicitly disallowed; #44897289838 is the first genuine **scheduled** capture. Neither supports a performance claim. One unrelated historical-backtest push #46147683092 failed on missing `Counter`; rerun #46147969896 passed 316 tests. No scheduled capture or daily-audit failure.
+- Original Pine v6 source re-materialized: 64,246 bytes, SHA-256 `00d41c3abfccb3747506185bf0515684b5d8cdaa4b85c4546384914e623f34de`. Macro-Off source mapping remains EMA9/21 closed-bar, 5/7 of seven, ADR14, ATR14×1.5, 1R/2R/3R and BE after TP1. VWAP anchor, MTF RSI merge, DMI/ATR initialization, ADR day boundaries and +0.2978 USDC screenshot stop remain unresolved. Python missing-ADR fail-closed behavior and causal next-open ledger are deliberate differences, not parity proof.
+- No source-code fix justified. Preserve separate Macro-On eight-factor and Lab, `docs/`/Pages and original source settings. Profitability remains unproven; no paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
 
 ## Fresh connected-GitHub QA snapshot — 2026-11-29 08:13 Asia/Manila (2026-11-29 00:13 UTC)
 
