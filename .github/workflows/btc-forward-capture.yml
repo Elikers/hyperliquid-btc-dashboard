@@ -21,9 +21,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Verify research code before sampling
@@ -41,28 +41,28 @@ jobs:
       - name: Archive already-fetched historical candles (never forward signals)
         run: python -m research.historical_candle_archive
       - name: Upload historical-only candle recovery archive
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: btc-historical-candles-${{ github.run_id }}
           path: capture-output/historical_candles_only.json
           retention-days: 30
           if-no-files-found: error
       - name: Upload isolated 30-day liquidity Lab forward observations
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: btc-liquidity-forward-${{ github.run_id }}
           path: capture-output/liquidity_lab_forward_observation.json
           retention-days: 30
           if-no-files-found: error
       - name: Upload compact 30-day forward observations
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: btc-paper-evidence-${{ github.run_id }}
           path: capture-output/forward_observation.json
           retention-days: 30
           if-no-files-found: error
       - name: Upload research-only snapshots
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: btc-research-candles-${{ github.run_id }}
           path: capture-output/
