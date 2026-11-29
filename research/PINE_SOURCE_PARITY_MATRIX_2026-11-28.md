@@ -109,3 +109,11 @@ No independent contiguous TradingView Pine exports with all bars, factor boolean
 ## Source recheck — 2026-11-29 06:16 Asia/Manila
 
 The original Library Pine v6 source was re-materialized again during the 06:16 Manila QA run: 64,246 bytes; SHA-256 remains `00d41c3abfccb3747506185bf0515684b5d8cdaa4b85c4546384914e623f34de`. The explicit Macro-Off selection and its EMA9/21, 5/7, 15m RSI14, ADR14, ATR14×1.5 and 1R/2R/3R settings were rechecked against the source inputs and formulas. This confirms source identity and input mapping only; it adds no independent TradingView bar-by-bar reference data. VWAP/session anchoring, 15m `request.security` merging, DMI/ATR initialization, ADR daily boundaries and the +0.2978 USDC screenshot stop difference remain unresolved. No calculation or setting was tuned. Macro-On eight-factor research and the experimental Lab remain separate; numerical parity and profitability remain unverified.
+
+
+## Source identity and implementation recheck — 2026-11-29 08:13 Asia/Manila
+
+The private Library source `Pasted text(20261120-173911).txt` was re-materialized again: 64,246 bytes; SHA-256 remains `00d41c3abfccb3747506185bf0515684b5d8cdaa4b85c4546384914e623f34de`. Re-read the original inputs and formulas for EMA9/21 and closed-bar confirmation, confluence minimum 5, explicit Macro-Off override, 15m RSI14 confirmation, Europe/US sessions and weekend gate, ADR14/100% exhaustion, ATR14×1.5 and 1R/2R/3R with breakeven after TP1, plus the seven technical factor definitions and signal gates.
+
+Current main `ac64c8697fd4491bc49f49458e919385e271b8ec` still maps the requested Classic Macro-Off path through `classic_macro_off.py`, `classic_decision.py`, `factors.py`, `adr_gate.py` and `risk_ladder.py`. This recheck confirms source identity and input mapping only. It adds no independent TradingView per-bar values or zero-signal exports for 15m/30m/1h. VWAP anchor, lower-timeframe `request.security` merging, DMI/ATR initialization, ADR daily-session boundaries and the +0.2978 USDC screenshot stop difference remain unresolved. No calculation, parameter or source setting was changed; full numerical parity and profitability remain unverified.
+
