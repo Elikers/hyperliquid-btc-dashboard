@@ -3,6 +3,24 @@
 **Repo:** https://github.com/Elikers/hyperliquid-btc-dashboard
 **Dashboard:** https://elikers.github.io/hyperliquid-btc-dashboard/
 
+## Fresh connected-GitHub QA snapshot — 2026-11-30 03:23:06 Asia/Manila (2026-11-29 19:23:06 UTC)
+
+- Current base main: [`7343b43b0cc180710c4876a7698e346ec3b98027`](https://github.com/Elikers/hyperliquid-btc-dashboard/commit/7343b43b0cc180710c4876a7698e346ec3b98027). Main safety run [#46295644584](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46295644584) passed syntax, research safety/no-live-alert checks and **316 tests**.
+- Latest-100 Actions page: **100/481** runs; **33/33** genuine scheduled capture runs successful, no failures/incomplete. Capture start gaps **40.117/50.483/84.733 minutes** (min/median/max); latest [#46300587176](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46300587176) at **19:23:01Z** followed #46294645078 at **18:20:15Z** after **62m46s**. Full scheduled history: **206/206** capture runs successful and **8/8** daily audits successful. The 15-minute cron is still best-effort and actual capture remains irregular.
+- Latest capture #46300587176 completed **16/16** steps. All four artifacts passed downloaded ZIP CRC and SHA-256 checks against GitHub metadata. Candle counts are **2,600/1,300/650** (15m/30m/1h), with no duplicates, internal gaps or invalid OHLCV; 15m reconstruction matches **1,299** complete 30m and **649** complete 1h groups without mismatch. Latest Classic observation: 15m **6/7**, 30m **6/7**, 1h **7/7** bullish; no EMA crossover and all blocked by weekend/no-new-cross. ADR14 **3,129.8571 USDC**, used **91.314%**; no candidate.
+- Eight scheduled `btc-paper-audit-*` JSON artifacts were re-downloaded and all CRC/SHA checks passed. Daily audit schedule still has **no Nov 22 run**. Latest scheduled #46204558396: 27 records, 3 duplicates, unique bars 27/27/24, missing bars 67/21/0, 24h coverage 27/96, 26/48, 23/24, no candidates/open/closed/resolved trades. 7 bps one-way-per-side is illustrative, not measured execution. All authorization/profitability flags remain false.
+- Legacy Nov 26 OPEN and Nov 28 SL outcomes are noncausal and excluded; Nov 24/25 DATA_GAP entries are unresolved. The separate push causal follow-up #46144647222 remained OPEN after 20 bars and is not a scheduled audit.
+- Re-verified historical references: #44898036259 is **push** smoke (2 records, no trades); #44897289838 is the first genuine **schedule** capture. Both artifacts passed CRC/SHA. Two records/zero trades do not imply profitability.
+- Original Library Pine source re-materialized at **64,246 bytes**, SHA-256 `00d41c3abfccb3747506185bf0515684b5d8cdaa4b85c4546384914e623f34de`. Macro-Off parity remains incomplete: VWAP/session anchor, lower-TF `request.security` merge, DMI/ADX and ATR seed, ADR day boundaries and +0.2978 USDC stop discrepancy. Preserve original EMA9/21, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R settings; do not claim parity or profitability.
+- Macro-On eight-factor research and BTC-only Lab remain separate. No strategy source, workflow schedule, Pages code, or permissions changed. No paid feeds, secrets, live Discord alerts, wallet orders or auto-trading.
+
+### Immediate next steps
+
+1. Verify the next genuine daily scheduled audit at **2026-11-29 23:28 UTC / 2026-11-30 07:28 Manila**; keep push/manual runs separate.
+2. Continue monitoring real capture timestamps and candle continuity; do not infer exact missed cron slots from run starts.
+3. Obtain independent contiguous TradingView 15m/30m/1h exports, including zero-signal bars and factor values, before numerical Pine parity claims.
+4. Keep paper entries causal (first eligible bar open after observation), exclude pre-observation candles, and wait for resolved uninterrupted outcomes; do not treat zero trades as performance evidence.
+
 ## Fresh connected-GitHub QA snapshot — 2026-11-30 02:20:31 Asia/Manila (2026-11-29 18:20:31 UTC)
 
 - Read `PROJECT_STATE.md`, `DECISIONS.md`, `HANDOFF.md` and `research/VERIFICATION_STATUS.md` before live inspection. Main at this audit snapshot was [`d4727d34f37f56f5ed4a741e72302fb7b71bd713`](https://github.com/Elikers/hyperliquid-btc-dashboard/commit/d4727d34f37f56f5ed4a741e72302fb7b71bd713); that commit changes documentation only. Exact-main safety run [#46290530178](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46290530178) succeeded on `event=push`; its log confirms syntax, research-safety/no-live-alert checks and **316 tests passed**.
