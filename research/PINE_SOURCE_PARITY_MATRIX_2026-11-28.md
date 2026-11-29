@@ -117,3 +117,13 @@ The private Library source `Pasted text(20261120-173911).txt` was re-materialize
 
 Current main `ac64c8697fd4491bc49f49458e919385e271b8ec` still maps the requested Classic Macro-Off path through `classic_macro_off.py`, `classic_decision.py`, `factors.py`, `adr_gate.py` and `risk_ladder.py`. This recheck confirms source identity and input mapping only. It adds no independent TradingView per-bar values or zero-signal exports for 15m/30m/1h. VWAP anchor, lower-timeframe `request.security` merging, DMI/ATR initialization, ADR daily-session boundaries and the +0.2978 USDC screenshot stop difference remain unresolved. No calculation, parameter or source setting was changed; full numerical parity and profitability remain unverified.
 
+
+
+## Source recheck — 2026-11-29 09:09 Asia/Manila (2026-11-29 01:09 UTC)
+
+The private Library source `Pasted text(20261120-173911).txt` was materialized again from its original raw bytes: 64,246 bytes; SHA-256 remains `00d41c3abfccb3747506185bf0515684b5d8cdaa4b85c4546384914e623f34de`. Exact input/formula anchors were re-read: EMA9/21 and closed-bar confirmation (45–50); minimum score 5 and explicit Macro-Off override of the source's Macro-On default (52–56, 65, 245–246); seven technical factor definitions (257–280); 15m RSI14 `request.security` with `lookahead_off` (112–114, 213); Europe/US sessions and weekend filter (78–88, 293–301); completed-day ADR14 and 100% threshold (92–98, 307–324); ATR14×1.5, three 1R/2R/3R levels and breakeven after TP1 (100–108, 350–359, 378–399).
+
+Current main still maps the Classic Macro-Off research path through `classic_macro_off.py`, `classic_decision.py`, `factors.py`, `adr_gate.py` and `risk_ladder.py`. The latest 15m observation has a raw SHORT crossover at 5/7 but is blocked by the source-mapped session/weekend gates; 30m and 1h have no new crossover. This is not an eligible signal or performance sample.
+
+No independent contiguous TradingView exports with zero-signal bars and all seven factor values for 15m/30m/1h were found. VWAP anchor, lower-timeframe RSI merge, DMI/ATR initialization, daily ADR boundary and the +0.2978 USDC stop difference remain unresolved. The Python missing-ADR fail-closed gate and causal next-open ledger remain explicitly documented safety/model differences. No parameter, calculation, source setting or strategy code was changed; full numerical parity and profitability remain unverified.
+
