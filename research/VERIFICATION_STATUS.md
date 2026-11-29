@@ -1,5 +1,33 @@
 # Signal-engine verification status
-Updated: 2026-11-29 15:46:12 Asia/Manila (2026-11-29 07:46:12 UTC)
+Updated: 2026-11-29 16:34:05 Asia/Manila (2026-11-29 08:34:05 UTC)
+
+## Fresh connected-GitHub QA snapshot — 2026-11-29 16:34:05 Asia/Manila (2026-11-29 08:34:05 UTC)
+
+### Capture and CI
+
+- Audit-base `main`: [`f025e42f07616663e93c316b6a85d014a3a89e1a`](https://github.com/Elikers/hyperliquid-btc-dashboard/commit/f025e42f07616663e93c316b6a85d014a3a89e1a). Actions endpoint: latest 100 of 446 runs.
+- Genuine scheduled capture [#46240249656](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46240249656) succeeded at 07:56:18Z. Latest-100: 33 scheduled capture successes, 0 failures/incomplete; min/median/max adjacent starts 41.15/53.133/84.733 minutes. Last adjacent gap was 76m12s (#46234508672 → #46240249656); at snapshot the latest was 37m47s old. Eight cron opportunities/hour remain best-effort, not guaranteed.
+- Main safety [#46239664334](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46239664334) passed syntax, research gate and **316 tests**. All latest capture job steps succeeded.
+- Four capture artifacts passed ZIP CRC, GitHub SHA-256 and embedded hash verification: 15301418574 `df49b7dca065be8065bffe034a06357d7a1b0197346342e6af36a85ab0cca0e6`; 15301393667 `abe77e9eb9e47cd420cf53ee41728ac5918a114f764ef5fa532f52ac5692fdc3`; 15301198993 `4d41e2f1d3d54ab6041ecdd6c5aff077b26b77b13ef5c1b5b02384ac563dd5d5`; 15301114115 `41e055f55f35f39363bb4613bcf9d0b9b93cbd297374dfeb90c96c24abc19074`.
+- Candle validation: 2,600/1,300/650 closed bars for 15m/30m/1h; zero duplicates, internal gaps, misalignment or invalid OHLCV. Independent 15m aggregation: 1,299 complete 30m and 649 complete 1h groups; zero OHLCV mismatches, one leading partial archive-edge group per higher timeframe. Historical-only 96/48/24 candles are not forward evidence.
+- Classic Macro-Off at 07:56:24.196Z: scores 15m 5/0, 30m 5/0, 1h 4/2; no EMA crossover or candidate; off-hours/weekend/no-new-cross blockers. ADR14 3,129.8571 USDC, used 16.486%/15.624%/15.624%. Macro-On eight-factor remains blocked by NQ1 provenance; BTC-only Lab remains separate.
+
+### Daily paper audit
+
+- Latest-100 contains scheduled corrected-v2 [#46204558396](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46204558396) plus push runs #46144647222 and #46232902910. No scheduled daily-audit failure; next configured schedule 2026-11-29 23:28Z / 2026-11-30 07:28 Manila.
+- Scheduled artifact 15287296240 passed CRC and SHA-256 `6748ee3a24b315723edc29812e58f806fbb5458eb1d7b5ea93298384fe9764f6`. It has 27 source records, 3 duplicates, unique bars 27/27/24, internal missing 67/21/0, bounded coverage 27/96, 26/48, 23/24; zero candidates/open/closed/resolved outcomes. Cost hypothesis is 7 bps one-way per side, not measured execution. `hasEnoughSamplesForProfitClaim=false`; all source-verification, Discord, auto-trading and profitability flags false. Schedule report: 27/192 (14.0625% run/opportunity ratio), largest gap 84.45m, exact missed slots not verified.
+- Scheduled pre-fix v1 #46086453006 artifact 15239147281: 23 records, 0 duplicates, missing 70/24/1; its 1h SHORT SL is noncausal because exit candle opened before first observation. Discard. Corrected push #46144647222 artifact 15263132504: 24 records, 0 duplicates, missing 66/22/0; one causal 1h SHORT remains OPEN after 20 forward bars (entry 60,089 USDC, risk 813.594 USDC), no resolved outcome. Push #46232902910 artifact 15298174573: 27 records, 3 duplicates, missing 66/20/0, zero candidates/trades.
+- November 21 #44898036259 is a **push** smoke with two records and insufficient performance evidence; #44897289838 is the first genuine **scheduled** capture. Never classify push as scheduled or infer profitability from zero trades.
+- All inspected daily audit ZIPs passed CRC and GitHub SHA-256 checks. No artifact errors/failures fields were reported.
+
+### Original Pine parity and safety
+
+- Original private Library Pine v6 source re-materialized: 64,246 bytes, SHA-256 `00d41c3abfccb3747506185bf0515684b5d8cdaa4b85c4546384914e623f34de`. Confirmed EMA9/21 closed-bar crossover; Macro-Off explicit override; seven technical factors/5-of-7; 15m RSI14 confirmation; ADR14/100%; ATR14×1.5; 1R/2R/3R; breakeven after TP1.
+- Remaining parity blockers: TradingView VWAP/session anchor, lower-timeframe `request.security` RSI merge, DMI/ADX and ATR initialization, ADR daily boundary, and the +0.2978 USDC 15m screenshot stop difference. No independent contiguous TradingView full-bar exports for 15m/30m/1h including zero-signal bars. Numerical parity and profitability remain unverified.
+- Only latest-100 failure is unrelated historical-backtest push #46147683092 (missing Python `Counter`); repair #46147969896 passed. No scheduled capture or daily-audit failure.
+- No code/strategy change justified. Preserve Macro-On eight-factor, separate BTC-only Lab, working Pages chart, source settings and research-only gates. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
+
+
 
 ## Fresh connected-GitHub QA snapshot — 2026-11-29 15:26:56 Asia/Manila (2026-11-29 07:26:56 UTC)
 
