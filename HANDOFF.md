@@ -2,7 +2,20 @@
 
 **Repo:** https://github.com/Elikers/hyperliquid-btc-dashboard
 **Dashboard:** https://elikers.github.io/hyperliquid-btc-dashboard/
-**Last reviewed:** 2026-11-29 16:34:05 Asia/Manila (2026-11-29 08:34:05 UTC)
+**Last reviewed:** 2026-11-29 18:22:58 Asia/Manila (2026-11-29 10:22:58 UTC)
+
+## Fresh connected-GitHub QA snapshot — 2026-11-29 18:22:58 Asia/Manila (2026-11-29 10:22:58 UTC)
+
+- Resume from main [`520ea74f39f620b0e219e12736171340f37cf32a`](https://github.com/Elikers/hyperliquid-btc-dashboard/commit/520ea74f39f620b0e219e12736171340f37cf32a), PR #51's documentation-only merge. Actions API: latest 100 of 450 runs. All four project documents were read first.
+- Latest scheduled capture [#46248502935](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46248502935) succeeded on current main at 09:39:45Z. Latest-100: 32/32 scheduled capture successes, 0 failures/incomplete; adjacent starts 41.15/50.533/84.733 minutes min/median/max; latest gap 55m38s; latest was 43m13s old at snapshot. One extra successful capture was push-triggered and excluded. Eight cron opportunities/hour still yield irregular starts.
+- All four capture artifacts (15305260803, 15304873808, 15304734098, 15304594515) passed ZIP CRC, GitHub SHA-256 and embedded hash checks. Raw bars 2,600/1,300/650, no duplicates/internal gaps/invalid OHLCV; 1,300/1,300 complete 30m and 649/649 complete 1h reconstruction, one leading partial 1h edge. Historical-only 96/48/24 remains excluded.
+- Main safety [#46243842963](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46243842963) passed **316 tests** on exact main SHA. Latest capture all 16 steps passed.
+- Latest genuine scheduled daily audit remains [#46204558396](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46204558396), artifact 15287296240. It has 27 records, 3 duplicates, unique 27/27/24, missing 67/21/0, 24h coverage 27/96, 26/48, 23/24, zero candidates/open/closed/resolved trades, 7 bps illustrative one-way cost, all authorization/profitability flags false. It started 00:03:43Z, about 35m43s after the configured 23:28Z schedule. Next daily schedule is 23:28Z Nov29. Two other latest-100 audit runs are push-only (#46144647222 and #46232902910).
+- Historical #44898036259 is a **push** smoke (two records, zero trades, not performance evidence); #44897289838 is first genuine **scheduled** capture. Both artifact ZIPs passed CRC and GitHub SHA-256. Do not merge push and schedule evidence.
+- Only latest-100 failure is historical-backtest push #46147683092 (missing `Counter`); repair #46147969896 succeeded. No scheduled capture or daily-audit failure.
+- Original Pine source identity verified: 64,246 bytes, SHA-256 `00d41c3abfccb3747506185bf0515684b5d8cdaa4b85c4546384914e623f34de`. Macro-Off mapping: EMA9/21 closed-bar, 7 factors/5-of-7, ADR14/100%, ATR14×1.5, 1R/2R/3R, breakeven after TP1. Numerical parity remains unverified; unresolved VWAP/session anchor, lower-TF RSI merge, DMI/ATR warmup, ADR day boundary, +0.2978 USDC stop difference; no complete all-timeframe TradingView exports.
+- Preserve separate Macro-On eight-factor and BTC-only Lab, public `docs/` Pages chart and source settings. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading; no profitability claim.
+
 
 ## Fresh connected-GitHub QA snapshot — 2026-11-29 16:34:05 Asia/Manila (2026-11-29 08:34:05 UTC)
 
