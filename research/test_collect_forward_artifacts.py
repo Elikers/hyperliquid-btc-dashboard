@@ -90,12 +90,15 @@ class CollectTests(unittest.TestCase):
         items=[metadata(1,10),metadata(2,20,branch="test"),
                metadata(3,30,expired=True),metadata(4,40,name="btc-research-candles-40"),
                metadata(5,50,created="2026-11-18T11:03:00Z")]
-        picked=select_artifacts(items,after=NOW.replace(hour=10))
+        picked=select_artifacts(items,after=NOW.replace(hour=10),
+                                successful_scheduled_run_ids={10})
         self.assertEqual([x["id"] for x in picked],[1])
 
     def test_reject_artifact_run_name_mismatch(self):
-        self.assertEqual(select_artifacts([metadata(1,10,name="btc-paper-evidence-11")],
-                         after=NOW.replace(hour=10)),[])
+        self.assertEqual(select_artifacts(
+            [metadata(1,10,name="btc-paper-evidence-11")],
+            after=NOW.replace(hour=10),
+            successful_scheduled_run_ids={10}),[])
 
     def test_archive_decode(self):
         self.assertEqual(decode_paper_archive(zipped(observation()))["model"],
@@ -105,26 +108,42 @@ class CollectTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"ZIP members"):
             decode_paper_archive(zipped(observation(),extra=True))
 
-    def test_collect_once_with_fake_api(self):
-        docs=[metadata(41,4100)]
+    def test_collect_once_uses_only_successful_scheduled_capture_artifacts(self):
+        docs=[metadata(41,4100),metadata(42,4200),metadata(43,4300)]
         record=observation()
+        runs=[
+            {"id":4100,"name":"Capture BTC research candles","event":"schedule",
+             "head_branch":"main","status":"completed","conclusion":"success",
+             "created_at":"2026-11-21T11:03:00Z"},
+            {"id":4200,"name":"Capture BTC research candles","event":"schedule",
+             "head_branch":"main","status":"completed","conclusion":"failure",
+             "created_at":"2026-11-21T11:04:00Z"},
+            {"id":4300,"name":"Capture BTC research candles","event":"push",
+             "head_branch":"main","status":"completed","conclusion":"success",
+             "created_at":"2026-11-21T11:05:00Z"},
+        ]
         def opener(request,timeout=30):
             url=request.full_url
             self.assertEqual(request.get_header("Authorization"),"Bearer fake-token")
             if "/actions/artifacts/41/zip" in url:
                 return Response(zipped(record))
+            if "/actions/artifacts/42/zip" in url or "/actions/artifacts/43/zip" in url:
+                self.fail("Failed or push artifact must not be downloaded")
             if "/workflows/btc-forward-capture.yml/runs" in url:
-                return Response(json.dumps({"workflow_runs":[]}).encode())
+                return Response(json.dumps({"workflow_runs":runs}).encode())
             if "page=1" in url:
                 return Response(json.dumps({"artifacts":docs}).encode())
             return Response(json.dumps({"artifacts":[]}).encode())
         output=collect_daily("Elikers/hyperliquid-btc-dashboard",
                              "fake-token",now=NOW,opener=opener)
         self.assertEqual(output["collection"]["artifactCount"],1)
+        self.assertEqual(output["collection"]["sourceRunIds"],[4100])
         self.assertEqual(output["byTimeframe"]["15m"]["uniqueClosedBars"],1)
         self.assertFalse(output["profitabilityClaimAllowed"])
         self.assertIn("githubScheduleReliability", output)
-        self.assertEqual(output["githubScheduleReliability"]["observedScheduledRunCount"],0)
+        self.assertEqual(output["githubScheduleReliability"]["observedScheduledRunCount"],2)
+        self.assertEqual(output["githubScheduleReliability"]["completedSuccesses"],1)
+        self.assertEqual(output["githubScheduleReliability"]["completedFailures"],1)
         self.assertFalse(output["discordEligible"])
         self.assertIn("closedCandleCoverage",output)
         self.assertGreater(output["closedCandleCoverage"]["byTimeframe"]["15m"]["unobservedClosedBars"],0)
@@ -144,7 +163,11 @@ class CollectTests(unittest.TestCase):
     def test_reject_corrupted_record_end_to_end(self):
         def broken(request,timeout=30):
             if "/workflows/btc-forward-capture.yml/runs" in request.full_url:
-                return Response(json.dumps({"workflow_runs":[]}).encode())
+                runs=[{"id":4200,"name":"Capture BTC research candles",
+                       "event":"schedule","head_branch":"main",
+                       "status":"completed","conclusion":"success",
+                       "created_at":"2026-11-21T11:03:00Z"}]
+                return Response(json.dumps({"workflow_runs":runs}).encode())
             if "/zip" in request.full_url:
                 record=observation()
                 record["automaticTrading"]=True
