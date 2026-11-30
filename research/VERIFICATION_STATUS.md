@@ -1,3 +1,36 @@
+## Fresh connected-GitHub verification — 2026-12-01 04:35 Asia/Manila (2026-11-30 20:35 UTC)
+
+### Main, PR and Actions provenance
+- Starting main `9b6e8f4c06d53ff37a37f46898b87bc9734af308`; merged PR [#87](https://github.com/Elikers/hyperliquid-btc-dashboard/pull/87) to signed main `d04eac07ec80b4d58d5724017d80ae83e59d112a` (valid signature). PR CI [#46507538185](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46507538185) and main CI [#46507642786](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46507642786) passed syntax, offline parity/market-data, no-live-alert gate and 317 tests.
+- Six pages of the exact Actions runs endpoint: 562 total. Capture 234 total = 229 schedule successes + 5 successful push. Daily audit 18 total = 9 schedule successes + 9 push (8 successful, one historical failure). Across the repository: 14 failures, all non-scheduled (8 push, 6 pull_request); no schedule failures or incomplete runs. #44898036259 is event=push, not a scheduled audit; #44897289838 is event=schedule, first scheduled capture.
+- Post-merge daily audit [#46507642924](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46507642924) is **event=push** run #18, success, 317 tests, artifact #15420972685. It must not increment the 9 scheduled daily audits.
+
+### Scheduled capture #234
+- [#46506011235](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46506011235), started 2026-11-30 20:25:48Z on `9b6e8f4`; 16/16 steps passed, 316 tests before sampling. Artifact ZIP CRC and SHA-256 verification:
+  - raw #15421375580: `fc9c8f9bd79be3e85ad6feb7fc5b028f10ab5e35a1a835e2d2d9efd061679544`
+  - forward #15421300680: `273eec792d901aaf9dbc5faa612e50b1354c41bb21f63643accb91ab03d015ef`
+  - historical-only #15421280750: `dc55161cf820ab8fbc25025832cf339e0b2e629517dee82600d838e631a810a7`
+  - Lab #15418869196: `4b50ec174713e7a1925c4ef2c895f78f12a0e7dee4eff9b43ae9a502b502b187`
+- Raw counts 2,600/1,300/650 (15m/30m/1h); duplicates 0, non-step intervals 0, invalid OHLCV 0. 15m reconstruction: 1,299 complete 30m groups and 649 complete 1h groups, zero mismatches; one leading partial 1h group is a bounded-lookback edge. Historical archive remains explicitly historical-only.
+- 228 schedule-to-schedule start intervals: min 38.87m, median 57.24m, p90 78.85m, p95 84.73m, max 104.30m; 228 exceed 15m, 86 exceed 60m, 6 exceed 90m. Latest #233→#234 44.85m. These are run-start gaps, not exact missed cron slots; eight cron opportunities/hour are best-effort.
+
+### Scheduled daily reports and push report #18
+- Genuine scheduled daily audits: #7–#13, #15, #17. All nine `btc-paper-audit-*` JSON ZIPs were re-downloaded; CRC and GitHub SHA-256 metadata checks passed. Latest genuine scheduled #17 [#46327090734](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46327090734): 27 records, 3 duplicates, 27/27/24 unique 15m/30m/1h bars, 66/20/0 missing, coverage 27/96, 26/48, 23/24, zero candidates/trades/resolved; insufficient performance evidence.
+- Push report #18 artifact #15420972685 SHA-256 `470bcc37cb044b6b81f037cb6ceb70ee6fc9e883f66f4c855b5204f35d1c548d`, ZIP CRC passed. JSON: 22 records, 1 duplicate; 22/22/21 unique bars; missing 72/25/3; coverage 22/96, 22/48, 21/24; one 1h candidate, `DATA_GAP` after one eligible bar, zero resolved, zero realized. `targetsHit=[false,false,false]`, `breakevenActive=false`. Fee 7 bps one-way/side is illustrative. All provenance, Discord, automatic-trading, profitable-strategy and profitability-claim flags false.
+- Run #18's schedule subreport sees 22 actual successful schedule runs, largest creation gap 104.30m; 192 configured cron opportunities are a retrospective count and `exactMissedCronSlotsVerified=false`. Post-rollout pilot `READY_FOR_MANUAL_EVIDENCE_REVIEW` is not a reliability improvement claim.
+
+### Prospective-evidence correction and PR #87 ledger change
+- Run #225 forward record artifact #15371916479 (SHA-256 `d06333be29abb721dbf13d1b7ee9bb439c3f8df8dfb0397aebdc1f2b1d620925`) first observed the 1h SHORT signal close 59,237 at 2026-11-30 10:50:13.136Z. The signal-close ladder: risk 769.852989, stop 60,006.852989, targets 58,467.147011 / 57,697.294021 / 56,927.441032.
+- Run #226 compact observation at 11:47:11Z records the 10:00–11:00 candle; its open was before the 10:50 observation and is excluded. Run #227 at 12:46:21Z records 11:00–12:00, first eligible open 59,668, H 59,765, L 59,321: no target touched. Run #228 at 14:11:02Z records 13:00–14:00; the 12:00–13:00 compact bar is missing. The ledger therefore returns `DATA_GAP` after one eligible bar.
+- Run #234's raw 650-bar lookback contains later 1h candles, but was fetched at 20:25:55Z after those bars closed. They are retrospective lookback, not per-bar prospective observations; they cannot settle the trade. Prior summary wording claiming 8/9 observed bars, TP1/TP2 touched and an open position is superseded. Do not count raw-lookback bars as forward outcomes.
+- PR #87 adds per-trade `targetsHit` and `breakevenActive`, recording all three target milestones while retaining stop-first ordering, first-later-open causal entry, re-anchored risk and TP3/SL/BE closure. It does not alter signal generation or source settings.
+
+### Original Viprasol parity
+- Library Pine v6 source: 64,246 bytes, SHA-256 `00d41c3abfccb3747506185bf0515684b5d8cdaa4b85c4546384914e623f34de`. Default macro input is ON; Classic Macro-Off explicitly uses `macroFactorOnInput=false`, seven technical factors, minimum 5/7, EMA9/21 closed-bar crossover, 15m RSI14 confirmation, ADR14 exhaustion 100%, ATR14×1.5, 1R/2R/3R, BE after TP1 and default TP3 final closure. Pine enters at signal close and skips its entry bar; the independent ledger uses the first later eligible open and re-anchors risk. This is not exact trade-tracker parity.
+- Run #234 Macro-Off: no new crossover; 15m 0/7 bull and 6/7 bear, 30m 0/7 and 5/7, 1h 0/7 and 6/7. ADR14 3,036.5714 USDC; used 88.52%, 86.02%, 86.02%. Macro-On eight-factor remains separate and blocked by unverified NQ1! provenance/no new cross; experimental Lab remains separate.
+- Numerical parity remains unverified: VWAP/session anchoring, request.security merge, DMI/ADX, ATR initialization, ADR boundaries and missing authenticated contiguous TradingView exports.
+- Pages chart unchanged; latest successful deployment #46232902906 (2026-11-29). Main branch `protected=false`, required status checks off; owner/admin action required. No paid feeds, secrets, live alerts, wallet orders or automatic trading.
+
 ## Fresh connected-GitHub verification — 2026-12-01 03:47 Asia/Manila (2026-11-30 19:47 UTC)
 
 ### Repository and Actions provenance
