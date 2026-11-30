@@ -1,3 +1,49 @@
+## Fresh connected-GitHub verification — 2026-11-30 15:38:25 Asia/Manila (2026-11-30 07:38:25 UTC)
+
+### Repository and workflow snapshot
+- Main SHA: `d1a3b3cd88a4c6828129b507399bd3a92be3eae9`; main safety run [#46358991287](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46358991287) passed syntax compilation, all **316** offline tests and the no-live-alert workflow guard.
+- Latest-100 Actions API returned 100/527; all six pages were read. Genuine scheduled outcomes: capture **217/217**, daily paper audit **9/9**, historical-only archive audit **9/9**, separate historical Lab replay **1/1**. No scheduled failure/incomplete execution. Repository-wide failures **14** = 8 push + 6 pull_request.
+- First scheduled capture [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838); push smoke [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) is not a scheduled run.
+
+### Scheduled capture cadence and latest artifact
+- Latest capture [#46365291072](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46365291072), run 222, event=schedule, 16/16 steps passed on main at 06:17:34Z. Across 216 intervals: 38.87m min, 56.87m median, 78.07m p90, 84.32m p95, 95.90m max; 216/216 >15m, 77 >60m, 26 >75m, 4 >90m. Latest interval was 80.40m; run age at cutoff was 80.85m. Cron remains eight best-effort opportunities/hour, not 15-minute service.
+- Artifact ZIP CRC and SHA-256 vs GitHub digest:
+  - Raw candles 15352146613: `ea31355330fa731df9251981392e8991d147800ea06454028e744aa8461c3735`
+  - Classic forward 15351677925: `2fb9e8cffc60c2404888548445dc632837efa1d452e66fd361fa1f89e6300d1d`
+  - Isolated Lab forward 15352890005: `f0de06ca9ac5244d5acec7ab1da8d8999560152ce9b87dc527619bfc57cb6b2b`
+  - Historical-only archive 15351822637: `55c05b6bd89b6a9790ea5ae215562cc25fcb0517b169b5b998517d0bb16c64ee`
+- Candle counts: 15m 2,600; 30m 1,300; 1h 650. Zero duplicates, internal gaps or invalid OHLCV. 15m aggregation matched 1,299 complete 30m and 649 complete hourly groups; one bounded leading partial group per higher timeframe; zero complete-group mismatches.
+- Classic Macro-Off forward scores: 15m 1 bull/5 bear; 30m 2/3; 1h 3/2; threshold 5/7. No fresh EMA cross; session/no-cross gates block all. ADR14 3,036.5714 USDC, 33.064% used; no direction/risk ladder. Lab and historical-only records remain separate.
+
+### Nine scheduled daily JSON artifacts
+All nine `btc-paper-audit-*` ZIPs were re-downloaded; all CRC checks passed, SHA-256 matched GitHub artifact metadata, and no collection hit the 250-artifact limit.
+
+| Daily run | Artifact ID | Records | Duplicates | Unique 15m/30m/1h | Missing ledger bars 15m/30m/1h | Legacy rows |
+|---|---:|---:|---:|---:|---:|---|
+| #44964265413 | 14729919613 | 19 | 6 | 19/18/14 | 33/9/0 | 0 |
+| #45086242420 | 14779148578 | 29 | 7 | 28/27/23 | 66/20/0 | 0 |
+| #45294870463 | 14875024558 | 22 | 0 | 22/22/21 | 70/24/2 | 1 DATA_GAP |
+| #45515555131 | 14975899439 | 23 | 0 | 22/22/22 | 71/24/1 | 2 DATA_GAP |
+| #45726652713 | 15074552333 | 23 | 1 | 22/22/21 | 71/24/2 | 2 DATA_GAP + 1 OPEN |
+| #45915791456 | 15161958107 | 23 | 0 | 22/22/22 | 70/24/1 | 0 |
+| #46086453006 | 15239147281 | 23 | 0 | 23/22/22 | 70/24/1 | 1 SL |
+| #46204558396 | 15287296240 | 27 | 3 | 27/26/23 | 67/21/0 | 0 |
+| #46327090734 | 15335563707 | 27 | 3 | 27/26/23 | 66/20/0 | 0 |
+
+Latest daily JSON #46327090734: rolling 24h coverage 27/96, 26/48, 23/24; unobserved 69/22/1; continuity false for all. Zero candidates/open/closed/resolved causal outcomes. Across all nine reports: five DATA_GAP, one OPEN after only two observed bars, one SL after one observed bar. The OPEN and SL next-candle opens preceded first observation and are noncausal, excluded from performance. 7 bps one-way per side is an illustrative cost, not measured execution. All source/Discord/automatic-trading/profitability flags false.
+
+### Independent original Pine parity
+- Original private Library Pine v6 identity: 64,246 bytes; SHA-256 `00d41c3abfccb3747506185bf0515684b5d8cdaa4b85c4546384914e623f34de`.
+- Classic Macro-Off source-supported settings remain EMA9/21 closed-bar cross, 7 technical factors / 5-of-7, 15m RSI14 confirmation, ADR14 / 100% exhaustion, ATR14×1.5, targets 1R/2R/3R, breakeven after TP1.
+- Strict independent full-bar gate still requires authenticated original TradingView exports for all 15m/30m/1h closed bars, including no-signal bars and seven factor booleans. No such complete exports were added. VWAP anchor/session, lower-timeframe `request.security`, DMI/ADX and ATR initialization, ADR daily-session equivalence and +0.297805 USDC screenshot stop discrepancy remain unverified. No source settings changed.
+- Macro-On eight-factor remains separate; experimental Lab remains isolated. Public Pages remains a read-only market chart.
+
+### Permissions and safety
+- Main branch `protected=false`; rulesets list empty; detailed branch-protection API returned HTTP 403 to the connected integration. Owner/admin review is still needed to verify required PR reviews/status checks.
+- No paid feeds, secrets, live Discord alerts, wallet orders, automatic trading or profitability claim introduced.
+
+---
+
 ## Follow-on scheduled historical-only audit — 2026-11-30 08:24:21 Asia/Manila (2026-11-30 00:24:21 UTC)
 
 - Separate workflow `BTC historical-only archive audit` [#46328694009](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46328694009) completed successfully with every job step passed. This is a third, distinct scheduled research workflow; it is not a candle-capture run or a daily forward paper audit.
