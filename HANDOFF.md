@@ -804,3 +804,15 @@ Update the current next-step blocker, most recent confirmed run links/commits, r
 - PR #72 changed only `PROJECT_STATE.md`, `HANDOFF.md` and `research/VERIFICATION_STATUS.md`. No strategy logic, capture cron, workflow, original Pine settings, Macro-On, experimental Lab, `docs/**` Pages chart or trading permission changed.
 - The latest scheduled capture remains [#46336886157](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46336886157); its four artifacts and all nine scheduled daily-audit JSON artifacts passed independent ZIP CRC/SHA verification. No new source-code or deterministic test failure was found; collection cadence and Pine parity remain unresolved as recorded above.
 - No paid feed, secret, live Discord alert, wallet order, automatic trading or profitability claim was introduced.
+
+
+## Fresh handoff — 2026-11-30 12:09:55 Asia/Manila (2026-11-30 04:09:55 UTC)
+
+- Main: `520a220ad08392fc3f9b5cb862c02dc37b2f8af1`; PR #73 merged. Exact-main safety #46339280091 passed syntax, offline tests and no-live-alert checks (316-test suite).
+- Full Actions pagination: **215/215** genuine scheduled captures and **9/9** genuine scheduled daily audits successful; 14 historical failures are non-scheduled only (8 push, 6 pull_request). Push smoke #44898036259 is not a scheduled audit; first genuine scheduled capture remains #44897289838.
+- Latest scheduled capture #46349560600 (run 220, 03:50:39Z) succeeded 16/16 steps. Its four artifacts (IDs 15345771706, 15345866299, 15345542665, 15346010661) passed ZIP CRC and SHA-256 checks. Raw candles remain 2,600/1,300/650, no duplicates/internal gaps/invalid OHLCV; cross-timeframe reconstruction has 1 leading partial group per higher timeframe and zero mismatches.
+- Capture intervals: 214 completed gaps, 38.87m min / 56.78m median / 78.07m p90 / 84.45m p95 / 95.90m max; every gap exceeds 15m. Latest interval was 62.55m and latest run was 19.27m old at cutoff. This is best-effort schedule evidence, not exact missed cron-slot attribution.
+- Latest daily scheduled JSON remains #46327090734: 27 records, 3 duplicates, missing 66/20/0, rolling coverage 27/96, 26/48, 23/24, zero candidates/open/closed/resolved. All nine scheduled JSON archives were re-downloaded; ZIP CRC and GitHub SHA-256 matched. Across nine rolling reports: five DATA_GAP, one OPEN after two observed bars, one noncausal SL discarded, zero verified causal outcomes. 7 bps/side is illustrative.
+- Latest Classic Macro-Off observation: 5/7 bull, 0/7 bear on all three timeframes, no new EMA cross; blocked by session/weekend/no-cross gates. Macro-On eight-factor and experimental Lab remain separate. No source or strategy change justified.
+- Branch protection endpoint returned 403 to this integration; rulesets list was empty. Ask an owner/admin to verify main branch protection; no setting was changed.
+- Next: investigate free capture reliability; continue authenticated Pine parity work and causal fee-adjusted forward collection. Preserve original Pine settings, Macro-On, Macro-Off, Lab and read-only Pages. No paid feeds, secrets, live alerts, wallet orders or automatic trading.
