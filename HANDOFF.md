@@ -1,3 +1,10 @@
+## Post-merge verification — 2026-12-01 00:14 Asia/Manila (2026-11-30 16:14 UTC)
+
+- [PR #83](https://github.com/Elikers/hyperliquid-btc-dashboard/pull/83) merged successfully as signed/verified main commit [`76848288609dcd35a7cf69487a8651dfa76cb6b2`](https://github.com/Elikers/hyperliquid-btc-dashboard/commit/76848288609dcd35a7cf69487a8651dfa76cb6b2). Compare from prior main `3edbd46e6e76838d78d715acbac3341b83265c7f` confirms only `PROJECT_STATE.md`, `HANDOFF.md` and `research/VERIFICATION_STATUS.md` changed.
+- PR CI [#46459473395](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46459473395) and post-merge main CI [#46459536354](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46459536354) both passed syntax, offline market-data/parity tests, no-live-alert checks and **316 tests**.
+- Latest Actions API count is **548** after the PR/push checks. Genuine scheduled capture and daily-audit totals remain **224/224** and **9/9**; the two new runs are pull_request/push CI, not scheduled executions.
+- Main remains unprotected (`main.protected=false`, required status checks off, rulesets empty); owner/admin action is still required. No strategy, workflow, Pages or source setting changed.
+
 ## Latest verified handoff — 2026-12-01 00:09 Asia/Manila (2026-11-30 16:09 UTC)
 
 Main is `3edbd46e6e76838d78d715acbac3341b83265c7f` (signed/verified); PR #82 is merged. All six pages of the exact Actions runs endpoint were inspected: **546 total runs**, **224/224** genuine scheduled captures and **9/9** genuine scheduled daily audits succeeded. Fourteen historical failures are non-scheduled only (8 push, 6 pull_request). #44898036259 is the Nov 21 push smoke; #44897289838 is the first genuine scheduled capture.
