@@ -164,6 +164,7 @@ def analyze_forward_records(records,*,one_way_cost_bps=7):
                     "riskDistance":risk,"exitCloseMs":None,
                     "outcome":"AWAITING_CAUSAL_ENTRY","forwardBarsObserved":0,
                     "grossR":None,"hypotheticalNetR":None,
+                    "targetsHit":[False,False,False],"breakevenActive":False,
                     "researchOnly":True,"discordEligible":False})
                 continue
 
@@ -179,6 +180,7 @@ def analyze_forward_records(records,*,one_way_cost_bps=7):
                 raise ValueError("Causally re-anchored risk ladder crosses zero")
 
             be=False
+            target_hits=[False,False,False]
             outcome="OPEN"
             exit_price=None
             exit_close=None
@@ -195,15 +197,22 @@ def analyze_forward_records(records,*,one_way_cost_bps=7):
                 current_stop=entry if be else stop
                 stop_hit=low<=current_stop if side=="LONG" else high>=current_stop
                 if stop_hit:
+                    # Match Pine's conservative stop-first bar ordering.
                     # Model adverse gaps through the active stop at the bar open.
                     exit_price=(min(current_stop,opened) if side=="LONG"
                                 else max(current_stop,opened))
                     outcome="BE" if be else "SL"
                     exit_close=future_close
                     break
-                if high>=targets[0] if side=="LONG" else low<=targets[0]:
+                # Preserve each Pine target-touch flag. TP2 is a milestone;
+                # with the default three targets, only TP3 closes the trade.
+                for target_index,target in enumerate(targets):
+                    touched=high>=target if side=="LONG" else low<=target
+                    if touched:
+                        target_hits[target_index]=True
+                if target_hits[0]:
                     be=True
-                if high>=targets[2] if side=="LONG" else low<=targets[2]:
+                if target_hits[2]:
                     outcome="TP3"
                     exit_price=targets[2]
                     exit_close=future_close
@@ -221,6 +230,7 @@ def analyze_forward_records(records,*,one_way_cost_bps=7):
                 "stop":stop,"targets":targets,
                 "exitCloseMs":exit_close,"exitPrice":exit_price,
                 "outcome":outcome,"forwardBarsObserved":seen,
+                "targetsHit":target_hits,"breakevenActive":be,
                 "grossR":gross,"hypotheticalNetR":net,
                 "researchOnly":True,"discordEligible":False})
         sample=[x for x in trades if x["timeframe"]==tf]
@@ -246,7 +256,7 @@ def analyze_forward_records(records,*,one_way_cost_bps=7):
             "ATR14 x 1.5 risk distance from the signal ladder is preserved and 1R/2R/3R levels are re-anchored around that executable open",
             "Only uninterrupted bars from the executable entry bar onward resolve a hypothetical trade; later gaps produce DATA_GAP",
             "Stop wins when stop and target are both touched within one bar; stop gaps are priced adversely at the bar open",
-            "Full notional exits at TP3/SL/BE; TP1 only moves the stop to breakeven on later bars",
+            "Record all 1R/2R/3R target-touch flags; TP1 moves the stop to breakeven on later bars, and TP3 is the final full-notional target",
             "The 7 bps default is an illustrative one-way cost per side applied to entry plus exit notional, not measured execution",
             "Overlapping candidates are not a portfolio equity model",
             "Unverified original Pine parity; no live signal authorization"],
