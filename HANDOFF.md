@@ -1,3 +1,16 @@
+## Fresh handoff — 2026-11-30 15:38:25 Asia/Manila (2026-11-30 07:38:25 UTC)
+
+- Main: `d1a3b3cd88a4c6828129b507399bd3a92be3eae9`; exact-main safety run [#46358991287](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46358991287) passed syntax/safety checks and **316 tests**.
+- Full Actions pagination: **217/217** genuine scheduled captures, **9/9** genuine scheduled daily audits, **9/9** separate historical-only archive audits and **1/1** separate scheduled historical Lab replay succeeded. The 14 failures are only **8 push + 6 pull_request**, not scheduled capture/daily-audit failures.
+- Latest capture [#46365291072](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46365291072), run 222, completed 16/16 steps at 06:17:34Z on current main. All four capture artifacts passed ZIP CRC and SHA-256 metadata checks. Raw bars 2,600/1,300/650; no duplicate timestamps, internal gaps or invalid OHLCV; cross-timeframe reconstruction passed with one bounded leading partial group per higher timeframe.
+- Capture cadence remains poor: 216 intervals, 38.87m minimum, 56.87m median, 78.07m p90, 95.90m maximum; every interval exceeds 15m. Latest #221→#222 gap 80.40m; #222 was 80.85m old at 07:38:25Z. Keep the eight-opportunity/hour cron unchanged; do not claim exact missed slots.
+- Latest Classic Macro-Off observation has no new EMA cross or eligible direction; 15m 1/5, 30m 2/3, 1h 3/2 bull/bear, threshold 5/7, ADR14 3,036.57 USDC / 33.064% used. Session/no-cross gates block all timeframes.
+- Latest scheduled daily audit [#46327090734](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46327090734) remains latest; all nine scheduled daily JSON archives are CRC/SHA verified. Latest: 27 records, 3 duplicates, unique bars 27/26/23, missing ledger bars 66/20/0, rolling coverage 27/96, 26/48, 23/24, zero causal outcomes. Across nine reports: five DATA_GAP, one noncausal OPEN after two observed bars, one noncausal SL after one observed bar. 7 bps one-way-per-side cost is illustrative only; all safety/profitability flags false.
+- Original Pine source SHA remains `00d41c3a…`; keep Classic Macro-Off EMA9/21, 5/7, ADR14, ATR14×1.5, 1R/2R/3R unchanged. Macro-On eight-factor and experimental Lab remain separate. No authenticated full-bar TradingView exports; VWAP/session, request.security, DMI/ADX/ATR seeding, ADR session and +0.297805 USDC stop discrepancy remain unresolved.
+- No source/test defect justified a code change. Continue free prospective-capture reliability research, collect independent Pine full-bar exports, preserve causal/fail-closed ledger and read-only Pages chart. Branch protection remains unverified (main protected=false; rulesets empty; endpoint 403 to integration).
+
+---
+
 ## Follow-on scheduled historical-only audit — 2026-11-30 08:24:21 Asia/Manila (2026-11-30 00:24:21 UTC)
 
 - Separate workflow `BTC historical-only archive audit` [#46328694009](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46328694009) completed successfully with every job step passed. This is a third, distinct scheduled research workflow; it is not a candle-capture run or a daily forward paper audit.
