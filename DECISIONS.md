@@ -29,3 +29,8 @@ Append a new numbered decision with date, what changed, and approval evidence wh
 ### D-013 — Redundant scheduled-capture research pilot (2026-11-22)
 
 For the next 24h+ observation window, test **two best-effort GitHub Actions schedule opportunities after each 15m candle boundary** at minutes `7,12,22,27,37,42,52,57` UTC. This supersedes D-008's earlier four-slot cron for the **research-only pilot**, not D-008's prohibition on treating Actions as always-on service. Monitor actual scheduled executions, unique forward candle coverage, costs/artifact volumes and API reliability, and revert if regressions are observed. Zero changes to strategy rules, risk, TradingView parity claims, Discord or wallet trading. See [pilot gates](research/REDUNDANT_CAPTURE_PILOT.md).
+
+### D-014 — Scheduled-only prospective paper evidence (2026-12-01)
+
+Only artifacts from completed, successful, main-branch `event=schedule` executions of **Capture BTC research candles** may enter the prospective paper ledger and closed-candle coverage. The collector must independently obtain the eligible run-ID allowlist from the GitHub Actions run API, then validate that each record's capture timestamp falls inside the requested audit window. Exclude push, pull_request, workflow_dispatch, failed, incomplete and non-main runs from prospective evidence. The schedule-health report must still count actual scheduled failures and incomplete executions. This prevents event-provenance contamination; it does not improve capture cadence, candle coverage, Pine parity or profitability. See PR #90 and its 318-test CI.
+
