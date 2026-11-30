@@ -1,6 +1,7 @@
 """Capture public, closed Hyperliquid BTC candles without trading or secrets.
 
-Run in GitHub Actions every 15 minutes and upload JSON artifacts (not Git commits).
+GitHub Actions invokes this on a best-effort cron (eight opportunities/hour);
+actual run cadence is not guaranteed and must be measured from run history.
 This is scheduled RESEARCH SAMPLING, NOT continuous signal monitoring.
 """
 from datetime import datetime, timezone
