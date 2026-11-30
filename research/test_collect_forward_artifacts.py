@@ -151,7 +151,7 @@ class CollectTests(unittest.TestCase):
 
     def test_excludes_capture_timestamp_outside_24h_window(self):
         docs=[metadata(44,4400)]
-        stale=observation("2026-11-21T09:59:59+00:00")
+        stale=observation("2026-11-20T11:59:59+00:00")
         runs=[{"id":4400,"name":"Capture BTC research candles",
                "event":"schedule","head_branch":"main",
                "status":"completed","conclusion":"success",
