@@ -1,3 +1,16 @@
+## Fresh handoff — 2026-11-30 21:27:34 Asia/Manila (13:27:34 UTC)
+
+- Audit base main: `4c776b39449cd5fbc988c8d58b3ac20e44b7a66a` (signed/verified); PR #79 merged. Compare from its parent confirms only the three research documentation files changed.
+- Full Actions pagination: **222/222** genuine scheduled captures and **9/9** genuine scheduled daily audits succeeded. Fourteen historical failures are non-scheduled only (8 push, 6 pull_request). #44898036259 is a push smoke; #44897289838 is the first scheduled capture.
+- Latest capture #46421818260 (run 227, 12:46:15Z) passed 16/16 steps and pre-sampling tests (**316 passed**). All four artifacts passed ZIP CRC, GitHub SHA-256 and embedded JSON hash verification. Raw 15m/30m/1h bars: **2,600/1,300/650**, no duplicates, gaps or invalid OHLCV; 1,299/649 complete higher-timeframe groups reconstructed with zero mismatches.
+- Capture cadence remains unreliable: **221** intervals, 38.87m min / 56.95m median / 78.73m p90 / 84.73m p95 / 104.30m max; all exceed 15m. Latest interval 59.18m. Cron is eight best-effort opportunities/hour, not a guaranteed collector.
+- Latest Macro-Off observation has no new cross on any timeframe (15m 1/5, 30m 1/5, 1h 0/5 bull/bear); ADR14 3,036.57 USDC. The prior 1h SHORT from #225 now has one causal 11:00–12:00 hourly bar after first eligible open 59,668; neither stop nor TP1 was touched, so it remains OPEN after one bar, not a result.
+- All nine scheduled daily JSON artifacts passed CRC/SHA. Latest #17: 27 records, 3 duplicates, missing 66/20/0, coverage 27/96,26/48,23/24, zero candidates/open/closed/resolved. Across reports: five DATA_GAP, one legacy OPEN after two bars, one noncausal legacy SL excluded; zero verified causal outcomes. 7 bps/side is illustrative. #17 predates the newer #225 candidate; next daily schedule 23:28Z is not due yet.
+- Original Pine source SHA remains `00d41c3a…`; Macro-Off mapping remains EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5 and 1R/2R/3R with BE after TP1. Numerical parity remains unverified (VWAP/session anchor, lower-timeframe request.security merge, DMI/ADX/ATR initialization, ADR daily boundary and +0.297805 USDC discrepancy). Macro-On eight-factor and experimental Lab remain separate.
+- **Admin action needed:** main is still unprotected, required checks are off and rulesets are empty. Owner/admin must enable PR reviews and CI; the connected integration cannot administer branch protection.
+- No source/test failure warranted code changes. Preserve original Pine settings, separate Macro-On, Classic Macro-Off, experimental Lab and read-only Pages. No paid feeds, secrets, live alerts, wallet orders or automatic trading.
+
+
 ## Fresh handoff — 2026-11-30 20:17:41 Asia/Manila (12:17:41 UTC)
 
 - Current main: `1305a09ef5b9a6e172fd1d7a3ffa477ffffcff2a` (signed/verified); PR #78 merged. Compare from prior main confirms only the three research documentation files changed.

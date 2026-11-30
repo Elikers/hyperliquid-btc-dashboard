@@ -1,3 +1,16 @@
+## Connected-GitHub verification — 2026-11-30 21:27:34 Asia/Manila (13:27:34 UTC)
+
+- Audit base main `4c776b39449cd5fbc988c8d58b3ac20e44b7a66a` (signed/verified); PR #79 merged. Compare from its parent shows only `PROJECT_STATE.md`, `HANDOFF.md` and this verification file changed.
+- All **538** Actions runs were paginated from the requested latest-100 endpoint. Genuine scheduled capture **222/222 success**, daily audit **9/9 success**; zero scheduled failures/incomplete. Historical failures remain 14 non-scheduled (8 push, 6 pull_request). #44898036259 is a push smoke; #44897289838 is the first scheduled capture.
+- Capture run #227 [#46421818260](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46421818260), 12:46:15Z, passed all 16 steps and pre-sampling tests (**316 passed**). All four artifacts passed ZIP CRC, GitHub SHA-256 and embedded-hash verification. Raw candle counts 2,600/1,300/650, no duplicates/non-step intervals/invalid OHLCV; 1,299/649 complete higher-timeframe groups reconstructed with zero mismatches.
+- 221 capture intervals: 38.87m min, 56.95m median, 78.73m p90, 84.73m p95, 104.30m max; all exceed 15m. Latest interval 59.18m. Cron remains best-effort, not a guaranteed 15m service.
+- Latest Macro-Off observation: 15m 1/7 bull,5/7 bear; 30m 1/7,5/7; 1h 0/7,5/7; no new cross. ADR14 3,036.5714 USDC, usage 54.667% on 15m/30m and 46.599% on 1h. The prior #225 1h SHORT now has one causal 11:00–12:00 bar after first eligible open 59,668; neither stop nor TP1 was touched. It remains OPEN after one bar, not a resolved outcome.
+- Nine scheduled daily JSON archives all passed CRC/SHA. Latest #17: 27 records, 3 duplicates, missing 66/20/0, coverage 27/96,26/48,23/24, zero candidates/open/closed/resolved. Across reports: five DATA_GAP, one OPEN after two bars, one noncausal legacy SL excluded from performance; zero verified causal outcomes. 7 bps one-way-per-side cost is illustrative; all safety/profitability flags false. #17 predates the newer #225 candidate.
+- Original Pine Library source was re-materialized (64,246 bytes; SHA `00d41c3a…`). Source-level Macro-Off mapping remains EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5 and 1R/2R/3R. Numerical parity remains unverified due VWAP/session anchoring, request.security merging, DMI/ADX/ATR initialization, ADR session boundary and +0.297805 USDC discrepancy; no contiguous 15m/30m/1h TradingView exports with zero-signal bars were found.
+- **Repository protection:** main-branch metadata says `protected=false`, required status-check enforcement off, and rulesets empty. Owner/admin must enable protection requiring PR reviews and CI; this integration cannot change administration settings.
+- No source-code/test repair was justified. No paid feeds, secrets, live Discord alerts, wallet orders, automatic trading or profitability claims introduced.
+
+
 ## Connected-GitHub verification — 2026-11-30 20:17:41 Asia/Manila (12:17:41 UTC)
 
 - Main `1305a09ef5b9a6e172fd1d7a3ffa477ffffcff2a`; PR #78 merged. Compare from prior main confirms only `PROJECT_STATE.md`, `HANDOFF.md` and this verification file changed.
