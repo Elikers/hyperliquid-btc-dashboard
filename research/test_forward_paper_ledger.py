@@ -84,6 +84,8 @@ class ForwardLedgerTests(unittest.TestCase):
         self.assertFalse(trade["entryTimeCausal"])
         self.assertIsNone(trade["firstExecutableBarOpenMs"])
         self.assertIsNone(trade["grossR"])
+        self.assertEqual(trade["targetsHit"],[False,False,False])
+        self.assertFalse(trade["breakevenActive"])
         self.assertEqual(out["byTimeframe"]["1h"]["awaitingCausalEntry"],1)
 
     def test_same_entry_bar_stop_precedes_target(self):
@@ -107,6 +109,29 @@ class ForwardLedgerTests(unittest.TestCase):
         result=analyze_forward_records([first,entry_bar])
         self.assertEqual(result["trades"][0]["outcome"],"TP3")
         self.assertEqual(result["trades"][0]["grossR"],3)
+        self.assertEqual(result["trades"][0]["targetsHit"],[True,True,True])
+        self.assertTrue(result["trades"][0]["breakevenActive"])
+
+    def test_short_tp2_is_recorded_without_closing_until_tp3(self):
+        first=record(0,event_tf="1h",side="SHORT",high=100.5,low=99.5)
+        pre_observation=record(1)
+        entry_bar=record(2,high=100.5,low=99.5)
+        tp2_bar=record(3,high=100.5,low=97.5)
+        still_open=analyze_forward_records(
+            [first,pre_observation,entry_bar,tp2_bar])
+        trade=still_open["trades"][0]
+        self.assertEqual(trade["outcome"],"OPEN")
+        self.assertEqual(trade["targetsHit"],[True,True,False])
+        self.assertTrue(trade["breakevenActive"])
+        self.assertEqual(trade["forwardBarsObserved"],2)
+
+        be_exit_bar=record(4,high=100.5,low=99.5)
+        exited=analyze_forward_records(
+            [first,pre_observation,entry_bar,tp2_bar,be_exit_bar])
+        closed=exited["trades"][0]
+        self.assertEqual(closed["outcome"],"BE")
+        self.assertEqual(closed["targetsHit"],[True,True,False])
+        self.assertTrue(closed["breakevenActive"])
 
     def test_adverse_gap_stop_is_priced_at_open(self):
         first=record(0,event_tf="1h",side="LONG",high=100,low=99.5)
