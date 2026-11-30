@@ -185,7 +185,7 @@ def collect_daily(repo,token,*,now=None,lookback_hours=24,
             str(run["created_at"]).replace("Z","+00:00"))
         if created.utcoffset() is None:
             raise ValueError("Naive scheduled run creation time")
-        if after < created <= now:
+        if created <= now:
             run_id=int(run["id"])
             if run_id<=0:
                 raise ValueError("Invalid scheduled run ID")
@@ -202,6 +202,12 @@ def collect_daily(repo,token,*,now=None,lookback_hours=24,
         url=f"https://api.github.com/repos/{repo}/actions/artifacts/{item['id']}/zip"
         data=_read(url,token,opener=opener)
         record=decode_paper_archive(data)
+        captured=datetime.fromisoformat(
+            str(record.get("capturedAtUtc","")).replace("Z","+00:00"))
+        if captured.utcoffset() is None:
+            raise ValueError("Naive forward observation timestamp")
+        if not after < captured <= now:
+            continue
         records.append(record)
         records_with_runs.append({"runId":item["runId"],"record":record})
     results=analyze_forward_records(records,one_way_cost_bps=7)
@@ -216,10 +222,12 @@ def collect_daily(repo,token,*,now=None,lookback_hours=24,
     for tf,entry in results["byTimeframe"].items():
         entry["performanceSufficient"]=False
     results["collection"]={"repository":repo,"lookbackHours":lookback_hours,
-        "artifactCount":len(chosen),"cutoffUtc":after.isoformat(),
+        "artifactCount":len(records),"cutoffUtc":after.isoformat(),
         "generatedAtUtc":now.isoformat(),
-        "sourceRunIds":[a["runId"] for a in chosen],
+        "sourceRunIds":[a["runId"] for a in records_with_runs],
         "truncatedAtArtifactLimit":len(chosen)==max_artifacts,
+        "successfulScheduledRunAllowlistCount":len(successful_scheduled_run_ids),
+        "nonScheduledArtifactsExcluded":True,
         "hasEnoughSamplesForProfitClaim":False}
     results["sourceRunsMayBeDelayed"]=True
     results["profitabilityClaimAllowed"]=False
