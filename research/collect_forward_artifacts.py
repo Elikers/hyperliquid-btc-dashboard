@@ -70,14 +70,22 @@ def _read(url,token,*,opener=_github_open,limit=MAX_ARCHIVE_BYTES):
     return value
 
 
-def select_artifacts(artifacts,*,after,limit=110):
-    """Filter GitHub API metadata: only verified main-branch evidence artifacts.
+def select_artifacts(artifacts,*,after,successful_scheduled_run_ids,limit=110):
+    """Select only successful main-branch scheduled capture evidence.
 
-    Returns newest first. The archive payload itself must pass the ledger's
-    immutable SHA-256 and disabled-trading checks.
+    GitHub artifact metadata does not include the workflow event or conclusion.
+    The caller must supply run IDs independently verified against the Actions
+    schedule-run endpoint. Push, pull_request, manual and failed-run artifacts
+    must never enter scheduled prospective coverage or paper-trade replay.
+    Returns newest first; payload hashes and disabled-trading flags are checked
+    again by the ledger.
     """
     if not isinstance(after,datetime) or after.utcoffset() is None:
         raise ValueError("An offset-aware cutoff is required")
+    if (not isinstance(successful_scheduled_run_ids,(set,frozenset)) or
+        any(type(run_id) is not int or run_id<=0
+            for run_id in successful_scheduled_run_ids)):
+        raise ValueError("Successful scheduled run IDs must be positive integers")
     if not 1<=limit<=500:
         raise ValueError("Invalid artifact limit")
     selected={}
@@ -89,7 +97,9 @@ def select_artifacts(artifacts,*,after,limit=110):
             continue
         run_id=int(match.group(1))
         run=item.get("workflow_run") or {}
-        if run.get("head_branch")!="main" or int(run.get("id",0))!=run_id:
+        if (run.get("head_branch")!="main" or
+            int(run.get("id",0))!=run_id or
+            run_id not in successful_scheduled_run_ids):
             continue
         created=datetime.fromisoformat(str(item["created_at"]).replace("Z","+00:00"))
         if created<after:
@@ -147,19 +157,9 @@ def collect_daily(repo,token,*,now=None,lookback_hours=24,
                     for x in page_items]
         if max(timestamps)<after:
             break
-    chosen=select_artifacts(items,after=after,limit=max_artifacts)
-    records=[]
-    records_with_runs=[]
-    for item in chosen:
-        # Construct archive URL ourselves rather than following an
-        # arbitrary untrusted URL from artifact metadata.
-        url=f"https://api.github.com/repos/{repo}/actions/artifacts/{item['id']}/zip"
-        data=_read(url,token,opener=opener)
-        record=decode_paper_archive(data)
-        records.append(record)
-        records_with_runs.append({"runId":item["runId"],"record":record})
     # Audit GitHub scheduled executions separately from exchange candle
-    # coverage. Only actual run records count, never synthetic cron events.
+    # coverage. Artifact metadata omits event/conclusion, so build an explicit
+    # allowlist from independently fetched successful schedule run records.
     scheduled_runs=[]
     for page in range(1,11):
         url=(f"https://api.github.com/repos/{repo}/actions/workflows/"
@@ -175,6 +175,35 @@ def collect_daily(repo,token,*,now=None,lookback_hours=24,
                  for x in batch]
         if max(created)<after:
             break
+    successful_scheduled_run_ids=set()
+    for run in scheduled_runs:
+        if (run.get("name")!="Capture BTC research candles" or
+            run.get("event")!="schedule" or run.get("head_branch")!="main" or
+            run.get("status")!="completed" or run.get("conclusion")!="success"):
+            continue
+        created=datetime.fromisoformat(
+            str(run["created_at"]).replace("Z","+00:00"))
+        if created.utcoffset() is None:
+            raise ValueError("Naive scheduled run creation time")
+        if after < created <= now:
+            run_id=int(run["id"])
+            if run_id<=0:
+                raise ValueError("Invalid scheduled run ID")
+            successful_scheduled_run_ids.add(run_id)
+    chosen=select_artifacts(
+        items,after=after,
+        successful_scheduled_run_ids=successful_scheduled_run_ids,
+        limit=max_artifacts)
+    records=[]
+    records_with_runs=[]
+    for item in chosen:
+        # Construct archive URL ourselves rather than following an
+        # arbitrary untrusted URL from artifact metadata.
+        url=f"https://api.github.com/repos/{repo}/actions/artifacts/{item['id']}/zip"
+        data=_read(url,token,opener=opener)
+        record=decode_paper_archive(data)
+        records.append(record)
+        records_with_runs.append({"runId":item["runId"],"record":record})
     results=analyze_forward_records(records,one_way_cost_bps=7)
     # The ledger validates integrity and trading-disabled flags before we
     # measure expected-vs-observed closes over the ENTIRE requested window.
