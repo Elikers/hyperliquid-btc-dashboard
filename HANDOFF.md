@@ -1,3 +1,16 @@
+## Latest verified handoff — 2026-12-01 06:06:53 Asia/Manila (2026-11-30 22:06:53 UTC)
+
+Current main is signed/verified at 3816aa119e05ad84628bf86079bc7bb77ff0e29e; PR #88 merged. PR CI #46508234789 and post-merge main CI #46508290741 both passed 317 tests. Latest scheduled capture #235 #46515324710 also passed 317 pre-sampling tests and all 16 steps.
+
+- Full Actions pagination: 565 total runs; 230/230 genuine scheduled captures and 9/9 genuine scheduled daily audits successful. Capture has 5 successful push runs; daily audit has 9 push runs (8 success, 1 historical failure). All 14 repo failures are non-scheduled only (8 push, 6 pull_request). #44898036259 is push smoke; #44897289838 is first scheduled capture.
+- Capture #235 artifacts 15426135221 / 15425190613 / 15425265486 / 15425190610 all passed ZIP CRC and GitHub SHA-256 checks. Raw bars 2,600/1,300/650, zero duplicates/internal gaps/invalid OHLCV; complete 30m/1h reconstructions 1,299/649, zero mismatches.
+- Cadence: 229 gaps, 38.87m min / 57.17m median / 78.85m p90 / 84.73m p95 / 104.30m max; every gap exceeds 15m, 86 exceed 60m. Latest gap 52.57m. Next 22:07Z cron opportunity had not yet occurred at cutoff. This is best-effort, not exact missed-slot evidence.
+- Latest scheduled daily JSON remains #17: 27 records, 3 duplicates, unique bars 27/27/24, missing 66/20/0, coverage 27/96,26/48,23/24, zero trades. All nine scheduled JSON artifacts and separate push #18 JSON were re-downloaded; all ZIP CRC/SHA checks passed. Push #18: 22 records, 1 duplicate, missing 72/25/3, one 1h SHORT DATA_GAP after one eligible bar; no targets, BE or exit.
+- Prior scheduled reports include one legacy OPEN after two bars and one noncausal SL excluded; zero verified resolved causal outcomes. 7 bps/side is illustrative only. The previously discussed Nov 30 SHORT is still DATA_GAP in the authoritative compact evidence; retrospective raw lookback must not be treated as prospective follow-through.
+- Latest Classic Macro-Off: 15m 4/7 bull / 2/7 bear, 30m 0/7 / 5/7, 1h 1/7 / 6/7; no new EMA9/21 crossover. ADR14 3,036.5714 USDC, 91.584% used. Original Pine hash unchanged; exact numerical parity remains unverified. Macro-On eight-factor and experimental BTC-only Lab remain separate.
+- No source/test defect justified a code change. Current main branch protection remains disabled; owner/admin action required. Preserve source settings and read-only Pages. No paid feed, secret, live alert, wallet order, automatic trading or profitability claim.
+
+Next: continue prospective capture and inspect the next genuine daily schedule at 23:28Z on Dec 1 (07:28 Manila); improve free capture reliability; continue Classic Macro-Off parity only against authenticated TradingView exports; keep Macro-On and Lab separate.
 ## Latest verified handoff — 2026-12-01 04:35 Asia/Manila (2026-11-30 20:35 UTC)
 
 Current main is signed/verified at `d04eac07ec80b4d58d5724017d80ae83e59d112a`; PR #87 merged. PR CI #46507538185 and main CI #46507642786 both passed **317 tests**. The merge adds target-hit visibility to the causal paper ledger only; no strategy settings, workflows, Macro-On, Macro-Off, Lab or Pages chart changed. `DECISIONS.md` remains unchanged.
