@@ -1,3 +1,10 @@
+## Follow-on scheduled historical-only audit — 2026-11-30 08:24:21 Asia/Manila (2026-11-30 00:24:21 UTC)
+
+- Separate workflow `BTC historical-only archive audit` [#46328694009](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46328694009) completed successfully with every job step passed. This is a third, distinct scheduled research workflow; it is not a candle-capture run or a daily forward paper audit.
+- Downloaded artifact `btc-historical-audit-46328694009` (**15337046070**); ZIP CRC passed and SHA-256 matched GitHub metadata: `6540da600103b940ed65633291898f795eddb6f43e125545d654bafc29f1703c`.
+- Historical-only reconciliation exhaustively read **28 archives** across **3 pages**, with 28 unique capture times and no artifact-limit truncation. It recovered **191 unique 15m**, **96 unique 30m** and **48 unique 1h** historical closed bars; overlapping identical copies were 2,497 / 1,248 / 624 respectively. There are **0 internal historical gaps** between observed edges in each timeframe.
+- This is explicitly `historicalOnly=true`: recovered candles are **not** forward observations, no historical trade signals were generated, and `forwardObservationCoverageUnchanged=true`. Original Pine, Discord, automatic-trading and profitability flags remain false. The historical archive helps reconstruct past candles but does not repair prospective capture cadence or add causal paper-trade outcomes.
+
 ## Fresh handoff — 2026-11-30 08:23:46 Asia/Manila (2026-11-30 00:23:46 UTC)
 
 - Main at audit start: `b58c205f365bb847b82ca58798925c1e3a50e901`; exact-main safety run [#46323695237](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46323695237) passed. PR #68 CI [#46323656346](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46323656346) passed; 316 tests in the recorded suite.
