@@ -1,3 +1,22 @@
+## Latest verified handoff — 2026-12-01 00:09 Asia/Manila (2026-11-30 16:09 UTC)
+
+Main is `3edbd46e6e76838d78d715acbac3341b83265c7f` (signed/verified); PR #82 is merged. All six pages of the exact Actions runs endpoint were inspected: **546 total runs**, **224/224** genuine scheduled captures and **9/9** genuine scheduled daily audits succeeded. Fourteen historical failures are non-scheduled only (8 push, 6 pull_request). #44898036259 is the Nov 21 push smoke; #44897289838 is the first genuine scheduled capture.
+
+Latest capture [#46449053058](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46449053058), run 229 (15:19:51Z), passed 16/16 steps and **316 tests**. All four artifacts passed ZIP CRC, GitHub SHA-256 and embedded JSON hash checks. Raw 15m/30m/1h candles: **2,600/1,300/650**, zero duplicates, non-step intervals or invalid OHLCV; independent reconstruction matched 1,299/649 complete higher-timeframe groups with zero mismatches.
+
+Capture cadence remains unreliable: **223 intervals**, min 38.87m / median 57.03m / p90 78.83m / p95 84.73m / max 104.30m; all 223 exceed 15m. Latest #228→#229 interval **68.93m**. At cutoff #229 was 49.27m old; next 16:22Z cron opportunity had not yet occurred.
+
+Classic Macro-Off latest scores: 15m 0/7 bull, 5/7 bear; 30m 1/7, 5/7; 1h 0/7, 6/7. No new EMA9/21 cross. ADR14 **3,036.57 USDC**, 65.304% used. No new candidate.
+
+**Prior 1h SHORT follow-through:** first observed #225 at 10:50:13Z; first causal entry 11:00Z open **59,668**, risk **769.852989**, stop **60,437.852989**, TP1 **58,898.147011**, TP2 **58,128.294021**, TP3 **57,358.441032**. Four causal bars through 15:00Z. The 14:00–15:00 bar low **58,637** touched TP1; high **59,583** remained below entry, so breakeven activated. Still **OPEN with BE stop active**; 15:00–16:00 bar was not closed at capture. No realized PnL.
+
+Latest daily audit remains genuine scheduled run #17 [#46327090734](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46327090734); next daily schedule 23:28Z is not due. All nine scheduled JSON artifacts were re-downloaded and passed ZIP CRC and SHA-256 checks. #17 has 27 records, 3 duplicates, missing bars 66/20/0, 24h coverage 27/96, 26/48, 23/24, and zero candidates/open/closed/resolved. Across reports: five DATA_GAP, one legacy OPEN after two bars, one noncausal legacy SL excluded; zero verified causal outcomes. Fee assumption 7 bps per side is illustrative. All trading, alert and profitability flags remain false.
+
+Original Pine source identity rechecked (64,246 bytes, SHA `00d41c3a…`). Macro-Off remains EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5 and 1R/2R/3R. Pine built-in tracker enters signal close; causal ledger enters first later observed open. Numerical parity remains unverified (VWAP/session, lower-timeframe `request.security`, DMI/ADX/ATR initialization, ADR day boundary, +0.297805 USDC screenshot discrepancy, no authenticated contiguous TradingView exports). Preserve separate Macro-On eight-factor, experimental Lab, original settings and Pages chart.
+
+**Admin action needed:** main remains unprotected, required status checks are off and rulesets are empty. Owner/admin must enable PR reviews, required CI and force-push/deletion protection. No source-code failure was found; this update is documentation-only. Next: continue causal follow-through, inspect daily run 18 after 23:28Z, improve free capture reliability and obtain authenticated TradingView exports.
+
+
 ## Latest verified handoff — 2026-11-30 22:41:10 Asia/Manila (14:41:10 UTC)
 
 Audit-base main is `5b8b8002d62efd3b58776edb0b334c77c4e439d3` (signed/verified); PR #81 merged. Full Actions pagination: **543 runs**, **223/223** genuine scheduled captures and **9/9** genuine scheduled daily audits succeeded. Fourteen historical failures are non-scheduled only (8 push, 6 pull_request). #44898036259 is a successful push smoke (2 records, 0 trades); #44897289838 is the first genuine scheduled capture.
