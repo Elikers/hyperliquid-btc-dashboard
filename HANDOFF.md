@@ -1,3 +1,15 @@
+## Latest verified handoff — 2026-11-30 21:38:39 Asia/Manila
+
+Main is `8779025b0af2531a0c4172c5acc31a3fb982e89d` (signed/verified); PR #80 is merged. The current audit paginated all 540 Actions runs: 222/222 scheduled captures and 9/9 scheduled daily audits succeeded; 14 historical failures are non-scheduled (8 push, 6 pull_request). Latest capture #227 is 12:46:15Z; no later capture is present at the 13:38:39Z cutoff. Capture cadence remains poor (221 intervals; median 56.95m, all >15m). All 4 capture and 9 daily JSON artifacts passed ZIP CRC and GitHub SHA-256 checks.
+
+Latest Macro-Off observation has no new EMA9/21 cross. Prior 1h SHORT remains OPEN after one causally eligible hourly bar from 11:00–12:00Z; the next hourly bar has not yet been captured prospectively. Daily audit #17 still has 27 records, 3 duplicates, missing bars 66/20/0 and zero causal outcomes. Do not treat zero trades or two-bar legacy OPEN as profitability evidence.
+
+Verified parity distinction: original Pine's built-in tracker enters at signal-bar close and skips that entry bar; the forward ledger deliberately waits for the first later observed candle open at/after first observation, re-anchors the same ATR14×1.5 risk distance, and resolves only uninterrupted later bars. Keep these two entry conventions distinct. Macro-Off source settings remain EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5, 1R/2R/3R; numerical parity is still unverified. Preserve separate Macro-On eight-factor and experimental Lab paths, docs/ Pages chart, and original source settings.
+
+Next: improve free best-effort capture reliability without paid feeds; collect later causal bars for the open 1h candidate; inspect next scheduled daily audit at 23:28Z; obtain authenticated contiguous TradingView exports; continue parity without tuning source settings. Main branch protection is still disabled and requires owner/admin action. No source-code failure was found; this PR is documentation-only.
+
+---
+
 ## Fresh handoff — 2026-11-30 21:27:34 Asia/Manila (13:27:34 UTC)
 
 - Audit base main: `4c776b39449cd5fbc988c8d58b3ac20e44b7a66a` (signed/verified); PR #79 merged. Compare from its parent confirms only the three research documentation files changed.
