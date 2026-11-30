@@ -1,3 +1,16 @@
+## Connected-GitHub verification — 2026-11-30 18:52:38 Asia/Manila (10:52:38 UTC)
+
+- Main: `2bd6d23b110eb96196bfa1d382234f8a496ce240`; PR #77 merged. Compare from previous main shows only `PROJECT_STATE.md`, `HANDOFF.md` and this file changed.
+- All 532 Actions runs were paginated from the requested latest-100 endpoint. Genuine scheduled capture **220/220 success**, daily audit **9/9 success**; zero scheduled failures/incomplete. Historical failures are 14 non-scheduled only (8 push, 6 pull_request). Reference #44898036259 is a push smoke; #44897289838 is the first scheduled capture.
+- Capture run #225 (#46403673278, 10:50:07Z) passed all steps and 316 pre-sampling tests. Its four artifacts passed ZIP CRC, GitHub SHA-256 and embedded JSON hash checks. Raw candle counts 2,600/1,300/650, no duplicates/gaps/invalid OHLCV; cross-timeframe aggregation has 1,299 30m and 649 1h complete matches with zero mismatches.
+- 219 capture intervals: 38.87m min, 56.92m median, 78.85m p90, 85.30m p95, 104.30m max; all exceed 15m. Cron is best-effort, not a guaranteed 15m service.
+- Latest Classic Macro-Off observation: 1h SHORT raw EMA9/21 crossover, 5/7 bearish, no blocked gates; 15m/30m no new cross. The 1h signal was first observed after its candle open, so wait for the first later executable hourly open and re-anchor; no causal paper entry/outcome is established. Macro-On eight-factor and experimental Lab remain separate.
+- Nine daily JSON archives all passed CRC/SHA. Latest #17: 27 records, 3 duplicates, missing 66/20/0, rolling coverage 27/96,26/48,23/24, no candidates or causal outcomes. Older reports contain five DATA_GAP, one OPEN after two bars and one noncausal SL excluded from performance. 7 bps one-way-per-side cost is illustrative; all safety/profitability flags false.
+- Original Pine Library source SHA `00d41c3a…`; source-level Macro-Off settings and seven factors were rechecked. Numerical parity remains unverified due VWAP anchoring, request.security merging, DMI/ADX/ATR initialization, ADR session boundary and the +0.297805 USDC screenshot discrepancy. No settings tuned.
+- **Repository protection:** GitHub main-branch metadata says `protected=false`, required status-check enforcement off, and rulesets endpoint empty. Owner/admin should enable protection requiring PR reviews and CI; no settings changed.
+- No source-code/test repair was justified. No paid feeds, secrets, live Discord alerts, wallet orders, automatic trading or profitability claims introduced.
+
+
 ## Fresh connected-GitHub QA snapshot — 2026-11-30 16:17:48 Asia/Manila (08:17:48 UTC)
 
 - Read `PROJECT_STATE.md`, `DECISIONS.md`, `HANDOFF.md` and `research/VERIFICATION_STATUS.md` before live inspection. Current `main` is [`d1a3b3cd88a4c6828129b507399bd3a92be3eae9`](https://github.com/Elikers/hyperliquid-btc-dashboard/commit/d1a3b3cd88a4c6828129b507399bd3a92be3eae9). Its latest PR #76 merge changed documentation only; current source/workflow hashes were inspected and no strategy, capture, daily-audit, Macro-On, Macro-Off, Lab or Pages code changed.

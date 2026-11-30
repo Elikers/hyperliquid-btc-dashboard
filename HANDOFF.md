@@ -1,3 +1,16 @@
+## Fresh handoff — 2026-11-30 18:52:38 Asia/Manila (10:52:38 UTC)
+
+- Main at audit start: `2bd6d23b110eb96196bfa1d382234f8a496ce240` (signed/verified); PR #77 merged. Changes since `d1a3b3c` are documentation-only.
+- Full Actions pagination: **220/220** genuine scheduled captures and **9/9** genuine scheduled daily audits succeeded. Fourteen historical failures are non-scheduled only (8 push, 6 pull_request). Push smoke #44898036259 is not a scheduled audit; first genuine scheduled capture is #44897289838.
+- Latest capture #46403673278 (run 225, 10:50:07Z) passed all 16 steps and pre-sampling compile/tests (**316 passed**). Four artifacts were downloaded; ZIP CRC and GitHub SHA-256 verified. Raw 15m/30m/1h bars: **2,600/1,300/650**, no duplicates, internal gaps or invalid OHLCV; 1,299/649 complete cross-timeframe groups matched with zero mismatches.
+- Capture cadence remains poor: **219** intervals, 38.87m min / 56.92m median / 78.85m p90 / 85.30m p95 / 104.30m max; every interval exceeds 15m. Cron is eight best-effort opportunities/hour, not a guaranteed collector.
+- Latest Classic Macro-Off forward evidence contains one 1h SHORT crossover at 5/7, first observed 10:50Z after its signal candle had already opened. It is a research-only candidate awaiting a causal 11:00Z hourly open; no causal entry/outcome yet. Macro-On eight-factor remains separately blocked by unverified NQ1! provenance; Lab stays separate.
+- All nine scheduled daily JSON artifacts were re-downloaded; ZIP CRC and SHA-256 matched. Latest #17: 27 records, 3 duplicates, missing 66/20/0, coverage 27/96,26/48,23/24, zero candidates/open/closed/awaiting/resolved. Across nine reports: five DATA_GAP, one OPEN after two bars, one noncausal SL discarded; zero verified causal outcomes. 7 bps/side is illustrative.
+- **Admin action needed:** GitHub branch metadata reports `main` unprotected, required status-check enforcement off and no rulesets. Owner/admin should enable PR reviews and required CI. No settings were changed.
+- Pine source SHA remains `00d41c3a…`; source-level Macro-Off mapping remains EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5 and 1R/2R/3R with BE after TP1. Numerical parity remains unverified (VWAP/session anchor, lower-timeframe request.security merge, DMI/ADX/ATR seeding, ADR day boundary and +0.297805 USDC screenshot discrepancy).
+- No code/test failure warranted a source change. Preserve original Pine settings, separate Macro-On, Classic Macro-Off, experimental Lab and read-only Pages. No paid feeds, secrets, live alerts, wallet orders or automatic trading.
+
+
 ## Fresh connected-GitHub QA snapshot — 2026-11-30 16:17:48 Asia/Manila (08:17:48 UTC)
 
 - Read `PROJECT_STATE.md`, `DECISIONS.md`, `HANDOFF.md` and `research/VERIFICATION_STATUS.md` before live inspection. Current `main` is [`d1a3b3cd88a4c6828129b507399bd3a92be3eae9`](https://github.com/Elikers/hyperliquid-btc-dashboard/commit/d1a3b3cd88a4c6828129b507399bd3a92be3eae9). Its latest PR #76 merge changed documentation only; current source/workflow hashes were inspected and no strategy, capture, daily-audit, Macro-On, Macro-Off, Lab or Pages code changed.
