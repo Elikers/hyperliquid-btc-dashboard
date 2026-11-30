@@ -1,3 +1,17 @@
+## Latest verified handoff — 2026-12-01 07:34:28 Asia/Manila
+
+Main is signed/verified at 08184e4c3508d0005d523416b6f3757e4bc00f69. Main safety run [#46537486544](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46537486544) passed 318 tests. Latest genuine scheduled capture is [#46537732209](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46537732209), run 237: 16/16 steps, 318 tests, 2,600/1,300/650 closed candles and all four artifact CRC/SHA checks passed. Raw OHLCV has no duplicates, internal gaps or invalid values; cross-timeframe rebuild has zero mismatches.
+
+- Actions: 578 total; capture 232/232 scheduled successes plus 5 push; daily audit 9/9 scheduled successes plus 10 push (9 success, 1 historical failure). Fifteen historical failures are non-scheduled only (8 push, 7 pull_request); zero scheduled failures/incomplete runs. #44898036259 is push smoke; #44897289838 is first scheduled capture.
+- Cadence remains unacceptable for a 15-minute target: 231 intervals, 38.87m minimum / 57.32m median / 78.73m p90 / 84.67m p95 / 104.30m maximum; all 231 exceed 15m. Latest #236→#237 gap 66.87m. These are run-start gaps, not exact missed cron slots.
+- Latest Classic Macro-Off: 15m 6/7 bull, 1/7 bear; 30m 6/7 bull, 0/7 bear with a raw LONG crossover blocked outside session; 1h 4/7 bull, 2/7 bear with no new cross. No candidate or risk ladder. ADR14 3,036.5714 USDC, 91.584% used.
+- Latest scheduled daily JSON remains #17; next daily schedule is Dec 1 23:28Z (Dec 2 07:28 Manila), future at this handoff. All nine historical scheduled JSONs passed CRC/SHA, but their pre-D-014 general ledger/coverage included five push capture artifacts. Do not relabel old coverage schedule-only. New push validation #19 confirms the fixed collector uses only successful scheduled capture sources: 20 records, 0 duplicates, 20 source IDs, nonScheduledArtifactsExcluded=true; one 1h DATA_GAP after one eligible bar; no resolved trade.
+- Legacy two-bar OPEN and noncausal SL remain excluded from performance interpretation. Seven bps/side is illustrative. No resolved causal outcomes; no profitability evidence.
+- Original Pine source hash remains 00d41c3abfccb3747506185bf0515684b5d8cdaa4b85c4546384914e623f34de; preserve EMA9/21, Macro-Off 5/7, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor and Lab remain separate. Numerical Pine parity remains unverified.
+- Main branch protection is still disabled; owner/admin action is required. Keep Pages chart and original settings unchanged.
+
+Next: continue prospective capture; inspect the next genuine scheduled daily audit; investigate free capture cadence; continue Classic Macro-Off parity only against authenticated TradingView exports; obtain owner/admin branch protection. No paid feed, secret, live alert, wallet order, automatic trading or profitability claim.
+
 ## Post-merge verification snapshot — 2026-12-01 07:30:39 Asia/Manila (2026-11-30 23:30:39 UTC)
 
 - PR [#90](https://github.com/Elikers/hyperliquid-btc-dashboard/pull/90) is merged. Current main is signed/verified at `6e1cc3ba8b99e9d48527f1135024a702b42057b1`, parent `c5b8e7229f2d386e65793335727eeae9f242f733`. It contains the scheduled-only paper-evidence collector, regression tests, D-014 and the previous audit docs. Main push CI [#46537177429](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46537177429) passed syntax, safety and **318 tests**.
