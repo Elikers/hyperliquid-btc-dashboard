@@ -1,3 +1,19 @@
+## Latest verified handoff — 2026-11-30 22:41:10 Asia/Manila (14:41:10 UTC)
+
+Audit-base main is `5b8b8002d62efd3b58776edb0b334c77c4e439d3` (signed/verified); PR #81 merged. Full Actions pagination: **543 runs**, **223/223** genuine scheduled captures and **9/9** genuine scheduled daily audits succeeded. Fourteen historical failures are non-scheduled only (8 push, 6 pull_request). #44898036259 is a successful push smoke (2 records, 0 trades); #44897289838 is the first genuine scheduled capture.
+
+Latest capture #46436098159 (run 228, 14:10:55Z) passed 16/16 steps and pre-sampling **316 tests**. All four capture ZIPs passed CRC and GitHub SHA-256 verification; forward/Lab/history embedded hashes independently matched. Raw closed 15m/30m/1h bars: **2,600/1,300/650**, no duplicate timestamps, non-step intervals or invalid OHLCV; independent 15m reconstruction matched all **1,300 30m** and **650 1h** groups with zero OHLCV mismatches.
+
+Capture cadence remains poor: **222 intervals**, 38.87m min / 57.03m median / 78.85m p90 / 84.73m p95 / 104.30m max; all exceed 15m. Latest #227→#228 gap **84.67m**. Cron is eight best-effort opportunities/hour, not a guaranteed 15-minute collector.
+
+Latest Classic Macro-Off record has no new EMA9/21 crossover on 15m/30m/1h; each is 0/7 bull, 6/7 bear. ADR14 **3,036.57 USDC**, 54.667% used. No new candidate or risk ladder. The prior 1h SHORT first observed 10:50:13Z now has **three** causal 11:00–14:00 hourly bars after first eligible open **59,668**. Re-anchored stop **60,437.853**, TP1 **58,898.147**; none of the three bars touched stop or TP1. It remains **OPEN after three causal bars**, not a resolved result.
+
+All nine genuine scheduled daily JSON artifacts were re-downloaded; all ZIP CRC and SHA-256 checks passed. Latest daily audit #17 remains 27 records, 3 duplicates, missing ledger bars 66/20/0, 24h coverage 27/96, 26/48, 23/24, zero candidates/open/closed/resolved. Across reports: five DATA_GAP, one legacy OPEN after two bars, one noncausal legacy SL excluded; zero verified causal outcomes. The 7 bps/side fee is illustrative. #17 predates the newer #225 candidate and its follow-through; next daily schedule 23:28Z is not due yet.
+
+Original Pine source SHA remains `00d41c3a…`; Classic Macro-Off remains EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5 and 1R/2R/3R. Original Pine tracker enters at signal close; the causal ledger uses the first later observed open. Numerical parity remains unverified (VWAP/session anchor, lower-timeframe `request.security` merge, DMI/ADX/ATR initialization, ADR daily boundary, +0.297805 USDC screenshot discrepancy, and no authenticated contiguous TradingView exports). Preserve separate Macro-On eight-factor and experimental Lab, docs/Pages chart, and original settings.
+
+**Admin action needed:** main remains unprotected, required status checks are off and rulesets are empty. Owner/admin must enable PR reviews, required CI and force-push/deletion protection. No source-code failure was found; this audit update is documentation-only.
+
 ## Latest verified handoff — 2026-11-30 21:38:39 Asia/Manila
 
 Main is `8779025b0af2531a0c4172c5acc31a3fb982e89d` (signed/verified); PR #80 is merged. The current audit paginated all 540 Actions runs: 222/222 scheduled captures and 9/9 scheduled daily audits succeeded; 14 historical failures are non-scheduled (8 push, 6 pull_request). Latest capture #227 is 12:46:15Z; no later capture is present at the 13:38:39Z cutoff. Capture cadence remains poor (221 intervals; median 56.95m, all >15m). All 4 capture and 9 daily JSON artifacts passed ZIP CRC and GitHub SHA-256 checks.
