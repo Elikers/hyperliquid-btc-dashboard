@@ -21,7 +21,7 @@ def metadata(id,run,*,branch="main",name=None,created="2026-11-21T11:03:00Z",
             "workflow_run":{"id":run,"head_branch":branch}}
 
 
-def observation():
+def observation(captured_at="2026-11-21T10:46:00+00:00"):
     steps={"15m":900000,"30m":1800000,"1h":3600000}
     frames={}
     for tf,step in steps.items():
@@ -34,7 +34,7 @@ def observation():
     value={"kind":"HYPERLIQUID_BTC_FORWARD_PAPER_EVIDENCE_V1",
            "model":"VIPRASOL_CLASSIC_MACRO_OFF",
            "source":"Hyperliquid BTC public closed candles",
-           "capturedAtUtc":"2026-11-21T10:46:00+00:00",
+           "capturedAtUtc":captured_at,
            "originalViprasolVerified":False,"discordEligible":False,
            "automaticTrading":False,"timeframes":frames}
     value["recordSha256"]=hashlib.sha256(json.dumps(
@@ -148,6 +148,29 @@ class CollectTests(unittest.TestCase):
         self.assertIn("closedCandleCoverage",output)
         self.assertGreater(output["closedCandleCoverage"]["byTimeframe"]["15m"]["unobservedClosedBars"],0)
         self.assertFalse(output["closedCandleCoverage"]["profitabilityClaimAllowed"])
+
+    def test_excludes_capture_timestamp_outside_24h_window(self):
+        docs=[metadata(44,4400)]
+        stale=observation("2026-11-21T09:59:59+00:00")
+        runs=[{"id":4400,"name":"Capture BTC research candles",
+               "event":"schedule","head_branch":"main",
+               "status":"completed","conclusion":"success",
+               "created_at":"2026-11-21T11:03:00Z"}]
+        def opener(request,timeout=30):
+            url=request.full_url
+            if "/actions/artifacts/44/zip" in url:
+                return Response(zipped(stale))
+            if "/workflows/btc-forward-capture.yml/runs" in url:
+                return Response(json.dumps({"workflow_runs":runs}).encode())
+            if "page=1" in url:
+                return Response(json.dumps({"artifacts":docs}).encode())
+            return Response(json.dumps({"artifacts":[]}).encode())
+        output=collect_daily("Elikers/hyperliquid-btc-dashboard","fake-token",
+                             now=NOW,opener=opener)
+        self.assertEqual(output["collection"]["artifactCount"],0)
+        self.assertEqual(output["collection"]["sourceRunIds"],[])
+        self.assertEqual(output["byTimeframe"]["15m"]["uniqueClosedBars"],0)
+        self.assertFalse(output["profitabilityClaimAllowed"])
 
     def test_missing_artifacts_not_profitable(self):
         def empty(request,timeout=30):
