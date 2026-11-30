@@ -203,7 +203,8 @@ class CollectTests(unittest.TestCase):
 
     def test_explicit_limit(self):
         with self.assertRaises(ValueError):
-            select_artifacts([],after=NOW,limit=0)
+            select_artifacts([],after=NOW,
+                             successful_scheduled_run_ids=set(),limit=0)
 
 
 if __name__=="__main__":
