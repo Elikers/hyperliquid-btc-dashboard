@@ -1,3 +1,17 @@
+## Connected-GitHub verification — 2026-11-30 21:38:39 Asia/Manila (13:38:39 UTC)
+
+- Main `8779025b0af2531a0c4172c5acc31a3fb982e89d` signed/verified; PR #80 merged. Compare from `4c776b3` shows only three documentation files changed.
+- All 540 Actions runs paginated. Scheduled capture **222/222 success**; scheduled daily audit **9/9 success**; zero scheduled failures/incomplete. Historical failures: 14 non-scheduled (8 push, 6 pull_request). #44898036259 is push smoke; #44897289838 first scheduled capture.
+- Latest capture #227 [#46421818260](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46421818260) passed 16/16 steps and 316 tests. Four capture artifacts plus nine scheduled daily JSON artifacts passed ZIP CRC and SHA-256 metadata verification; three embedded capture JSON hashes also matched.
+- Capture cadence: 221 intervals, 38.87m min / 56.95m median / 78.73m p90 / 84.73m p95 / 104.30m max; all >15m. Raw candles 2,600/1,300/650; no duplicates, gaps or invalid OHLCV; cross-timeframe 1,299/649 complete groups, zero mismatches.
+- Macro-Off latest: 15m 1/7 bull,5/7 bear; 30m 1/7,5/7; 1h 0/7,5/7; no new cross. ADR14 3,036.5714 USDC; usage 54.667% on 15m/30m and 46.599% on 1h. Prior 1h SHORT remains open after one causal 11:00–12:00 bar; no later hourly bar is yet in a prospective artifact.
+- Daily #17: 27 records, 3 duplicates, missing 66/20/0, coverage 27/96,26/48,23/24, zero candidates/open/closed/resolved. Historical anomalies: five DATA_GAP, one OPEN after two bars, one noncausal legacy SL excluded from performance. 7 bps one-way-per-side fee is illustrative; flags false.
+- Original Pine built-in tracker enters at signal-bar close and skips entry-bar evaluation. Forward paper ledger deliberately enters at first later observed bar open at/after capture time and re-anchors ATR risk; these are different entry conventions, not exact trade-tracker parity. Original source SHA `00d41c3a…`; EMA9/21, 5/7 of seven, ADR14, ATR14×1.5, 1R/2R/3R unchanged.
+- Numerical Pine parity remains unverified: VWAP/session anchor, `request.security` merge, DMI/ADX/ATR initialization, ADR session boundary, +0.297805 USDC discrepancy and missing contiguous authenticated TradingView exports. Macro-On and Lab remain separate.
+- Main protection disabled (`protected=false`, no required checks, rulesets empty); owner/admin action required. No code repair justified; documentation-only update, no live trading/alerts or profitability claim.
+
+---
+
 ## Connected-GitHub verification — 2026-11-30 21:27:34 Asia/Manila (13:27:34 UTC)
 
 - Audit base main `4c776b39449cd5fbc988c8d58b3ac20e44b7a66a` (signed/verified); PR #79 merged. Compare from its parent shows only `PROJECT_STATE.md`, `HANDOFF.md` and this verification file changed.
