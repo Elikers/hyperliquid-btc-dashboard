@@ -1,3 +1,16 @@
+## Fresh handoff — 2026-12-02 00:29:52 Asia/Manila (2026-12-01 16:29:52 UTC)
+
+- Main: `75ac8b6124c3d254da6426cfdbd61165315a0fdb`, signed/verified. PR #108 merged documentation-only. PR CI #46681729322 and post-merge main CI #46681851784 passed **319 tests**.
+- Actions API: **625** runs. Genuine main-branch scheduled capture **240/240** and daily audit **10/10** successful; **15** historical failures are push/pull_request only (8/7), zero scheduled failures and zero incomplete runs. Keep push smoke #44898036259 separate from first scheduled capture #44897289838.
+- Latest scheduled capture [#245 / #46683967940](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46683967940) started 15:50:39Z, completed successfully with all 16 steps and **319 tests**. At 16:29:52Z it is 39.22m old; #244→#245 gap 131.52m. Across 239 intervals: 38.87m min, 57.57m median, 83.63m p90, 90.62m p95, 150.03m max; all exceed 15m. Eight cron opportunities/hour remain best-effort, not a 15-minute guarantee.
+- All four #245 archives downloaded, ZIP CRC and GitHub SHA-256 metadata verified; embedded forward/historical/Lab JSON digests matched. Raw 15m/30m/1h bars 2,600/1,300/650, zero duplicates/gaps/invalid OHLCV; 1,299 complete 30m and 649 complete 1h aggregates reconstructed with zero mismatches.
+- Independent Macro-Off recomputation matches 15m 4/7 bull–2/7 bear, 30m 4/7–3/7, 1h 7/7–0/7; no new EMA cross. ADR14 3,106.357143 USDC, usage 72.3355%; ATR14 323.602667/404.519076/545.843182; 1.5× distances 485.404000/606.778613/818.764773. Internal research only, not TradingView parity.
+- All ten scheduled daily JSON archives re-downloaded and verified. Latest #20: 21 records, 0 duplicates, missing bars 74/27/3, strict coverage 20/96,20/48,20/24; one causal 1h SHORT remains DATA_GAP after one forward bar. Across reports: six DATA_GAP, one legacy OPEN after two bars, one noncausal legacy SL excluded, zero valid resolved causal outcomes. 7 bps/side is illustrative.
+- Next daily schedule: 2026-12-01 23:28Z (Dec 2, 07:28 Manila); not due at this cutoff. Inspect only after its genuine `event=schedule` execution.
+- Next: investigate free GitHub Actions capture reliability without claiming exact missed cron slots; continue authenticated TradingView full-bar parity (VWAP/session anchor, lower-timeframe `request.security` merge, DMI/ADX/ATR initialization, ADR day boundaries and +0.297805 USDC screenshot discrepancy); preserve separate Macro-Off, Macro-On eight-factor and experimental Lab; keep Pages read-only.
+- `main.protected=false`; rulesets empty; branch-protection read returns 403 to this integration. Owner/admin action is required. `docs/index.html` and `docs/app.js` unchanged. No source/workflow repair was justified. No paid feeds, secrets, live alerts, wallet orders, automatic trading or profitability claims.
+
+
 ## Fresh handoff — 2026-12-01 23:34:59 Asia/Manila (15:34:59 UTC)
 
 - Main: `1da93e6faa0de92f7930938df4ab649a57984616`, signed/verified. PR #107 merged documentation-only; PR CI #46676334058 and post-merge main CI #46676419960 passed **319 tests**.
