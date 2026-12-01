@@ -1,3 +1,25 @@
+## Connected-GitHub verification — 2026-12-01 13:29:47 Asia/Manila (05:29:47 UTC)
+
+### Capture and workflow evidence
+
+- Main SHA 3210625a0d20525716a0a8cc802f42f186a408ea is signed/verified. PR #97 is merged; PR CI #46578657598 and main push CI #46578708330 passed. The current safety suite is 319 tests. No source or workflow change was needed.
+- Exact Actions inventory: 597 total runs; 235/235 completed successful main-branch capture event=schedule runs; 10/10 completed successful main-branch daily-audit event=schedule runs; zero scheduled failures or incomplete executions. All 15 failures are non-scheduled (8 push, 7 pull_request). #44898036259 is event=push; #44897289838 is event=schedule.
+- Latest capture #240 / #46577290579 (event=schedule) started 04:39:23Z and passed all 16 steps. At 05:29:47Z it was 50m24s old; no #241 exists in the inventory. #239→#240 was 119.02m. Across 234 intervals: 38.87m min, 57.42m median, 79.25m p90, 85.35m p95, 128.32m max; all exceed 15m. Run-start gaps are not exact missed cron slots.
+
+### Artifact integrity and daily paper ledger
+
+- Capture #240 archives #15453336655, #15452962303, #15453615894 and #15453511310 all passed ZIP CRC and GitHub SHA-256 metadata checks. Embedded forward/Lab/historical digests recomputed exactly. Raw candles are 2,600/1,300/650 for 15m/30m/1h, with no duplicates, internal gaps or invalid OHLCV; 15m aggregation matches all 1,300 complete 30m groups and 649 complete 1h groups, zero mismatches.
+- All ten genuine scheduled daily JSON artifacts (#7–#13, #15, #17, #20) were downloaded and checked; all ZIP CRC and SHA-256 metadata values match. Historical pre-D-014 reports remain mixed-event history and must not be retroactively labeled schedule-only.
+- Latest daily #20 / #46543203541 artifact #15437895611: 21 source records, 0 duplicate observations, ledger missing bars 74/27/3, strict 24h coverage 20/96,20/48,20/24, no continuous timeframe. All 21 source IDs match successful main-branch event=schedule capture runs. One causal 1h SHORT remains DATA_GAP after one eligible forward candle; no target/exit and zero resolved outcomes. 7 bps one-way per side is illustrative only.
+- Across the ten rolling reports: six DATA_GAP, one OPEN after only two bars, one legacy noncausal SL; zero valid resolved causal outcomes. Rolling reports are not independent samples. The two-bar OPEN and noncausal SL are not performance evidence. All profitability, original-source, Discord and automatic-trading flags remain false.
+
+### Original Viprasol parity status
+
+- Original Library Pine v6 source was re-materialized: 64,246 bytes, SHA-256 00d41c3abfccb3747506185bf0515684b5d8cdaa4b85c4546384914e623f34de. Macro-Off is an explicit override of source default Macro-On: EMA9/21 closed-bar crossover, seven technical factors, threshold 5/7, 15m RSI14 confirmation, ADR14/100%, ATR14×1.5, 1R/2R/3R, breakeven after TP1, Europe/US sessions and weekend block.
+- Current Python Macro-Off remains separately implemented with macroFactorEnabled=false. Macro-On eight-factor remains separate and requires aligned NQ1! provenance; experimental BTC-only Lab remains separate with ADR disabled. No settings were changed.
+- Full numerical parity remains unverified: UTC VWAP versus Pine session anchor, lower-timeframe request.security merge, DMI/ADX and ATR initialization, ADR daily-session boundary, +0.2978 USDC historical stop difference, and lack of authenticated contiguous TradingView 15m/30m/1h exports including zero-signal bars.
+- No new code/test defect justified a fix. The public Pages chart remains read-only; no paid feed, secret, live alert, wallet order or automatic trading was introduced.
+
 ## Fresh connected-GitHub QA snapshot — 2026-12-01 12:41:48 Asia/Manila (04:41:48 UTC)
 
 - Re-read PROJECT_STATE.md, DECISIONS.md, HANDOFF.md and research/VERIFICATION_STATUS.md before this audit. Current main is signed/verified at dfb1e605cca983f3401efab7eb16ad3d4dc8e9bc. PR [#96](https://github.com/Elikers/hyperliquid-btc-dashboard/pull/96) is merged. Comparing d3bea3432d2b27c4843613ef6878b5a5dbefe63f to current main shows PR #96 changed only HANDOFF.md, PROJECT_STATE.md and research/VERIFICATION_STATUS.md; no strategy source, workflow, original Pine setting, or docs/** Pages chart changed. Exact-main safety run [#46574859272](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46574859272) passed syntax, offline market-data/parity tests, no-live-alert check and 319 tests.
