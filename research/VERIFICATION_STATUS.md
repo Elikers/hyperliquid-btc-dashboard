@@ -1,3 +1,15 @@
+## Fresh scheduled-capture follow-up — 2026-12-02 05:38:01 Asia/Manila (2026-12-01 21:38:01 UTC)
+
+- PR [#116](https://github.com/Elikers/hyperliquid-btc-dashboard/pull/116) merged as signature-verified main commit `38f3fa0fd33c855206c2b5847c94864aa0a2252c`; PR CI #46750738155 and post-merge main CI [#46750822336](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46750822336) passed 319 tests.
+- Actions inventory: 644 total runs; 243/243 genuine scheduled captures and 10/10 genuine scheduled daily audits successful; zero scheduled failures/incomplete; 15 historical failures are push/pull_request only.
+- New scheduled capture #248 / [#46750300093](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46750300093) completed at 21:34:31 UTC, snapshot 21:34:16.131 UTC. All four archives passed ZIP CRC and GitHub SHA-256; 2,600/1,300/650 raw candles passed duplicate/gap/OHLCV checks and cross-timeframe reconstruction.
+- Snapshot age 3.75 minutes at cutoff, but #247→#248 interval was 125.15 minutes. Across 242 intervals, median 57.90m, max 150.03m, all >15m; objective remains unmet.
+- Classic Macro-Off #248 scores: 15m 0/7 bull, 5/7 bear; 30m 0/7, 5/7; 1h 2/7, 3/7; no new crossover/candidate. ADR14 3,106.3571 USDC, 72.3355% used; ATR14 220.549230/333.047068/514.929115.
+- Daily audit #21 not yet due; #20 remains latest. No valid resolved causal outcomes; 7 bps/side remains illustrative and all profitability/trading flags false. Main remains unprotected; owner/admin branch-protection action required.
+- Full details: [research/DEC2_0538_CAPTURE_248_AUDIT.md](research/DEC2_0538_CAPTURE_248_AUDIT.md).
+
+---
+
 ## Fresh connected-GitHub QA — 2026-12-02 05:30:30 Asia/Manila (2026-12-01 21:30:30 UTC)
 
 - Current main before this documentation PR: `cfe0badcc47394dc8ef8899b815c5560d9e2dc34`, signature verified. PR [#115](https://github.com/Elikers/hyperliquid-btc-dashboard/pull/115) is merged; its PR CI [#46748062331](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46748062331) and main CI [#46748169099](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46748169099) passed; main log confirms **319 tests**.

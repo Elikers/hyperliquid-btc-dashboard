@@ -1,3 +1,15 @@
+## Fresh scheduled-capture follow-up — 2026-12-02 05:38:01 Asia/Manila (2026-12-01 21:38:01 UTC)
+
+- PR [#116](https://github.com/Elikers/hyperliquid-btc-dashboard/pull/116) merged as signature-verified main commit `38f3fa0fd33c855206c2b5847c94864aa0a2252c`. PR CI #46750738155 and post-merge main CI [#46750822336](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46750822336) passed **319 tests**.
+- Fresh seven-page Actions inventory: 644 total runs; genuine scheduled main captures **243/243**, daily audits **10/10**, zero scheduled failures/incomplete; 15 historical failures remain non-scheduled only.
+- New genuine scheduled capture [#248 / #46750300093](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46750300093) completed at 21:34:31 UTC, snapshot 21:34:16.131 UTC. Its four archives passed ZIP CRC and GitHub SHA-256 checks; raw candles are 2,600/1,300/650 with zero duplicates, internal gaps or invalid OHLCV; cross-timeframe reconstruction passed.
+- The new snapshot is fresh (3.75 minutes old at cutoff), but #247→#248 took **125.15 minutes**. Across 242 intervals, median is 57.90m, maximum 150.03m, and all 242 exceed 15m. #249 was not yet present; the 15-minute objective remains unmet.
+- #248 Classic Macro-Off scores: 15m 0/7 bull, 5/7 bear; 30m 0/7, 5/7; 1h 2/7, 3/7. No new EMA9/21 crossover or candidate. ADR14 3,106.3571 USDC / 72.3355% used; ATR14 220.549230 / 333.047068 / 514.929115.
+- Daily audit #21 is not yet due (2026-12-02 07:28 Manila); #20 remains the latest. All prior ten scheduled JSON artifacts remain CRC/SHA verified, with zero valid resolved causal outcomes and all profitability/trading flags false.
+- Full #248 archive hashes, candle checks, factor results, and current daily-audit/safety details: [research/DEC2_0538_CAPTURE_248_AUDIT.md](research/DEC2_0538_CAPTURE_248_AUDIT.md).
+
+---
+
 ## Fresh connected-GitHub QA — 2026-12-02 05:30:30 Asia/Manila (2026-12-01 21:30:30 UTC)
 
 - Current main before this documentation PR: `cfe0badcc47394dc8ef8899b815c5560d9e2dc34`, signature verified. PR [#115](https://github.com/Elikers/hyperliquid-btc-dashboard/pull/115) is merged; its PR CI [#46748062331](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46748062331) and main CI [#46748169099](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46748169099) passed; main log confirms **319 tests**.
