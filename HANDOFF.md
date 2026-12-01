@@ -1,3 +1,15 @@
+## Fresh handoff — 2026-12-01 15:18:06 Asia/Manila (07:18:06 UTC)
+
+- Current main: b3967a72a5d81aa87d1a1632b85d93852b1be285 (signature verified). PR #98 merged. The merge diff is docs-only (PROJECT_STATE.md, HANDOFF.md, research/VERIFICATION_STATUS.md); no strategy, workflow, Pine or docs/** Pages code changed. Main safety #46584551275 and capture #241 pre-sampling both passed **319 tests**.
+- Actions: 601 total runs; capture schedule **236/236 success**, daily-audit schedule **10/10 success**; zero scheduled failures/incomplete. All 15 failures are non-scheduled (8 push, 7 pull_request). Keep #44898036259 labeled Nov 21 push smoke and #44897289838 first genuine scheduled capture.
+- Latest capture #241 / #46594061677 started 06:54:15Z, all 16 steps passed, 319 tests. At 07:18:06Z it was 23m51s old. #240→#241 gap **134.87m**. Across 235 intervals median **57.43m**, max **134.87m**, and all exceed 15m. These are run-start gaps, not exact missed cron slots.
+- Capture #241 archives #15460881479, #15460592085, #15460462376, #15459848406 all passed ZIP CRC/SHA. Raw bars 2,600/1,300/650, no duplicate timestamps, internal gaps or invalid OHLCV; 1,299 complete 30m and 649 complete 1h aggregates matched, zero OHLCV mismatches. Classic Macro-Off: 4/7, 6/7, 5/7 bull; no EMA cross; session/no-cross blocked; ADR14 3,106.3571, 48.42% used.
+- Daily #20 / #46543203541 remains latest; #21 due 23:28Z Dec 1. All ten scheduled JSON archives passed CRC/SHA. #20 has 21 schedule-only records, 0 duplicates, missing bars 74/27/3, strict 24h coverage 20/96,20/48,20/24, one causal 1h SHORT DATA_GAP after one forward candle, zero resolved outcomes. Six rolling DATA_GAPs, one two-bar OPEN and one noncausal SL are not performance evidence. 7 bps/side is illustrative.
+- Historical Lab run #12 is historical-only; 15m has two Lab candidates, no earlier holdout, and no forward-profitability inference. Preserve it separately from Classic.
+- Original Pine SHA verified. Keep Classic Macro-Off EMA9/21, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor and BTC-only Lab remain separate. Numerical parity still unverified; do not tune source settings.
+- Pages chart remains read-only. Branch protection remains false/empty to the integration; protection endpoint 403 requires owner/admin verification.
+- No code/test failure warranted a code change. No paid feed, secret, live alert, wallet order, automatic trading or profitability claim was introduced.
+
 ## Fresh handoff — 2026-12-01 13:29:47 Asia/Manila (05:29:47 UTC)
 
 - Current main: 3210625a0d20525716a0a8cc802f42f186a408ea (signature verified). PR #97 merged; PR CI #46578657598 and main push CI #46578708330 succeeded. The 319-test safety suite remains green. Latest documentation PR changed no strategy/workflow/Pine/Pages code.
