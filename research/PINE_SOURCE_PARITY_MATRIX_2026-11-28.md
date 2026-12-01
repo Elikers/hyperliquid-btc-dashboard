@@ -1,3 +1,12 @@
+
+
+## Fresh #245 Macro-Off raw-candle recheck — 2026-12-02 01:34 Asia/Manila
+
+The latest scheduled capture #245 (run #46683967940) was independently downloaded and validated. The four archive ZIP CRC checks and GitHub artifact SHA-256 values passed; forward, historical-only and Lab embedded JSON digests also recomputed correctly. The raw 15m/30m/1h series contains 2,600/1,300/650 closed bars with zero duplicates, internal gaps or invalid OHLCV. Independent 15m aggregation reproduced 1,299 complete 30m and 649 complete 1h bars with zero OHLCV mismatches.
+
+The original Library Pine v6 source was re-materialized at 64,246 bytes and retains SHA-256 `00d41c3abfccb3747506185bf0515684b5d8cdaa4b85c4546384914e623f34de`. The requested Classic selection remains an explicit Macro-Off override of the source's Macro-On default: EMA9/21 closed-bar crossover, seven technical factors at 5/7, 15m RSI14 confirmation, ADR14/100%, ATR14×1.5, 1R/2R/3R, breakeven after TP1, New York sessions and weekend block. No source setting or strategy code changed.
+
+An independent Python recomputation from #245 raw candles reproduced the stored Macro-Off votes: 15m 4/7 bull and 2/7 bear; 30m 4/7 bull and 3/7 bear; 1h 7/7 bull and 0/7 bear. No new EMA9/21 crossover occurred. ADR14 was 3,106.357143 USDC; current UTC-day range 2,247 USDC (72.3355% of ADR). Wilder ATR14 was 323.602667 / 404.519076 / 545.843182 for 15m/30m/1h; ATR×1.5 distances were 485.404000 / 606.778613 / 818.764774. These checks reproduce the research calculation only; they do not prove TradingView parity. VWAP anchor, lower-timeframe `request.security` merge, DMI/ADX and ATR initialization, daily-session boundary and the existing +0.297805 USDC screenshot stop difference remain unresolved. Independent contiguous TradingView exports including zero-signal bars are still required.
 # Original Viprasol Pine v6 source-to-research parity matrix — 2026-12-01
 
 ## Provenance and scope
