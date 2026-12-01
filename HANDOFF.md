@@ -1,3 +1,14 @@
+## Fresh handoff — 2026-12-01 16:22:01 Asia/Manila (08:22:01 UTC)
+
+- Current main `29a00810c66f5599672e94f4b4d52881bf8bd181` is signed/verified; PR #99 merged docs-only. Main safety CI #46598896460 passed **319 tests**.
+- Actions: 603 total; capture schedule **236/236 success**, daily-audit schedule **10/10 success**; zero scheduled failures/incomplete. All 15 failures are non-scheduled (8 push, 7 pull_request). PR #90's initial stale-window test fixture failed in #46536798032, was corrected, and final CI #46536856599 passed. Keep #44898036259 labeled push smoke and #44897289838 first scheduled capture.
+- Latest capture #241 / #46594061677 started 06:54:15Z; at 08:22:01Z it was **87m46s old**, with no #242. #240→#241 was **134.87m**. Across 235 intervals median **57.43m**, max **134.87m**, all exceed 15m. These are run-start gaps, not exact missed cron slots.
+- Capture #241 four archives passed ZIP CRC/SHA and embedded digest checks. Raw bars 2,600/1,300/650; no duplicates, internal gaps or invalid OHLCV; 1,299 complete 30m and 649 complete 1h aggregates matched with zero OHLCV mismatches.
+- Daily #20 / #46543203541 remains latest; #21 next due **23:28Z Dec 1 / 07:28 Manila Dec 2**. All ten daily JSON archives passed CRC/SHA. #20: 21 schedule-only source records, 0 duplicates, missing ledger bars 74/27/3, strict 24h coverage 20/96,20/48,20/24, one causal 1h SHORT DATA_GAP after one forward candle, zero resolved outcomes. Across legacy rolling reports: six DATA_GAP, one two-bar OPEN, one noncausal SL; none establishes profitability. 7 bps/side is illustrative.
+- Classic Macro-Off remains EMA9/21, 5/7, ADR14, ATR14×1.5, 1R/2R/3R and breakeven after TP1. Capture #241 scores 4/7, 6/7, 5/7 bull, no crossover; session/no-cross blocked. Original Pine SHA verified. Macro-On eight-factor and experimental Lab remain separate. Numerical parity remains unverified; do not tune source settings.
+- Pages chart remains read-only. Branch protection remains false/empty to the integration; protection endpoint 403 requires owner/admin verification.
+- No current source/test failure warrants a code change. No paid feed, secret, live alert, wallet order, automatic trading or profitability claim was introduced.
+
 ## Fresh handoff — 2026-12-01 15:18:06 Asia/Manila (07:18:06 UTC)
 
 - Current main: b3967a72a5d81aa87d1a1632b85d93852b1be285 (signature verified). PR #98 merged. The merge diff is docs-only (PROJECT_STATE.md, HANDOFF.md, research/VERIFICATION_STATUS.md); no strategy, workflow, Pine or docs/** Pages code changed. Main safety #46584551275 and capture #241 pre-sampling both passed **319 tests**.
