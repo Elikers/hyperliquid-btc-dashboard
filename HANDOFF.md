@@ -1,3 +1,15 @@
+## Fresh handoff — 2026-12-01 17:24:54 Asia/Manila (09:24:54 UTC)
+
+- Main `4a148e758a82ddeb308e51b00008448ce3e2da0d` is signed/verified; PR #101 merged docs-only. Main safety #46608852547 and latest capture #242 pre-sampling both passed **319 tests**.
+- Actions: 608 total; capture `event=schedule` **237/237**, daily audit `event=schedule` **10/10**; zero scheduled failures/incomplete. All 15 failures are non-scheduled (8 push, 7 pull_request). Keep #44898036259 labeled push smoke and #44897289838 first genuine scheduled capture; early failed daily-audit push #44897739711 was HTTP 401 on artifact redirect.
+- Latest capture #242 / #46616103473 started 09:24:17Z on current main, completed 09:24:32Z, 16/16 steps and 319 tests. Four archives passed ZIP CRC, GitHub SHA-256 and embedded digest checks. Raw bars 2,600/1,300/650, no duplicates/internal gaps/invalid OHLCV; 1,299 complete 30m and 649 complete 1h groups reconstructed exactly.
+- #241→#242 gap **150.03m**. Across 236 scheduled start intervals: min 38.87m, median 57.43m, p90 80.42m, p95 87.72m, max 150.03m; all exceed 15m. This remains the principal operational failure; do not infer exact missed cron slots.
+- Classic Macro-Off #242: 15m 6/7 bull–1/7 bear, 30m 6/7–0/7, 1h 5/7–0/7; no new EMA cross, no candidate. ADR14 3,106.3571 USDC; 15m/30m/1h range usage 61.5512%/55.8854%/55.8854%. ATR14 diagnostic 230.343460/353.615943/516.068501; ×1.5 345.515189/530.423914/774.102752. Not TradingView parity.
+- Daily #20 / #46543203541 remains latest; #21 due 23:28Z Dec 1 / 07:28 Manila Dec 2. All ten scheduled JSON archives passed CRC/SHA. #20 has 21 source records, zero duplicates, missing bars 74/27/3, strict 24h coverage 20/96,20/48,20/24, one causal 1h SHORT DATA_GAP after one forward bar, zero resolved outcomes. Across rolling reports: six DATA_GAP, one two-bar OPEN, one noncausal SL excluded; zero valid resolved causal outcomes. 7 bps/side is illustrative.
+- Preserve Classic Macro-Off EMA9/21, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R; separate Macro-On eight-factor and experimental Lab. Original source/settings unchanged; +0.297805 USDC screenshot ATR difference and full numerical parity remain unresolved.
+- Pages chart remains read-only. Branch protection is not enabled/visible to integration (protected=false, rulesets empty, protection API 403); owner/admin required.
+- No source/test failure warranted production changes. No paid feed, secret, live alert, wallet order, automatic trading or profitability claim.
+
 ## Classic parity addendum — 2026-12-01 16:34:12 Asia/Manila (08:34:12 UTC)
 
 - Main before this docs-only addendum: signed `96b09755fe59cf2c4e4ae7f8561c8d0771a79e58`; PR #100 merged. Post-merge main CI #46608126023 passed **319 tests**.
