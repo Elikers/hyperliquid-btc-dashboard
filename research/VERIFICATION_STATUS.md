@@ -1,3 +1,24 @@
+## ATR initialization and source-mapping recheck — 2026-12-01 16:34:12 Asia/Manila (08:34:12 UTC)
+
+### Independent screenshot-bar reconstruction
+- Source Pine was re-materialized from the Library: 64,246 bytes, SHA-256 `00d41c3abfccb3747506185bf0515684b5d8cdaa4b85c4546384914e623f34de`.
+- Recomputed the saved Nov 20 screenshot bar using the independently downloaded capture #241 raw 15m candle archive. The 14:15 UTC bar (close 14:30 UTC) closes at 62,077.0, matching the screenshot entry. Wilder ATR14=273.068130152965; stop distance at 1.5×=409.602195229447; calculated stop=61,667.39780477055 versus displayed 61,667.1, delta +0.29780477055 USDC.
+- Adjacent 15m bar offsets (-2,-1,0,+1,+2) produce stop deltas (-7.786570, +4.905328, +0.297805, -46.730610, -65.435566) USDC. The exact bar is aligned by its 62,077 close; a one- or two-bar shift does not explain the remaining stop difference.
+- Warmup sensitivity at the same bar: 14 bars ATR 276.357143 / stop 61,662.464286; 20 bars 271.658700 / 61,669.511950; 50 bars 274.226277 / 61,665.660583; 100 bars 273.137397 / 61,667.293906; 200 bars 273.068166 / 61,667.397752; 500+ bars 273.068130 / 61,667.397805. It converges by about 200 bars; ordinary warmup seeding does not explain the residual +0.2978 USDC. This remains a single screenshot comparison, not authenticated TradingView parity. Do not fit source settings.
+ 
+### Source-to-code mapping and explicit differences
+- Original Pine inputs: EMA9/21, bar-close crossover, min score 5, Macro-On by default; requested Classic explicitly overrides Macro factor OFF, yielding seven technical factors and 5/7. Factors are HLC3 VWAP, RSI14, MACD12/26/9, EMA alignment, DMI/ADX14/14, volume above SMA20 with candle direction, and 15m RSI14 confirmation. Session windows are 03:00–12:00 and 08:00–17:00 America/New_York, weekend entries blocked. ADR14 exhaustion threshold is 100%. ATR14 stop multiplier 1.5, three targets 1R/2R/3R, breakeven after TP1.
+- Current code mapping: `classic_macro_off.py` disables macro and sets seven factors/5 threshold; `factors.py` uses a UTC-day HLC3 VWAP approximation and the last closed 15m RSI bar; `classic_decision.py` applies the closed-bar EMA cross and NY session/weekend gates; `risk_ladder.py` uses Wilder ATR14 and the 1.5× ladder.
+- ADR deviation is deliberate: Pine's `adrExhausted` is false when ADR is `na`; Python `adr_gate.py` rejects a candidate with `ADR_INPUT_NOT_VERIFIED` unless it has 14 complete prior UTC days. This is a fail-closed safety difference, not exact parity.
+- Remaining parity blockers: TradingView VWAP/session anchor, lower-timeframe `request.security` merge, exact DMI/ADX and ATR series initialization, exchange daily-session boundary, authenticated contiguous original Pine 15m/30m/1h rows including no-signal bars. No Pine source settings were changed.
+- Macro-On remains separately implemented in `eight_factor_audit.py` and `macro_factor.py`; native NQ alignment is separate in `native_macro_audit.py`. Both require independently aligned NQ1! data and preserve false verification/Discord/trading flags. BTC-only Lab remains separate.
+
+### Operational status at this recheck
+- Current main before the documentation update: signed `96b09755fe59cf2c4e4ae7f8561c8d0771a79e58`; main CI #46608126023 passed 319 tests.
+- Refreshed Actions inventory: 605 total; 236/236 scheduled capture successes, 10/10 scheduled daily-audit successes; 15 historical failures remain non-scheduled (8 push, 7 pull_request). Capture #241 remains latest at 06:54:15Z; at 08:34:12Z it is 99m57s old, no #242. The 15-minute cadence target remains unmet.
+- Daily #20 remains latest; #21 next due 2026-12-01 23:28Z (2026-12-02 07:28 Asia/Manila). All ten daily JSON artifacts and four #241 capture archives were CRC/SHA verified in the preceding audit snapshot.
+- No paid feed, secret, live Discord alert, wallet order, automatic trading or profitability claim was introduced.
+
 ## Connected-GitHub verification — 2026-12-01 16:22:01 Asia/Manila (08:22:01 UTC)
 
 ### Main, CI and scheduled workflow provenance

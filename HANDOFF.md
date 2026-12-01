@@ -1,3 +1,13 @@
+## Classic parity addendum — 2026-12-01 16:34:12 Asia/Manila (08:34:12 UTC)
+
+- Main before this docs-only addendum: signed `96b09755fe59cf2c4e4ae7f8561c8d0771a79e58`; PR #100 merged. Post-merge main CI #46608126023 passed **319 tests**.
+- Independent ATR recheck from capture #241 confirms the Nov 20 14:15 UTC 15m bar closes at 62,077.0. ATR14=273.06813015; 1.5×=409.60219523; stop=61,667.397805 versus screenshot 61,667.1 (+0.297805 USDC).
+- Adjacent bar offsets do not align to the screenshot close; warmup sensitivity converges by 200 bars and leaves the same +0.2978 discrepancy. Do not tune ATR settings. One screenshot is not Pine parity; authenticated contiguous TradingView exports including zero-signal bars are still missing.
+- Rechecked source mapping: Classic Macro-Off explicitly turns off the source-default macro factor, retains 7 factors and 5/7, EMA9/21, ADR14, ATR14×1.5 and 1R/2R/3R. Python ADR deliberately fails closed when 14 complete UTC days are missing, unlike Pine's non-exhaustion behavior when ADR is `na`; record this as a safety deviation.
+- Macro-On eight-factor (`eight_factor_audit.py` / `macro_factor.py`) and native NQ preview remain separate and require aligned independently sourced NQ1! bars. BTC-only Lab remains separate.
+- At 08:34:12Z capture #241 was 99m57s old; no #242. Scheduled capture 236/236, daily audit 10/10. Daily #20 remains latest; #21 next due 23:28Z Dec 1 / 07:28 Manila Dec 2. The 15-minute collection objective remains unmet.
+- No source, workflow, Pine input or Pages change; no live alerts, wallet orders or automatic trading.
+
 ## Fresh handoff — 2026-12-01 16:22:01 Asia/Manila (08:22:01 UTC)
 
 - Current main `29a00810c66f5599672e94f4b4d52881bf8bd181` is signed/verified; PR #99 merged docs-only. Main safety CI #46598896460 passed **319 tests**.
