@@ -1,3 +1,10 @@
+## Post-merge verification — 2026-12-02 04:10:47 Asia/Manila (2026-12-01 20:10:47 UTC)
+
+- Documentation-only [PR #113](https://github.com/Elikers/hyperliquid-btc-dashboard/pull/113) merged successfully at `189b6eb9a94e9bd3b31cb08020ec7178dbb53a17`; the squash commit signature is valid. PR CI [#46734617867](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46734617867) and post-merge main CI [#46734703906](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46734703906) both completed successfully; job logs confirm **319 tests passed** in each. Four documentation files changed; no code, workflow, Pages or Pine source changed.
+- Refreshed Actions count after the PR: **637 total runs**; scheduled main captures remain **242 successes / 0 failures / 0 incomplete** and scheduled daily audits remain **10/10 successes**. Historical failures remain 15, all non-scheduled (8 push, 7 pull_request).
+- At 20:10:47Z, capture #247 / [#46726807425](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46726807425) was still the latest scheduled capture; its frozen snapshot was **41.66 minutes old** and no #248 was present, including after the 20:07Z cron opportunity. The 15-minute capture objective remains unmet.
+- The detailed #247 and daily-audit measurements immediately below/previously recorded use the explicit **20:01:29Z audit cutoff**; this follow-up records only post-merge CI and the later staleness check.
+
 ## Fresh connected-GitHub verification — 2026-12-02 04:01:29 Asia/Manila (2026-12-01 20:01:29 UTC)
 
 - Current main `f03f5b81cdd3748c415b992994877efdf164cf71` is signature-verified. Main safety CI #46725440594 is a successful push run with **319 tests**; it is not a scheduled capture.
