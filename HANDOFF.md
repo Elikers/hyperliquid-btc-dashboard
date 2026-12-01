@@ -1,3 +1,14 @@
+## Fresh handoff — 2026-12-01 19:11:02 Asia/Manila (11:11:02 UTC)
+
+- Current main `3c6a4511121416a9da15b5d7d12f2a97e59a2a15` is signed/verified. PR #102 merged docs-only; PR CI #46617099040 and main CI #46617171509 passed **319 tests**. The capture #242 ran on the preceding main SHA `4a148e75`; PR #102 did not change capture/source code.
+- Actions inventory: **610** total; capture `event=schedule` **237/237**, daily audit `event=schedule` **10/10**; zero scheduled failures/incomplete. Other scheduled research workflows 10/10, 10/10 and 9/9. All 15 failures are non-scheduled (8 push, 7 pull_request). Keep #44898036259 labeled push smoke and #44897289838 first genuine scheduled capture.
+- Latest capture #242 / #46616103473 started 09:24:17Z, completed 09:24:32Z, 16/16 steps and 319 tests. At 11:11:02Z it was **106.75m old**; no #243 in the complete inventory. Across 236 run-start intervals: 38.87m min, 57.43m median, 80.40m p90, 86.22m p95, 150.03m max; all exceed 15m. This remains the principal operational failure; do not infer exact missed cron slots.
+- All four #242 artifacts passed fresh ZIP CRC, GitHub SHA-256 and embedded digest checks. Raw bars 2,600/1,300/650, zero duplicates/internal gaps/invalid OHLCV; 1,299 complete 30m and 649 complete 1h groups reconstructed exactly.
+- Classic Macro-Off #242: 15m 6/7 bull–1/7 bear, 30m 6/7–0/7, 1h 5/7–0/7; no EMA9/21 cross or candidate. ADR14 3,106.357143 USDC; independently recalculated ATR14 230.343459556/353.615942828/516.068501162. Not TradingView parity. Original Pine source hash unchanged; +0.297805 USDC screenshot stop discrepancy remains unresolved.
+- Daily #20 / #46543203541 remains latest; #21 due 23:28Z Dec 1 / 07:28 Manila Dec 2. All ten scheduled JSON archives were freshly downloaded and passed CRC/SHA. #20: 21 records, 0 duplicates, ledger missing bars 74/27/3, strict 24h coverage 20/96,20/48,20/24, one causal 1h SHORT DATA_GAP after one forward bar, no exit, zero resolved outcomes. Across rolling reports: six DATA_GAP, one two-bar OPEN, one noncausal SL excluded, zero valid resolved causal outcomes. 7 bps/side is illustrative.
+- Preserve Classic Macro-Off EMA9/21, 5/7, ADR14, ATR14×1.5, 1R/2R/3R; separate Macro-On eight-factor and experimental Lab. Pages chart remains read-only and source unchanged.
+- Main branch protection is disabled (`protected=false`, empty rulesets); owner/admin required. No production code change was justified. No paid feed, secret, live alert, wallet order, automatic trading or profitability claim.
+
 ## Fresh handoff — 2026-12-01 17:24:54 Asia/Manila (09:24:54 UTC)
 
 - Main `4a148e758a82ddeb308e51b00008448ce3e2da0d` is signed/verified; PR #101 merged docs-only. Main safety #46608852547 and latest capture #242 pre-sampling both passed **319 tests**.
