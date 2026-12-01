@@ -1,5 +1,14 @@
 
 
+## Fresh #246 Macro-Off raw-candle recheck — 2026-12-02 01:42 Asia/Manila
+
+Scheduled capture #246 / run #46705261404 completed successfully on main at 17:37:32Z (candle snapshot 17:37:19.432Z). All four archives passed ZIP CRC and GitHub artifact SHA-256 verification; compact forward, historical-only and Lab embedded JSON digests independently recomputed and matched. Raw 15m/30m/1h counts are 2,600/1,300/650 with zero duplicate timestamps, internal gaps or invalid OHLCV. Independent aggregation from 15m reproduced all 1,300 complete 30m bars and 649 complete 1h bars with zero OHLCV mismatches; one leading partial 1h group was excluded.
+
+The original Library Pine v6 source remains 64,246 bytes with SHA-256 `00d41c3abfccb3747506185bf0515684b5d8cdaa4b85c4546384914e623f34de`. Classic Macro-Off remains an explicit override of the source's Macro-On default: EMA9/21 closed-bar crossover, seven technical factors at 5/7, 15m RSI14 confirmation, ADR14/100%, ATR14×1.5, 1R/2R/3R, breakeven after TP1, New York Europe/US sessions and weekend block. No Pine setting or strategy code changed.
+
+Independent Python recomputation from #246 raw candles reproduced the stored Macro-Off votes: 15m 1/7 bull and 4/7 bear; 30m 1/7 bull and 5/7 bear; 1h 4/7 bull and 1/7 bear. No new EMA9/21 crossover occurred, so no hypothetical entry/risk ladder was generated. ADR14 was 3,106.357143 USDC; current UTC-day range was 2,247 USDC (72.3355% ADR). Wilder ATR14 was 298.085837 / 394.564435 / 559.778050 for 15m/30m/1h, with ATR×1.5 distances 447.128755 / 591.846652 / 839.667075. This is internal research reproduction, not TradingView parity. VWAP anchoring, lower-timeframe `request.security` merge, DMI/ADX and ATR initialization, ADR daily boundary, the +0.297805 USDC screenshot stop difference and authenticated contiguous TradingView zero-signal-inclusive exports remain unresolved.
+
+
 ## Fresh #245 Macro-Off raw-candle recheck — 2026-12-02 01:34 Asia/Manila
 
 The latest scheduled capture #245 (run #46683967940) was independently downloaded and validated. The four archive ZIP CRC checks and GitHub artifact SHA-256 values passed; forward, historical-only and Lab embedded JSON digests also recomputed correctly. The raw 15m/30m/1h series contains 2,600/1,300/650 closed bars with zero duplicates, internal gaps or invalid OHLCV. Independent 15m aggregation reproduced 1,299 complete 30m and 649 complete 1h bars with zero OHLCV mismatches.
