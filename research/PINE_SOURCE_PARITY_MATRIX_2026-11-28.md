@@ -1,3 +1,13 @@
+## Fresh #247 Macro-Off raw-candle recheck — 2026-12-02 04:01 Asia/Manila
+
+Capture [#247 / run #46726807425](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46726807425) is a genuine successful main-branch scheduled run. Its four archives passed ZIP CRC and GitHub artifact SHA-256 checks; the compact Classic, isolated Lab and historical-only JSON embedded digests were independently recomputed and matched. Raw 15m/30m/1h candles contain 2,600/1,300/650 historical lookback bars, with zero duplicates, internal gaps or invalid OHLCV. Independent 15m reconstruction matched 1,299 complete 30m and 649 complete 1h candles with zero OHLCV mismatches.
+
+The original Library Pine v6 file `Pasted text(20261120-173911).txt` was re-materialized at 64,246 bytes; SHA-256 remains `00d41c3abfccb3747506185bf0515684b5d8cdaa4b85c4546384914e623f34de`. Source default Macro-On remains unchanged; Classic explicitly selects `macroFactorOnInput=false`. Original inputs remain EMA9/21, bar-close crossover, 5/7 of seven technical factors, 15m RSI14 confirmation, ADR14/100%, ATR14×1.5, 1R/2R/3R, breakeven after TP1, New York Europe 03:00–12:00 and US 08:00–17:00 sessions, and weekend block.
+
+The current main `classic_macro_off.py` / `factors.py` / `adr_gate.py` / `risk_ladder.py` calculations were independently re-executed on #247 raw candles and matched stored Macro-Off votes: 15m **4/7 bull, 1/7 bear**; 30m **4/7 bull, 2/7 bear**; 1h **5/7 bull, 1/7 bear**. There was no new EMA9/21 crossover, so no hypothetical direction or risk ladder. ADR14 was **3,106.357143 USDC**, current UTC-day range usage **72.3355%**. Wilder ATR14 was **264.477602 / 384.531000 / 555.829033** and ATR×1.5 distances **396.716404 / 576.796499 / 833.743550** (15m/30m/1h). These reproduce the research implementation, not TradingView parity.
+
+Unresolved Pine checks remain: `ta.vwap(hlc3)` anchor/session alignment, historical/realtime 15m `request.security` merge behavior, `ta.dmi(14,14)` and `ta.atr(14)` warmup/initialization, daily-session ADR boundaries, the +0.297805 USDC screenshot stop discrepancy, and the absence of authenticated contiguous TradingView 15m/30m/1h exports including zero-signal bars. No input was tuned and no original source file was copied into this repository. Macro-On eight-factor and experimental BTC-only Lab remain separate.
+
 
 
 ## Fresh #246 Macro-Off raw-candle recheck — 2026-12-02 01:42 Asia/Manila
