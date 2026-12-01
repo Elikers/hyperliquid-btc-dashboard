@@ -1,3 +1,37 @@
+## Fresh connected-GitHub verification — 2026-12-02 00:29:52 Asia/Manila (2026-12-01 16:29:52 UTC)
+
+- Main `75ac8b6124c3d254da6426cfdbd61165315a0fdb` is signed/verified. PR #108 merged documentation-only. PR CI #46681729322 and main CI #46681851784 both passed **319 tests**. Latest capture #245 / #46683967940 is genuine main-branch `event=schedule`, completed success, 16/16 steps; its pre-sampling log confirms 319 tests.
+- Exact Actions API pagination (7 pages) returned **625** runs. Scheduled main-branch capture **240 success / 0 failure / 0 incomplete**; scheduled daily audit **10 success / 0 failure / 0 incomplete**. Historical failures total **15** (8 push, 7 pull_request); none are scheduled. #44898036259 is the Nov 21 **push** daily-audit smoke; #44897289838 is the first genuine **scheduled** capture.
+- Latest capture #245 started 2026-12-01T15:50:39Z, captured data at 15:50:48.651Z. #244→#245 run-start gap **131.52m**; at 16:29:52Z #245 is 39.22m old. Across 239 adjacent scheduled start intervals: min 38.87m, median 57.57m, p90 83.63m, p95 90.62m, max 150.03m; 239/239 exceed 15m, 95 exceed 60m, 13 exceed 90m and 5 exceed 120m. Run-start gaps are not exact missed-cron-slot attribution. The configured `7,12,22,27,37,42,52,57 * * * *` schedule is best-effort.
+- Capture #245 artifacts all independently downloaded. ZIP CRC and GitHub artifact SHA-256 matched:
+  | Artifact | ID | SHA-256 |
+  |---|---:|---|
+  | Raw candles | 15507076747 | `267b8be89dc6295dd17e61beeb3840c7e45f60528287a0377522682952540dad` |
+  | Classic forward | 15507216603 | `95ee2957032ca134c68c55ebb69f383a0577c9c3663ac0166669bd44913f5259` |
+  | Historical-only | 15506797090 | `34dea535d7fbaf43ee184bff36605b21230e4f265a4942280ee511d42c73fdbc` |
+  | Liquidity Lab | 15506976737 | `ba5094722ad6802e5b2478025471532cfaeb7ce1a90debb78b1fbcb01c9dcc50` |
+- Embedded canonical JSON digest checks passed: forward `d46edc95e0375bae35572855573e030d8a1e6ac7f76bf73862910c8f4f291621`; historical `d1021f0a8b7929ffbb094ac1dc3c4787f5848a9c73cf86103935660be446a8b1`; Lab `7110435d2e227817e6eaa0f495e04d5cbe46d536e1aad3d4ab226e71df64bf37`.
+- Raw candle QA: **2,600 / 1,300 / 650** closed 15m/30m/1h bars; 0 duplicate timestamps, 0 internal gaps, 0 invalid OHLCV. Independent 15m aggregation matched **1,299** complete 30m and **649** complete 1h groups with 0 mismatches; one partial/nonoverlap leading group in each higher timeframe was excluded.
+- Re-materialized original Library Pine v6 source `Pasted text(20261120-173911).txt`: 64,246 raw bytes, SHA-256 `00d41c3abfccb3747506185bf0515684b5d8cdaa4b85c4546384914e623f34de`. Original source default macro is ON; researched Classic Macro-Off explicitly sets `macroFactorOnInput=false`, 7 factors and threshold 5/7. Unchanged settings: EMA9/21 bar-close crossover, 15m RSI14 confirmation, ADR14/100% exhaustion, ATR14×1.5, 1R/2R/3R, breakeven after TP1, New York timezone, Europe 03:00–12:00, US 08:00–17:00 and weekend block.
+- Independent Python factor recomputation from #245 raw candles exactly reproduced the stored Macro-Off votes: 15m bull 4/7, bear 2/7; 30m bull 4/7, bear 3/7; 1h bull 7/7, bear 0/7. No EMA9/21 crossover. ADR14 3,106.357142857 USDC, current UTC-day range 2,247 USDC, usage 72.335533%. Wilder ATR14 323.602666714 / 404.519075628 / 545.843182372; ATR×1.5 485.404000071 / 606.778613442 / 818.764773558. These are internal research consistency checks, not TradingView parity. VWAP anchor, DMI/ADX/ATR initialization, lower-timeframe `request.security` merge, ADR session boundary and authenticated contiguous TradingView full-bar exports remain blockers.
+- All ten genuine scheduled `btc-paper-audit-*` JSON archives were independently downloaded; every ZIP CRC and GitHub SHA-256 passed; each archive contains exactly one `daily_forward_audit.json`. Missing bars are ordered 15m/30m/1h:
+  | Report | Records | Duplicates | Missing bars | Hypothetical records |
+  |---|---:|---:|---|---|
+  | #7 | 19 | 6 | 33/9/0 | none |
+  | #8 | 29 | 7 | 66/20/0 | none |
+  | #9 | 22 | 0 | 70/24/2 | 1 DATA_GAP |
+  | #10 | 23 | 0 | 71/24/1 | 2 DATA_GAP |
+  | #11 | 23 | 1 | 71/24/2 | 2 DATA_GAP; 1 legacy OPEN after 2 bars |
+  | #12 | 23 | 0 | 70/24/1 | none |
+  | #13 | 23 | 0 | 70/24/1 | 1 legacy v1 SL, noncausal and excluded |
+  | #15 | 27 | 3 | 67/21/0 | none |
+  | #17 | 27 | 3 | 66/20/0 | none |
+  | #20 | 21 | 0 | 74/27/3 | 1 causal 1h DATA_GAP after 1 forward bar |
+- Latest genuine scheduled daily audit remains #20 / #46543203541. It has 21 source records, 0 duplicate observations, missing ledger bars 74/27/3, strict 24h coverage 20/96, 20/48, 20/24 and one causal 1h SHORT (entry 59,668; stop 60,437.852989; targets 58,898.147011 / 58,128.294021 / 57,358.441032) still DATA_GAP after one forward bar, with no exit and zero resolved outcomes. Across all reports: six DATA_GAP, one legacy OPEN after two bars, one noncausal legacy v1 SL excluded, zero valid resolved causal outcomes. Reports overlap and are not independent samples.
+- The 7 bps one-way-per-side cost remains illustrative, applied to entry plus exit notional; not measured spread/slippage/funding/fills. All timeframes `performanceSufficient=false`; `originalViprasolVerified`, `discordEligible`, `automaticTrading`, `profitableStrategyVerified` and `profitabilityClaimAllowed` remain false. The next daily cron is **2026-12-01 23:28Z (2026-12-02 07:28 Manila)**, future at this cutoff; push/manual audit runs are excluded.
+- Branch API confirms `main.protected=false`; `/rulesets` is empty; detailed branch-protection read returns HTTP 403 to this integration. Manual owner/admin GitHub Settings action is required. `docs/index.html` and `docs/app.js` unchanged. No deterministic production-code/test failure justified repair; no paid feed, secret, live alert, wallet order, automatic trading or profitability claim was introduced.
+
+
 ## Fresh connected-GitHub QA snapshot — 2026-12-01 23:34:59 Asia/Manila (15:34:59 UTC)
 
 - Current main `1da93e6faa0de92f7930938df4ab649a57984616` is signed/verified. PR #107 merged documentation-only; PR CI #46676334058 and post-merge main CI #46676419960 passed **319 tests**.
