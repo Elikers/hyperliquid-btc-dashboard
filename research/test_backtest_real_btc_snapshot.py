@@ -156,5 +156,39 @@ class RealHistoricalResearchTests(unittest.TestCase):
             backtest_research({})
 
 
+    def test_backtest_with_no_candidates_builds_empty_next_open_summaries(self):
+        # Exercise the historical replay's empty-candidate aggregation path.
+        # This catches regressions of the earlier missing-Counter NameError.
+        total_ms = 650 * STEPS["1h"]
+        captured = datetime.fromtimestamp(
+            (total_ms + 10_000) / 1000, timezone.utc).isoformat()
+        snapshots = {}
+        for tf, step in STEPS.items():
+            count = total_ms // step
+            candles = [
+                {"t": i * step, "T": (i + 1) * step - 1,
+                 "o": 100.0, "h": 101.0, "l": 99.0,
+                 "c": 100.0, "v": 10.0}
+                for i in range(count)
+            ]
+            snapshots[tf] = {
+                "market": "HYPERLIQUID:BTCUSDC.P",
+                "coin": "BTC", "source": SOURCE, "timeframe": tf,
+                "researchOnly": True, "viprasolVerified": False,
+                "discordEligible": False, "capturedAtUtc": captured,
+                "closedCandles": candles, "lastCloseMs": candles[-1]["T"],
+            }
+        result = backtest_research(snapshots)
+        for tf in STEPS:
+            frame = result["timeframes"][tf]
+            summary = frame["nextOpenSensitivity"]
+            self.assertEqual(frame["hypotheticalCandidates"], 0)
+            self.assertEqual(summary["candidateCount"], 0)
+            self.assertEqual(summary["resolvedTrades"], 0)
+            self.assertEqual(summary["outcomes"], {})
+            self.assertTrue(summary["historicalSensitivityOnly"])
+            self.assertTrue(summary["notForwardEvidence"])
+
+
 if __name__=="__main__":
     unittest.main()
