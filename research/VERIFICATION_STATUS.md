@@ -1,3 +1,26 @@
+## Connected-GitHub verification — 2026-12-01 16:22:01 Asia/Manila (08:22:01 UTC)
+
+### Main, CI and scheduled workflow provenance
+- Main `29a00810c66f5599672e94f4b4d52881bf8bd181` is signed/verified; PR #99 merged and changed only research documentation. Main safety #46598896460 passed syntax, offline research/parity tests and no-live-alert checks (**319 tests**).
+- Exact Actions endpoint paginated across seven pages: **603 total**. Capture: 236/236 successful main-branch `event=schedule`, plus five successful push runs. Daily audit: 10/10 successful main-branch `event=schedule`, plus nine successful and one failed push run. All 15 failures are non-scheduled (8 push, 7 pull_request); no scheduled capture/daily-audit failures or incomplete runs. PR #90's #46536798032 failure was a stale-window test fixture; corrected final PR CI #46536856599 passed and PR #90 merged. #44898036259 is a Nov 21 push smoke; #44897289838 is the first genuine scheduled capture.
+- Latest scheduled capture #241 / #46594061677 started 06:54:15Z and completed 06:54:28Z, all 16 steps successful. At 08:22:01Z it was 87m46s old; no #242 is present. #240→#241 was 134.87m. Across 235 intervals: 38.87m min, 57.43m median, 80.40m p90, 86.22m p95, 134.87m max; all 235 exceed 15m. Run-start gaps do not prove exact missed cron slots; the eight configured UTC cron opportunities/hour remain best-effort.
+ 
+### Capture #241 artifacts and candles
+- Four archives downloaded; ZIP CRC and SHA-256 matched artifact metadata: raw #15460881479 `0c67fdee4035d5f07341ec28358da15833f8067e11a184f25b9b9af49dab9209`; Lab #15460592085 `60c83d43372243d877456396a5243176c3d2c9b5502defe05dbb9b0b92f5025c`; historical #15460462376 `485c0601fb8d7371aad6ca92f9c2589f996d0b4a2928577c26ba3bf4d7068c11`; compact forward #15459848406 `d14b6bd9a6aaa2ca295939adbc1f9eafd185b14458f3b34938117effea251faf`. Embedded forward/Lab/historical digests independently recomputed and matched.
+- Raw closed 15m/30m/1h candles: 2,600/1,300/650; zero duplicate timestamps, internal interval gaps or invalid OHLCV. Independent reconstruction matched 1,299 complete 30m and 649 complete 1h groups with zero OHLCV mismatches.
+- Classic Macro-Off: 15m 4/7 bull–2/7 bear; 30m 6/7–0/7; 1h 5/7–0/7. No EMA9/21 cross; blocked outside EU/US session and no-cross. ADR14 3,106.3571 USDC, 48.4168% used; no direction or ladder. Macro-On eight-factor and BTC-only Lab remain separate and unverified.
+
+### Daily paper audit artifacts and forward outcomes
+- Latest genuine scheduled daily report #20 / #46543203541 remains current; #21 is scheduled for 2026-12-01 23:28Z (2026-12-02 07:28 Asia/Manila). All ten scheduled `btc-paper-audit-*` archives (#7–#13, #15, #17, #20) were freshly downloaded and every ZIP CRC/SHA matched GitHub artifact metadata.
+- Per report records/duplicates/missing ledger bars 15m-30m-1h/candidate outcomes: #7 19/6/33-9-0/0; #8 29/7/66-20-0/0; #9 22/0/70-24-2/1 DATA_GAP; #10 23/0/71-24-1/2 DATA_GAP; #11 23/1/71-24-2/2 DATA_GAP + one two-bar OPEN; #12 23/0/70-24-1/0; #13 23/0/70-24-1/one noncausal legacy SL; #15 27/3/67-21-0/0; #17 27/3/66-20-0/0; #20 21/0/74-27-3/1 DATA_GAP. Across rolling overlapping reports: six DATA_GAP, one two-bar OPEN, one noncausal SL, zero valid resolved causal outcomes.
+- Daily #20: 21 source records, 0 duplicates, missing ledger bars 74/27/3, strict 24h coverage 20/96,20/48,20/24 (76/28/4 unobserved). All 21 source IDs independently match successful main-branch schedule captures. Schedule subreport: 21 successes, zero failures/incomplete, max run-start gap 104.3m. One causal 1h SHORT remains DATA_GAP after one forward candle; no target/exit, zero resolved outcomes. 7 bps one-way per side is illustrative, not measured execution. Original-source, Discord, automatic-trading and profitability flags remain false.
+- The legacy #13 SL has no causal executable entry or entry/exit price and is not a resolved performance outcome. The #11 OPEN after two bars is not profitability evidence. Reports overlap and are not independent samples.
+
+### Original Viprasol source parity and safety boundaries
+- Original Library Pine v6 source re-materialized: 64,246 bytes, SHA-256 `00d41c3abfccb3747506185bf0515684b5d8cdaa4b85c4546384914e623f34de`. Source supports EMA9/21 closed-bar cross, minimum 5, Macro-Off seven technical factors, 15m RSI14, ADR14/100%, ATR14×1.5, 1R/2R/3R, breakeven after TP1, Europe/US windows and weekend block. No settings changed.
+- Python Macro-Off is an independent research implementation. UTC VWAP/session anchor, lower-timeframe `request.security` merge, DMI/ADX and ATR initialization, ADR daily boundaries and the +0.2978 USDC historical stop discrepancy remain unverified without authenticated contiguous TradingView 15m/30m/1h exports including zero-signal bars. Macro-On eight-factor and experimental Lab stay separate.
+- docs/index.html and docs/app.js remain the read-only chart. Main reports protected=false; rulesets empty and protection endpoint 403 to this integration, requiring owner/admin verification. No paid feed, secret, live Discord alert, wallet order, automatic trading or profitability claim.
+
 ## Connected-GitHub verification — 2026-12-01 15:18:06 Asia/Manila (07:18:06 UTC)
 
 ### Repository and Actions
