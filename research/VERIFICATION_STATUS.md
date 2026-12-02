@@ -1,3 +1,14 @@
+## Fresh connected-GitHub verification — 2026-12-03 06:53 Manila / 2026-12-02 22:53 UTC
+
+- Main at audit start `425dd3a7f13c482f7d9ea3959390e75d7f193533`; genuine main/event=schedule capture #260 [run #46985930682](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46985930682), completed 22:32:22Z; all job steps successful and 319 tests passed.
+- Actions: 728 runs (298 schedule, 259 push, 169 pull_request, 2 workflow_dispatch); 15 historical failures, all non-scheduled (8 push, 7 PR). Capture 255 successful main/schedule; daily paper audit 11. Failed daily #44897739711 is push.
+- #260 four archives downloaded; CRC and GitHub SHA-256 passed. Raw bars 2,600/1,300/650; zero duplicate timestamps, internal gaps or invalid OHLCV; aggregation 1,300 30m and 649 complete 1h groups, zero mismatches. Compact Classic and Lab record hashes independently reproduced.
+- 254 capture intervals: min 38.867m, median 58.983m, P90 90.667m, P95 125.150m, max 150.033m; all exceed 15m. #259→#260 101.583m. 22:44:59.999Z 15m close had elapsed by 22:53Z without later capture.
+- All eleven scheduled daily artifacts #7–#21 downloaded and CRC/SHA checked. Latest #21: 12 records, no duplicates, missing 79/34/12, coverage 12.5%/25%/50%, no trades, insufficient performance sample. Rolling states: six DATA_GAP, one legacy two-bar OPEN, one noncausal legacy SL, one causal SHORT then DATA_GAP; zero valid resolved causal outcomes. 7 bps/side illustrative only; safety/profitability flags false. #22 due 23:28Z.
+- #44898036259 push smoke has two source records (one schedule, one push), no trades and insufficient samples; #44897289838 first genuine scheduled capture. No profitability inference.
+- Macro-Off #260 scores 0/7–5/7, 0/7–5/7, 0/7–6/7; no crossover; ADR14 3,115.142857; UTC usage 57.461249%; ATR14×1.5 317.527021 / 458.624486 / 686.386366. No ladder. Macro-On/Lab remain separate; exact Pine parity unverified.
+- No source/workflow/Pine/Pages/trading-permission change. Full evidence: [DEC3_0653_AUTONOMOUS_AUDIT.md](DEC3_0653_AUTONOMOUS_AUDIT.md).
+
 ## Fresh connected-GitHub verification — 2026-12-03 05:44 Manila / 2026-12-02 21:44:39 UTC
 
 - Current main `372980b96c523aafd7ee978f2a018b4cc8248698` is signature-verified. PR #144 and #145 are merged; PR #144 PR/main CI #46968783592 and #46968945118, and PR #145 PR/main CI #46969186827 and #46969264243, all passed 319 tests and the no-live-alert guard.
