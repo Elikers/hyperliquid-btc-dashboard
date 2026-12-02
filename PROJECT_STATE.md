@@ -1,3 +1,14 @@
+## Fresh connected-GitHub audit — 2026-12-02 11:40 Manila / 03:40 UTC
+
+- Current main is signature-verified at ccfa00746b95b2834a7359818c7ee84074d1e8f6. PR #122 final-head CI #46803608898 and post-merge main CI #46803659675 passed syntax/parity/no-live-alert checks and 319 tests.
+- Exact seven-page Actions inventory: 667 runs. Genuine main event=schedule capture 246/246 success and daily audit 11/11 success; zero scheduled failures/incomplete. The 15 historical failures are non-scheduled only (8 push, 7 pull_request). #44898036259 is a push smoke; #44897289838 is the first scheduled capture.
+- Latest capture #251 / #46802113802 snapshot 03:22:49.605Z. At 03:40:19Z it was 17.49m old; #252 was not visible after :37Z, while :42Z was future. #250→#251 was 142.50m; all 245 adjacent scheduled intervals exceeded 15m (median 58.07m, max 150.03m). Do not infer exact missed slots or a scheduled failure.
+- All four #251 archives passed ZIP CRC/SHA; forward, Lab and historical embedded JSON digests matched. Raw 15m/30m/1h candles 2600/1300/650 had zero duplicates, gaps or invalid OHLCV; 1299 complete 30m and 649 complete 1h aggregates reconstructed with zero mismatches.
+- Re-downloaded all 11 scheduled daily-audit archives; all CRC/SHA checks passed. Daily #21 / #46783924807 is a delayed but successful genuine schedule execution; its artifact has 12 verified scheduled source records, zero duplicates, missing internal bars 79/34/12, coverage 12/96, 12/48, 12/24, and zero trades/resolved outcomes. Zero trades is not profitability evidence. Older reports #7–#17 remain mixed-event (5 push source captures among 216 distinct IDs); #20 and #21 are strict scheduled-only.
+- Independent #251 Classic Macro-Off reproduction matched stored scores: 15m 1/7 bull–6/7 bear; 30m 2/7–5/7; 1h 1/7–4/7. No new EMA9/21 crossover and all bars were off-session. ADR14 3,115.142857 USDC / 17.5915% UTC-day range used; ATR14 225.821603 / 312.631256 / 485.083207. Original Pine source hash unchanged; TradingView parity remains unverified.
+- Main remains unprotected (protected=false, rulesets empty; branch-protection API HTTP 403). Pages hashes unchanged. No production code/workflow/source-setting/Pages change was justified.
+- Full evidence: [research/DEC2_1140_AUTONOMOUS_AUDIT.md](research/DEC2_1140_AUTONOMOUS_AUDIT.md).
+
 ## Post-merge verification — 2026-12-02 11:33:52 Manila / 03:33:52 UTC
 
 - PR [#122](https://github.com/Elikers/hyperliquid-btc-dashboard/pull/122) is merged. Its final-head pull_request CI [#46803419628](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46803419628) passed syntax, offline market-data/parity, no-live-alert checks and **319 tests**. Post-merge main push CI [#46803461931](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46803461931) independently passed the same checks and **319 tests**.
