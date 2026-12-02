@@ -1,3 +1,13 @@
+## Latest handoff — 2026-12-02 19:29 Manila / 11:29:24 UTC
+
+- Main is signature-verified at `932b6f98c04c9211f3d482adfcbe2c408e0182ff`; PR #134 is merged. Latest safety CI #46861988301 is a successful `push` run with 319 tests, not a market capture.
+- Latest genuine scheduled capture is #254 [run #46858989583](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46858989583). At 11:29:24Z it is 75.72m old; no #255 after 11:27Z. The #253→#254 interval was 145.62m. All 248 historical intervals exceed 15m (median 58.27m; max 150.03m).
+- #254's four archives passed ZIP CRC and GitHub SHA-256; raw 15m/30m/1h bars 2,600/1,300/650 have zero duplicates, gaps or invalid OHLCV, and all 1,300/650 higher-timeframe bars reconstruct from 15m with zero mismatches. The compact Classic forward artifact is one new observation per timeframe; historical-only bars are excluded.
+- All eleven scheduled daily-audit JSON archives passed CRC/SHA checks. Daily #21 remains latest; #22 is due 23:28Z. Latest coverage 12/96, 12/48, 12/24 with missing 79/34/12. All 33 source IDs in strict scheduled reports #20/#21 verify as successful main schedule captures. Zero valid resolved causal outcomes across the rolling reports; keep the six DATA_GAP rows, two-bar OPEN and noncausal legacy SL excluded from profitability claims. 7 bps/side remains illustrative.
+- Independent Classic Macro-Off #254 scores 0/7–5/7 (15m), 1/7–5/7 (30m), 0/7–5/7 (1h), with no EMA9/21 cross. ADR14 3,115.142857 USDC; ATR14×1.5 334.661095 / 490.604440 / 733.831370. Original Pine settings unchanged; TradingView parity and profitability unverified. Keep Macro-On and Lab separate.
+- Pages hashes unchanged. `main.protected=false`, rulesets empty; branch-protection endpoint returns 403 through this integration. No production code repair was justified.
+- Detailed evidence: [research/DEC2_1929_AUTONOMOUS_AUDIT.md](research/DEC2_1929_AUTONOMOUS_AUDIT.md).
+
 ## Post-merge verification — 2026-12-02 18:29 Manila / 10:29:04 UTC
 
 - PR [#133](https://github.com/Elikers/hyperliquid-btc-dashboard/pull/133) merged successfully as signature-verified main commit `bcaa3c6b934f2876e001f476a22533082bfae901`. PR CI [#46861449959](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46861449959) and post-merge main push CI [#46861570436](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46861570436) both passed syntax, offline market-data/parity and no-live-alert checks. These are PR/push CI, not scheduled market captures.
