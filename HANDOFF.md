@@ -1,3 +1,7 @@
+## 2026-12-02 11:32:47 Manila follow-up
+
+PR #122 CI [#46803301051](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46803301051) passed 319 tests. At 03:32:47Z, the latest capture remained #251; no #252 was visible after the :27Z configured opportunity. Snapshot age 9.96m; next :37Z opportunity still future. Do not infer an exact missed cron slot or a scheduled failure. Daily #22 is not due until 23:28Z. Full audit remains in [research/DEC2_1126_AUTONOMOUS_AUDIT.md](research/DEC2_1126_AUTONOMOUS_AUDIT.md).
+
 ## Fresh handoff — 2026-12-02 11:26 Manila
 
 Current main is signature-verified at `c58fed7d0f4fd5aa5a845d8419aa274d2959aad0`; PR #121 is merged and main CI #46793414201 passed 319 tests.
