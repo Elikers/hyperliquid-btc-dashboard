@@ -164,3 +164,10 @@ Daily audit #22 is scheduled for **2026-12-02 23:28Z** (Dec 3 07:28 Manila), sti
 5. Obtain branch protection through an admin-capable GitHub connection.
 
 No paid feeds, secrets, live Discord trading alerts, wallet orders, automatic trading or unverified profitability claims were introduced.
+## Post-PR-CI schedule refresh — 2026-12-02 11:32:47 Manila / 03:32:47 UTC
+
+- PR #122's pull_request safety run [#46803301051](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46803301051) completed successfully: syntax, offline market-data/parity, no-live-alert checks and **319 tests passed**. It is a pull_request CI run, not a scheduled collector execution.
+- Refreshed the exact latest-100 Actions endpoint after CI completion. Inventory is now **661** runs (the additional entry is PR #122 CI). Latest genuine capture remains #251 / [#46802113802](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46802113802); no #252 was present at 03:32:47Z, after the configured :27Z opportunity had passed. #251's snapshot age was **9.96 minutes**; next configured :37Z opportunity was still in the future. This is an observed no-new-run refresh, not a verified exact missed-slot attribution or a recorded failed workflow. Scheduled workflow totals remain 246/246 captures and 11/11 daily audits successful, with zero scheduled failures/incomplete.
+- Daily audit #22 remains not due until 2026-12-02 23:28Z. No daily failure is inferred.
+- No production code, workflow, source setting or Pages change was made.
+
