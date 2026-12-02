@@ -171,3 +171,11 @@ No paid feeds, secrets, live Discord trading alerts, wallet orders, automatic tr
 - Daily audit #22 remains not due until 2026-12-02 23:28Z. No daily failure is inferred.
 - No production code, workflow, source setting or Pages change was made.
 
+
+## Post-merge verification — 2026-12-02 11:33:52 Manila / 03:33:52 UTC
+
+- PR #122 merged; final-head PR CI [#46803419628](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46803419628) and post-merge main CI [#46803461931](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46803461931) both passed syntax, offline market-data/parity, no-live-alert checks and **319 tests**.
+- Current main is signature-verified at [`44eea028a5463be87fc765aa2919facf6eebb347`](https://github.com/Elikers/hyperliquid-btc-dashboard/commit/44eea028a5463be87fc765aa2919facf6eebb347). The merge changed only the three research docs and the audit report.
+- Exact seven-page Actions inventory is now 665 runs. Genuine main scheduled capture remains 246/246 success; scheduled daily audit remains 11/11 success; zero scheduled failures/incomplete. The five new inventory entries are four pull_request CI runs and one main push CI run. All 15 historical failures remain non-scheduled (8 push, 7 pull_request).
+- Latest capture remains #251; no #252 was visible at 03:33:52Z after the :27Z opportunity. Snapshot age 11.04m; next :37Z opportunity still future. This is not exact missed-slot attribution or a failed scheduled run. Daily #22 remains not due until 23:28Z.
+- No production source, workflow, Pine settings or Pages files changed.
