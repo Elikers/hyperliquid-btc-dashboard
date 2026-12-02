@@ -1,3 +1,15 @@
+## 2026-12-02 10:06 Manila follow-up
+
+- Audit base main `e27565ec02b69a5112a666d3c4007e2206afa835` is signature-verified. Exact Actions inventory: 657 total; main-branch genuine schedule captures **245 success / 0 failed / 0 incomplete**; scheduled daily audits **11 success / 0 failed / 0 incomplete**. Fifteen historical failures are non-scheduled only (8 push, 7 pull_request).
+- Capture #250 / [#46783627024](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46783627024) succeeded on main with event=schedule; 319 tests passed. Snapshot 01:00:20.079Z. All four archives passed CRC/SHA checks and embedded JSON digest checks. Raw candles 2600/1300/650 have zero duplicates, internal gaps, invalid OHLCV or cross-timeframe mismatches.
+- Capture cadence remains inadequate: #249→#250 102.20m; all 244 adjacent scheduled-run intervals exceed 15m (median 57.90m, maximum 150.03m). At 02:06:19Z #250 snapshot age was 65.98m; #251 was not yet due at the next :07Z cron.
+- Daily audit #21 / [#46783924807](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46783924807) eventually arrived as a genuine successful scheduled execution, 94m14s after its configured 23:28Z time. Artifact #15557529030 passed ZIP CRC and SHA-256. It contains 12 verified scheduled source records, zero duplicates, and coverage 12/96, 12/48, 12/24 (15m/30m/1h), with internal missing bars 79/34/12.
+- Daily #21 contains no hypothetical candidates or open/closed trades; zero trades is not profitability evidence. 7 bps/side is illustrative only. All source-verification, Discord, automatic-trading and profitability flags remain false.
+- Independent #250 Classic Macro-Off: 15m 2/7 bull–4/7 bear; 30m 1/7–4/7; 1h 1/7–4/7; no crossover and off-session. ADR14 3,115.142857 USDC / 10.0477% UTC-day range used; ATR14 217.822489 / 319.432875 / 499.800642. Original Pine source hash unchanged; TradingView parity unverified.
+- Main is still unprotected with no rulesets; branch-protection administration is unavailable through this GitHub connection. No production code, workflow, Pine setting or Pages file changed.
+
+See research/DEC2_1006_AUTONOMOUS_AUDIT.md for full artifact digests, source run allowlist, schedule reliability, trade/fee flags and calculations.
+
 ## 2026-12-02 08:31 Manila follow-up
 
 - Main e15edc6cc4ec65d8a4f7c98198b2bb6011158cc1 is signature-verified; PR #119 merged; main CI #46775577355 passed 319 tests.
