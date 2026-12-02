@@ -1,3 +1,14 @@
+## Latest handoff — 2026-12-02 21:16 Manila / 13:16:21 UTC
+
+- Main at audit start: signature-verified 80998202912dc82d32bd6273fa7f4ec2b24a0dcd. PR #135 merged. Main safety CI #46872911710 is a successful push CI; capture #255 independently passed 319 tests.
+- Latest genuine scheduled capture: #255 [#46882146784](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46882146784), 12:32:38Z start / 12:32:45.674Z snapshot / 12:32:57Z completion. Four artifacts pass ZIP CRC and GitHub SHA-256. Raw candles 2,600/1,300/650, zero duplicate/gap/invalid OHLCV; 1,300 complete 30m and 649 complete 1h groups reconstruct without mismatch.
+- #254→#255 was 138.95m. Across 249 intervals: 38.87m min, 58.45m median, 87.72m p90, 118.23m p95, 150.03m max; all 249 exceed 15m. At 13:16:21Z #255 was 43m43s old; no #256 after 13:12Z. Collection cadence remains unreliable.
+- All eleven scheduled daily JSON archives re-downloaded and verified. Latest #21 has 12 records, 0 duplicates, coverage 12/96, 12/48, 12/24, missing 79/34/12, and zero candidates/open/closed/resolved. All 12 source IDs verify as successful main schedule captures. Daily #22 is due 23:28Z, not yet due.
+- Reports #7–#17 are historically mixed-event: 216 unique source capture IDs include five push runs. Reports #20/#21 are strict schedule-only (21/21 and 12/12 source IDs verified). Eight unique historical candidates classify as six DATA_GAP, one two-bar OPEN and one noncausal legacy SL; zero valid resolved causal outcomes. 7 bps/side is illustrative.
+- Independent #255 Classic Macro-Off scores 5/7–0/7 (15m), 3/7–2/7 (30m), 2/7–3/7 (1h); no new EMA9/21 crossover. ADR14 3,115.142857 USDC; ATR14×1.5 272.784994/434.274814/700.640314. Original Pine settings unchanged; TradingView parity and profitability unverified. Keep Macro-On eight-factor and Lab separate.
+- Historical daily-audit push failure #44897739711 was an HTTP 401 after artifact-storage redirect; no scheduled failure. Main protection remains blocked by rulesets empty / branch-protection GET 403. Pages hashes unchanged. No production-code repair justified.
+- Full evidence: research/DEC2_2116_AUTONOMOUS_AUDIT.md.
+
 ## Latest handoff — 2026-12-02 19:29 Manila / 11:29:24 UTC
 
 - Main is signature-verified at `932b6f98c04c9211f3d482adfcbe2c408e0182ff`; PR #134 is merged. Latest safety CI #46861988301 is a successful `push` run with 319 tests, not a market capture.
