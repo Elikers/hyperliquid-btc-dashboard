@@ -1,3 +1,16 @@
+## Fresh connected-GitHub audit — 2026-12-02 21:47 Manila / 13:47:14 UTC
+
+- Main signature verified: `2fb5633366a4c77c5980847f88ed5e150c466ce0`. PR #136 merged docs-only; main CI #46891959564 is event=push and logged 319 passing tests.
+- Full Actions pagination: 699 runs (293 schedule, 249 push, 155 pull_request, 2 workflow_dispatch); 15 failures all non-scheduled (8 push, 7 PR). Capture workflow: 250 successful main schedule plus 5 push; daily audit: 11 successful main schedule plus 10 push (9 success, 1 failure). #44898036259 is push smoke; #44897289838 is first genuine scheduled capture.
+- Latest capture #255 [#46882146784](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46882146784) is main/event=schedule, 12:32:38Z start, 12:32:45.674Z snapshot, 12:32:57Z complete. At 13:47:14Z it is 74m36s old; #256 absent after ten configured cron opportunities, next 13:52Z. Across 249 intervals: min 38.87m, median 58.45m, nearest-rank p90 87.72m, p95 118.23m, max 150.03m; 249/249 exceed 15m.
+- Capture #255 artifacts 4/4 pass ZIP CRC and GitHub SHA-256. Raw 2,600/1,300/650 bars have zero duplicate timestamps, internal gaps or invalid OHLCV; 1,300 complete 30m and 649 complete 1h groups independently reconstruct with zero mismatches; one leading 1h partial group excluded. Historical-only 96/48/24 bars are not forward evidence.
+- Eleven scheduled daily JSON archives pass 11/11 CRC/SHA. #21 remains latest: 12 records, zero duplicates, internal missing 79/34/12, total unobserved 84/36/12, 12/96,12/48,12/24 coverage, zero candidates/open/closed/resolved. All 12 #21 and 21 #20 source IDs verify as successful main schedule captures. Daily #22 is not due until 23:28Z.
+- Mixed-event #7–#17 reports contain five verified push capture IDs; strict #20/#21 remain schedule-only. Across rolling reports: six DATA_GAP (including one causal SHORT with one forward bar then gap), one two-bar OPEN, one noncausal SL; zero valid resolved causal outcomes. 7 bps/side is illustrative. All safety/profitability flags false.
+- Independent #255 Macro-Off raw-candle reproduction matches compact artifact: 15m 5/7 bull, 0/7 bear; 30m 3/7,2/7; 1h 2/7,3/7; no EMA9/21 cross. ADR14 3,115.142857 USDC / 39.580849% used; ATR14×1.5 272.784994 / 434.274814 / 700.640314. Exact TradingView parity remains unverified; Macro-On and Lab stay separate.
+- Historical failures #46536798032 (PR timestamp-window test) and #46147683092 (push backtest missing Counter) are not scheduled failures. Current main includes the timestamp filter/test and Counter import; main CI passes 319 tests, but the dedicated historical workflow has not been rerun. No new production defect was justified.
+- Branch protection remains blocked: main protected=false, rulesets empty, branch-protection GET HTTP 403 through the integration. Pages hashes unchanged. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
+- Full evidence: [research/DEC2_2147_AUTONOMOUS_AUDIT.md](research/DEC2_2147_AUTONOMOUS_AUDIT.md).
+
 ## Fresh connected-GitHub audit — 2026-12-02 21:16 Manila / 13:16:21 UTC
 
 - Main at audit start: signed/verified 80998202912dc82d32bd6273fa7f4ec2b24a0dcd. Current safety CI #46872911710 is event=push, not scheduled market capture; capture #255's own pre-sampling gate passed 319 tests.
