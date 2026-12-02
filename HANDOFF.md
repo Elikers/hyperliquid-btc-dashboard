@@ -1,3 +1,8 @@
+## Post-merge verification — 2026-12-02 14:56 Manila / 06:56 UTC
+
+- PR [#129](https://github.com/Elikers/hyperliquid-btc-dashboard/pull/129) merged as `c3107e0800687861f45d1c2f87dbdea6aaa52e4a`. Main push CI [#46828576487](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46828576487) completed successfully; its job log confirms **319 tests passed**. PR #129 and its main CI are documentation-only verification, not scheduled market captures.
+- Rechecked the Actions page after merge: capture #252 remains the latest target workflow run; no #253 was visible at 06:56:28Z. The 06:57Z cron opportunity was still in the future at this check. Daily #21 remains latest; daily #22 is not due until 23:28Z.
+- The stale-collector finding, all archive integrity results, source provenance and research-only flags from the 06:47:35Z audit remain unchanged. No production code, workflow, Pine settings or Pages assets changed.
 ## Fresh connected-GitHub audit — 2026-12-02 14:47 Manila / 06:47:35 UTC
 
 - Current main at audit start: signature-verified `ac555130130a559ab05f6f2ca0a58d5669f12290` (PR #128 merged). Main CI [#46819209684](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46819209684) was a **push** event, completed successfully, and logged 319 passing tests. It is not a scheduled capture.
