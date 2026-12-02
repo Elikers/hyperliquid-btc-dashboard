@@ -1,3 +1,10 @@
+## Post-merge verification — 2026-12-03 04:33 Manila / 20:33:05 UTC
+
+- PR #142 [Research: Dec 3 capture #258 collection-gap audit](https://github.com/Elikers/hyperliquid-btc-dashboard/pull/142) was merged by squash at 20:32:56Z as commit `f848f44d43fcfb28eeabab82e8444d262875f521` (parent `c96cfb14205d267a6142c5f048857f3591d2395f`). GitHub commit verification reports `verified=true`, reason `valid`.
+- Fresh PR check [#46964451322](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46964451322) passed 319 tests and the no-live-alert guard. Post-merge main push CI [#46964554712](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46964554712) also passed 319 tests and the no-live-alert guard.
+- A post-merge Actions refresh still shows capture #258 as the latest main/event=schedule execution; no #259 is visible. This confirms the collection gap remains after PR/CI, not a failed code/test run. Daily #22 is not due until 23:28Z / 07:28 Manila.
+- This follow-up changes documentation only. No capture workflow, cron, strategy source, original Pine setting, Pages asset or trading permission changed.
+
 ## Fresh engineering handoff — 2026-12-03 04:21 Manila / 20:21:21 UTC
 
 ### Current verified state
