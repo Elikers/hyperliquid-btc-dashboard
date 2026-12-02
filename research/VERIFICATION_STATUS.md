@@ -1,3 +1,7 @@
+## 2026-12-02 11:32:47 Manila schedule follow-up
+
+PR #122 pull_request CI [#46803301051](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46803301051) passed 319 tests. Latest capture remains #251; no #252 was visible at 03:32:47Z after the :27Z cron opportunity. Snapshot age 9.96m. Next :37Z opportunity is future. Scheduled totals remain 246 capture and 11 daily successes, zero scheduled failures/incomplete. Daily #22 is not due until 23:28Z. No exact missed-slot or failure claim.
+
 ## 2026-12-02 11:26 Manila follow-up
 
 - Main `c58fed7d0f4fd5aa5a845d8419aa274d2959aad0` is signature-verified; main CI #46793414201 passed **319 tests**. Exact Actions inventory: 660 total; genuine main scheduled captures **246 success / 0 failed / 0 incomplete**; scheduled daily audits **11 success / 0 failed / 0 incomplete**. Fifteen historical failures are non-scheduled only (8 push, 7 pull_request).
