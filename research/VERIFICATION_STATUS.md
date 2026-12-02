@@ -1,3 +1,15 @@
+## 2026-12-02 11:26 Manila follow-up
+
+- Main `c58fed7d0f4fd5aa5a845d8419aa274d2959aad0` is signature-verified; main CI #46793414201 passed **319 tests**. Exact Actions inventory: 660 total; genuine main scheduled captures **246 success / 0 failed / 0 incomplete**; scheduled daily audits **11 success / 0 failed / 0 incomplete**. Fifteen historical failures are non-scheduled only (8 push, 7 pull_request).
+- Capture #251 / [#46802113802](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46802113802) succeeded on main with event=schedule; all 16 steps and 319 tests passed. Snapshot 03:22:49.605Z. Four archives passed CRC/SHA and embedded JSON digest checks. Raw candles 2600/1300/650 have zero duplicates, internal gaps, invalid OHLCV or cross-timeframe mismatches.
+- Capture cadence remains inadequate: #250→#251 142.50m; all 245 adjacent scheduled-run intervals exceed 15m (median 58.07m, maximum 150.03m). At 03:26:14Z #251 was 3.41m old; next :27Z cron had not yet arrived.
+- All 11 genuine scheduled daily-audit archives passed ZIP CRC/SHA. Historical reports #7–#17 contain 5 push captures among 216 distinct source IDs; #20 and #21 are strict scheduled-only. Daily #21 / [#46783924807](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46783924807) succeeded 94m14s late; its artifact has 12 scheduled source records, zero duplicates, missing internal bars 79/34/12 and coverage 12/96, 12/48, 12/24.
+- Across overlapping reports there are six DATA_GAP, one legacy OPEN after two bars, one legacy noncausal SL excluded and zero valid resolved causal outcomes. 7 bps/side is illustrative only; all source-verification, Discord, automatic-trading and profitability flags remain false.
+- Independent #251 Classic Macro-Off: 15m 1/7 bull–6/7 bear; 30m 2/7–5/7; 1h 1/7–4/7; no crossover and off-session. ADR14 3,115.142857 USDC / 17.5915% UTC-day range used; ATR14 225.821603 / 312.631256 / 485.083207. Original Pine source hash unchanged; TradingView parity unverified.
+- Main remains unprotected with no rulesets; branch-protection endpoint returns HTTP 403. Pages blobs and source settings unchanged. No production code or workflow repair was justified.
+
+See [research/DEC2_1126_AUTONOMOUS_AUDIT.md](research/DEC2_1126_AUTONOMOUS_AUDIT.md) for all 11 artifact IDs/hashes, daily report inventory, run provenance, candle integrity, parity calculations, flags and next steps.
+
 ## 2026-12-02 10:06 Manila follow-up
 
 - Audit base main `e27565ec02b69a5112a666d3c4007e2206afa835` is signature-verified. Exact Actions inventory: 657 total; main-branch genuine schedule captures **245 success / 0 failed / 0 incomplete**; scheduled daily audits **11 success / 0 failed / 0 incomplete**. Fifteen historical failures are non-scheduled only (8 push, 7 pull_request).
