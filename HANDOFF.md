@@ -1,3 +1,14 @@
+## Post-merge handoff — 2026-12-03 04:57 Manila / 20:57:09 UTC
+
+- Main: 275d4a4b707eb292081e68eb8e68ff2f30a32e0b, signature verified. PR #144 merged; PR CI #46968783592 and main CI #46968945118 each passed 319 tests plus the no-live-alert guard.
+- Latest genuine main/schedule capture is #259 / run #46967781585. Its four archives passed CRC/SHA; raw candles 2,600/1,300/650, zero duplicates/gaps/invalid OHLCV, 1,299 complete 30m and 649 complete 1h groups independently matched. Classic Macro-Off #259: 15m 4/7 bull, 1/7 bear; 30m 3/7, 2/7; 1h 1/7, 4/7; no EMA crossover. ADR14 3,115.142857 USDC; usage 49.307530%; ATR14×1.5 289.427750 / 457.633758 / 686.847502.
+- Capture #258→#259 interval 125.717m. Across 253 intervals, min 38.867m, median 58.917m, P90 90.617m, P95 125.150m, max 150.033m; all 253 exceed 15m. 15-minute objective remains unmet.
+- Actions inventory: 723 total; 297 schedule, 257 push, 167 pull_request, 2 workflow_dispatch; 15 historical failures are non-scheduled only (8 push, 7 PR). 254 scheduled capture successes and 11 scheduled daily audit successes.
+- Daily #21 remains latest, 12 records, 0 duplicates, internal missing 79/34/12, coverage 12.5%/25%/50%, zero candidates/open/closed/resolved trades. #22 due 23:28Z / 07:28 Manila.
+- Rolling daily outcomes: six DATA_GAP candidates, one legacy two-bar OPEN, one noncausal legacy SL, one causal SHORT followed by DATA_GAP; zero valid resolved causal outcomes. 7 bps/side remains illustrative.
+- Macro-On eight-factor and experimental BTC-only Lab remain separate. Original Pine source/settings and Pages unchanged; TradingView parity and profitability unverified. Branch protection remains unavailable through the integration (HTTP 403).
+
+Next: verify #260 and later intervals; inspect daily #22 only after its real scheduled run; continue full-bar Classic Macro-Off parity without changing original settings; keep alerts, wallet orders and automatic trading disabled.
 ## Latest verified capture — #259
 
 - [#259 / run #46967781585](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46967781585) is a genuine main/event=schedule success, completed 20:50:46Z on Dec 2; all 16 steps and 319 tests passed.
