@@ -1,3 +1,16 @@
+## Fresh follow-up — capture #256 and PR #139 post-merge — 2026-12-02 23:01 Manila / 15:01 UTC
+
+- Delayed but genuine scheduled capture #256 [#46908162264](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46908162264) arrived at 14:54:43Z on main, completed successfully at 14:55:03Z, 16/16 steps. It followed #255 by 142.08 minutes; the 15-minute objective remains unmet. At 15:01Z, #256 was ~6 minutes old and #257 had not appeared; next configured opportunity 15:07Z.
+- Current main after PR #139: signature-verified `d3f7396fb256d5ead6571b6553c2b98aafaa6f08`. PR #139 merged documentation-only. PR CI [#46909264445](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46909264445) and main push CI [#46909402075](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46909402075) passed 319 tests and the no-live-alert guard.
+- Full Actions inventory after #256 and PR #139: 706 runs (294 schedule, 252 push, 158 pull_request, 2 workflow_dispatch); 15 failures all non-scheduled (8 push, 7 PR). Capture workflow: 251 successful main schedule + 5 push, zero schedule failures. Daily audit: 11 successful schedule + 9 successful push + 1 failed push, zero schedule failures. #44898036259 remains push smoke; #44897289838 remains first genuine scheduled capture.
+- Updated capture cadence across 250 intervals: min 38.87m, median 58.525m, p90 87.72m, p95 119.02m, max 150.03m; 250/250 exceed 15m. #255→#256 is 142.08m. Do not claim exact missed cron slots.
+- Downloaded all four #256 archives; 4/4 ZIP CRC and GitHub SHA-256 checks passed. Raw 15m/30m/1h counts 2,600/1,300/650, zero duplicates/gaps/invalid OHLCV. Independent aggregation matched 1,299 complete 30m and 649 complete 1h groups with zero OHLCV/trade-count mismatches; leading bounded-lookback and trailing still-open groups excluded. Classic, Lab and historical-only embedded digests match.
+- Independent Classic Macro-Off #256 reproduction: 15m 1/7 bull, 5/7 bear; 30m 0/7, 6/7; 1h 0/7, 5/7; no EMA9/21 crossover. ADR14 3,115.142857 USDC, usage 48.954416% (15m/30m) and 39.580849% (1h); ATR14×1.5 321.904797 / 454.034334 / 654.281699. No candidate or ladder. Original source/settings unchanged; TradingView parity and profitability remain unverified. Macro-On and Lab remain separate.
+- Daily #21 remains latest; #22 due 23:28Z. Prior audit's 11/11 daily artifact integrity and #20/#21 strict scheduled provenance remain verified. 0 valid resolved causal outcomes; 7 bps/side illustrative; all safety/profitability flags false.
+- Branch protection remains unavailable: `main.protected=false`, rulesets empty, branch-protection GET HTTP 403. Pages assets unchanged. No production code repair justified.
+- Full evidence: [research/DEC2_2301_POSTMERGE_CAPTURE256.md](research/DEC2_2301_POSTMERGE_CAPTURE256.md).
+
+
 ## Fresh connected-GitHub audit — 2026-12-02 22:49 Manila / 14:49:07 UTC
 
 - Current main is signature-verified `9584b792ce2f45d7c90a51e3b75a0d51091b5eaf` (PR #138, docs-only). PR #138 CI [#46896925500](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46896925500) and main push CI [#46897013443](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46897013443) passed; main log confirms 319 tests and no-live-alert guard. These are PR/push CI, not market captures.
