@@ -1,3 +1,15 @@
+## Fresh handoff — 2026-12-03 05:44 Manila / 21:44:39 UTC
+
+- Main is signature-verified at `372980b96c523aafd7ee978f2a018b4cc8248698`; PR #144 and #145 merged. Four PR/main CI runs passed 319 tests and no-live-alert guard.
+- Latest genuine capture #259 / run #46967781585, main/event=schedule; #260 absent after 21:42Z. #259 created 20:50:28Z, completed 20:50:46Z; latest closed 15m bar 20:44:59.999Z. Three later 15m closes elapsed at cutoff.
+- 254 successful scheduled captures, 253 intervals: min 38.867m, median 58.917m, P90 90.617m, P95 125.150m, max 150.033m; all intervals exceed 15m. Cadence target unmet.
+- Capture #259 artifacts 4/4 verified; all eleven scheduled daily audit JSON artifacts 11/11 verified. Daily #21 latest; 12 observed bars per timeframe, missing 79/34/12, zero trades. Six DATA_GAP, one legacy two-bar OPEN and one noncausal legacy SL across rolling reports; zero valid resolved causal outcomes.
+- Daily #22 is due 23:28Z / 07:28 Manila, not yet due at 21:44Z. 7 bps/side is illustrative, not measured.
+- Classic Macro-Off formula results from #259 remain 4/7 bull–1/7 bear (15m), 3/7–2/7 (30m), 1/7–4/7 (1h), no crossover; ADR14 3,115.142857 USDC; usage 49.307530%; ATR14×1.5 289.427750 / 457.633758 / 686.847502. No entry/risk ladder. Macro-On and Lab remain separate; parity and profitability unverified.
+- Branch protection remains disabled. No production source/workflow change justified; Pages and original settings unchanged.
+
+Next: check #260 and later intervals; inspect daily #22 after its real schedule run; continue independent full-bar Macro-Off parity without changing source settings; retain no-live-alert/no-wallet/no-auto-trading safeguards.
+
 ## Post-merge handoff — 2026-12-03 04:57 Manila / 20:57:09 UTC
 
 - Main: 275d4a4b707eb292081e68eb8e68ff2f30a32e0b, signature verified. PR #144 merged; PR CI #46968783592 and main CI #46968945118 each passed 319 tests plus the no-live-alert guard.
