@@ -1,3 +1,15 @@
+## Fresh connected-GitHub audit — 2026-12-02 21:16 Manila / 13:16:21 UTC
+
+- Main at audit start: signed/verified 80998202912dc82d32bd6273fa7f4ec2b24a0dcd. Current safety CI #46872911710 is event=push, not scheduled market capture; capture #255's own pre-sampling gate passed 319 tests.
+- Full Actions API pagination: 697 runs (293 schedule, 248 push, 154 pull_request, 2 workflow_dispatch), 15 failures all non-scheduled (8 push, 7 pull_request). Capture workflow: 250 successful main schedule, 5 push, 0 failure. Daily audit: 11 successful main schedule, 9 successful push, 1 failed push, 0 schedule failure.
+- Latest capture #255 #46882146784: main/event=schedule, 12:32:38Z start, 12:32:45.674Z snapshot, 12:32:57Z completion, 16/16 steps, 319 tests. At 13:16:21Z age 43m43s; #256 absent after 13:12Z, next cron 13:22Z. Across 249 intervals: min 38.87m, median 58.45m, p90 87.72m, p95 118.23m, max 150.03m; 249/249 exceed 15m.
+- Capture #255 artifacts 4/4 pass ZIP CRC and GitHub SHA-256; embedded forward/Lab JSON digests match. Raw bars 2,600/1,300/650, zero duplicate timestamps, internal gaps and invalid OHLCV; 1,300 30m and 649 1h complete groups reconstruct with zero mismatches; one leading 1h partial group excluded.
+- Re-downloaded all eleven scheduled daily audit JSON archives; 11/11 CRC/SHA verified. #21 remains latest, 12 records, 0 duplicates, missing 79/34/12, coverage 12/96,12/48,12/24, 0 candidates/open/closed/resolved. All 12 source IDs are successful main schedule captures. #22 due 23:28Z, not yet due.
+- Historical reports #7–#17 contain 216 distinct source IDs, 211 schedule and 5 push. Strict #20/#21 contain 21/21 and 12/12 successful schedule IDs. Eight unique legacy candidates: six DATA_GAP, one OPEN after two bars, one noncausal SL; zero valid resolved causal outcomes. 7 bps/side is illustrative. All original-source, Discord, auto-trading and profitability flags remain false.
+- Independent raw-candle Classic Macro-Off: 15m 5/7 bull, 0/7 bear; 30m 3/7, 2/7; 1h 2/7, 3/7; no EMA9/21 crossover. ADR14 3,115.142857 USDC / 39.580849% used; ATR14×1.5 272.784994 / 434.274814 / 700.640314. Exact TradingView parity remains unverified; Macro-On eight-factor and experimental Lab remain separate.
+- Daily-audit push failure #44897739711 failed on artifact-storage redirect HTTP 401, not schedule. #44898036259 remains push smoke; #44897289838 remains first genuine scheduled capture. Rulesets empty; branch-protection GET HTTP 403 through connected integration. Pages files unchanged. No production source/settings/workflow changed.
+- Full report: [research/DEC2_2116_AUTONOMOUS_AUDIT.md](research/DEC2_2116_AUTONOMOUS_AUDIT.md).
+
 ## Fresh connected-GitHub audit — 2026-12-02 19:29 Manila / 11:29:24 UTC
 
 - Current main is signed/verified at `932b6f98c04c9211f3d482adfcbe2c408e0182ff` (PR #134 docs-only post-merge commit). Latest main safety CI [#46861988301](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46861988301) is `event=push`, not a scheduled capture; syntax, offline parity/safety, no-live-alert checks and 319 tests passed.
