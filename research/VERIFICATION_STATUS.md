@@ -1,3 +1,13 @@
+## Fresh connected-GitHub verification — 2026-12-03 05:44 Manila / 2026-12-02 21:44:39 UTC
+
+- Current main `372980b96c523aafd7ee978f2a018b4cc8248698` is signature-verified. PR #144 and #145 are merged; PR #144 PR/main CI #46968783592 and #46968945118, and PR #145 PR/main CI #46969186827 and #46969264243, all passed 319 tests and the no-live-alert guard.
+- Actions inventory: 725 total (297 schedule, 258 push, 168 pull_request, 2 workflow_dispatch); 15 historical failures, all non-scheduled. Capture has 254 successful main/schedule runs; daily audit has 11 successful main/schedule runs. Daily push failure #44897739711 is not a scheduled failure.
+- Latest capture #259 [#46967781585](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46967781585); no #260 by 21:44:39Z after 21:42Z opportunity. Latest closed 15m candle ends 20:44:59.999Z. All 253 intervals exceed 15m (median 58.917m, max 150.033m).
+- #259 four archives and eleven scheduled daily JSON artifacts all independently passed CRC/SHA checks. #259 raw 15m/30m/1h counts 2,600/1,300/650; no duplicate timestamps, internal gaps or invalid OHLCV; aggregation matched 1,299/649 complete groups.
+- Daily #21 remains latest: 12 observed bars per timeframe, internal missing 79/34/12, coverage 12.5%/25%/50%, zero trades. Rolling outcomes: six DATA_GAP, one legacy two-bar OPEN, one legacy SL without causal entry; zero valid resolved causal outcomes. 7 bps/side illustrative only; all safety/profitability flags false. #22 due 23:28Z / 07:28 Manila.
+- Reference #44898036259 is push smoke (two records); #44897289838 first scheduled capture. Do not conflate events or infer profitability.
+- Macro-Off settings and Macro-On/Lab separation unchanged; no new raw snapshot for new signal calculation. Exact TradingView parity and profitability remain unverified.
+
 ## Post-merge verification — 2026-12-03 04:57 Manila / 2026-12-02 20:57:09 UTC
 
 - PR #144 [capture #259 follow-up](https://github.com/Elikers/hyperliquid-btc-dashboard/pull/144) merged successfully by squash as main commit 275d4a4b707eb292081e68eb8e68ff2f30a32e0b (parent cdaf919e6afdaa994ea8bf660edd5a804d32d88c). GitHub commit verification reports verified=true, reason=valid.
