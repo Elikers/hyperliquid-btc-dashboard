@@ -1,3 +1,15 @@
+## Fresh handoff — 2026-12-02 08:31 Manila
+
+Current main is e15edc6cc4ec65d8a4f7c98198b2bb6011158cc1; PR #119 is merged and main CI #46775577355 passed 319 tests. No production or workflow changes were made.
+
+**Immediate operational issue:** capture #249 (schedule) at 23:18:14.931 UTC is 73.70 minutes old at 00:31:57 UTC; no #250 exists. All 243 intervals across 244 successful scheduled captures exceed 15 minutes (median 57.90m, max 150.03m). Ten configured cron timestamps passed after #249 without a newer run record; exact missed-slot attribution is not verified.
+
+**Daily audit issue:** scheduled report #20 is the latest. Its 21 source records are all successful main scheduled captures, with zero duplicates, but 24-hour coverage is only 20/96 (15m), 20/48 (30m), and 20/24 (1h). One causal hourly SHORT is DATA_GAP after one forward bar. Daily #21 was due 23:28 UTC Dec 1 and was still absent at 00:31:57 UTC Dec 2 (63.95 minutes overdue). Do not count push/manual runs as schedule executions.
+
+**Research:** independent calculation from capture #249 reproduced Classic Macro-Off 7-factor scores, ATR14, and ADR14 exactly. No crossover occurred and the New York session filter blocked entry. Original Pine parity is still not certified; do not change source settings. Keep Classic Macro-Off separate from Macro-On eight-factor and the experimental Lab.
+
+**Next actions:** verify the next real scheduled capture; investigate #21 only through event=schedule and its actual JSON artifact; continue VWAP, lower-timeframe security merge, DMI/ADX, ATR warmup, and ADR-session parity; keep docs/ Pages chart unchanged. Branch protection remains owner/admin work (main.protected=false; integration gets HTTP 403 on protection details). Full evidence: research/DEC2_0831_AUTONOMOUS_AUDIT.md.
+
 ## Fresh connected-GitHub audit — 2026-12-02 07:58:25 Asia/Manila (2026-12-01 23:58:25 UTC)
 
 - Current main is signature-verified at f42d740ff03fbe081fb00143135785cfbe5a655d; PR #118 is merged. Main CI [#46765223689](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46765223689) passed syntax, offline market-data/parity tests, no-live-alert checks and **319 tests**. This audit changes documentation only; no strategy code, capture/audit workflow, original Pine setting, or Pages file is changed.
