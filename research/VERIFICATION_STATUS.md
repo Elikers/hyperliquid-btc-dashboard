@@ -1,3 +1,13 @@
+## Latest connected-GitHub verification — 2026-12-02 16:11 Manila / 08:11:12 UTC
+
+- Main signature verified: `cdac2a2d724dd17a5cdee385bdf79c71e5ecf002`. Actions inventory: 685 total, 291 schedule, 243 push, 149 pull_request, 2 workflow_dispatch; 15 historical failures are push/PR only, zero scheduled failures/incomplete runs.
+- Capture #253 [46835640670](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46835640670) is successful main/event=schedule; 16/16 steps and 319 tests passed. Start 07:48:04Z, snapshot 07:48:17.940Z. Interval from #252: 132.38m. All 247 observed scheduled-capture intervals exceed 15m (median 58.08m; max 150.03m).
+- All four #253 artifacts pass ZIP CRC and SHA-256. Raw 15m/30m/1h: 2,600/1,300/650 bars, no duplicates/gaps/invalid OHLCV; 1,299 30m and 649 1h aggregates reconstructed without mismatch. Historical recovery remains historical-only.
+- Classic Macro-Off independent code-side scores: 15m 3/7 bull, 2/7 bear; 30m 2/7, 3/7; 1h 1/7, 4/7. No EMA9/21 crossover or entry. ADR14 3,115.142857 USDC; UTC-day range use 24.7501%. Exact Pine parity remains unverified; Macro-On eight-factor and experimental Lab remain separate.
+- All eleven scheduled daily audit archives re-downloaded and verified 11/11. Latest #21: 12 records, 0 duplicates, coverage 12/96, 12/48, 12/24, internal missing 79/34/12, 0 candidates/open/closed/resolved. #22 is not due until 23:28Z. Across overlapping reports, zero valid resolved causal outcomes; 7 bps/side fee remains illustrative.
+- Source, workflow, original Pine settings and Pages assets unchanged. No deterministic code/test failure found. Main protection remains unavailable to this integration (rulesets empty, branch-protection GET 403); administrator access required. Profitability and live-trading flags remain false.
+- Full report: [research/DEC2_1611_AUTONOMOUS_AUDIT.md](research/DEC2_1611_AUTONOMOUS_AUDIT.md).
+
 ## Post-merge verification — 2026-12-02 14:56 Manila / 06:56 UTC
 
 - PR [#129](https://github.com/Elikers/hyperliquid-btc-dashboard/pull/129) merged as `c3107e0800687861f45d1c2f87dbdea6aaa52e4a`. Main push CI [#46828576487](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46828576487) completed successfully; its job log confirms **319 tests passed**. PR #129 and its main CI are documentation-only verification, not scheduled market captures.
