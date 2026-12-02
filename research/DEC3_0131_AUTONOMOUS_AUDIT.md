@@ -41,7 +41,7 @@ Target workflow classification:
 | Capture BTC research candles | 252 | 5 successful |
 | BTC paper research daily audit | 11 | 9 successful, 1 failed |
 
-The failed daily audit is push run [#44897739711](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897739711), not schedule. Historical references remain distinct: [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) is the Nov 21 push smoke; [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) is the first genuine scheduled capture.
+The failed daily audit is push run [#44897739711](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897739711), not schedule. Historical references remain distinct: [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) is the Nov 21 push smoke; [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) is the first genuine scheduled capture. The #44898036259 push-smoke artifact `btc-paper-audit-44898036259` (artifact 14704572593, SHA-256 `13753408abba1b3c671cbaeac2fb4919b2158744d6184dca7df2c2637dd1fa58`) was also re-downloaded and CRC-checked: it contains only two source records, one scheduled capture #44897289838 and one push capture #44895884495, zero trades, and `hasEnoughSamplesForProfitClaim=false`. It is a smoke test only, not scheduled-audit success or profitability evidence.
 
 Historical failures, all non-scheduled:
 
