@@ -1,3 +1,26 @@
+## Fresh engineering handoff — 2026-12-03 04:21 Manila / 20:21:21 UTC
+
+### Current verified state
+- Main SHA: `c96cfb14205d267a6142c5f048857f3591d2395f` (GitHub signature verification valid).
+- Latest capture: #258 [#46943561158](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46943561158), genuine main/schedule success, 319 tests. No #259 was visible after the 20:22Z opportunity. At the audit cutoff, capture #258 was 96m12s past completion and seven subsequent 15m candle closes had elapsed without a new observation.
+- Actions inventory: 714 total; 296 schedule, 254 push, 162 pull_request, 2 workflow_dispatch. Fifteen failures are non-scheduled only (8 push, 7 PR). Capture has 253 scheduled successes + 5 push; daily audit has 11 scheduled successes + 9 push successes + 1 push failure.
+- Cadence: 252 intervals, min 38.867m, median 58.758m, P90 90.15m, P95 119.067m, max 150.033m; every interval exceeds 15m. Do not infer exact missed cron slots.
+- Artifact verification: #258 capture 4/4, scheduled daily JSON 11/11, and Nov 21 push smoke 1/1 all passed ZIP CRC and GitHub SHA-256. Latest daily #21 remains sparse; #22 due 23:28Z.
+- Paper outcomes: six DATA_GAP candidates, one legacy two-bar OPEN, one noncausal legacy SL, one causal #20 SHORT followed by DATA_GAP; zero valid resolved causal outcomes. 7 bps/side is illustrative.
+- Classic Macro-Off #258 independently reproduced: 15m 0/7 bull, 5/7 bear; 30m 0/7, 5/7; 1h 0/7, 6/7. No crossover. ADR14 3,115.142857; UTC-day usage 49.307530%; ATR14×1.5 360.473729 / 504.647385 / 708.595328. Source defaults Macro-On; explicitly set Macro-Off false for seven factors/5-of-7. Keep Macro-On eight-factor and BTC Lab separate.
+- Original Pine hash: `00d41c3abfccb3747506185bf0515684b5d8cdaa4b85c4546384914e623f34de`. TradingView VWAP/session/request.security/indicator warm-up parity is still unverified.
+- PR #142 prior-head check #46950521405 passed 319 tests; the new documentation commit must pass a fresh PR check before merge. Branch protection endpoint is HTTP 403 through the integration although repo metadata reports admin permission. Pages blobs unchanged.
+
+### Next actions
+1. Refresh Actions after each configured opportunity; record a new capture only when a real main-branch `event=schedule` run completes successfully and its artifacts verify.
+2. Inspect daily #22 only after its genuine scheduled execution (23:28Z / 07:28 Manila); do not substitute push or pull_request runs.
+3. Keep the current eight best-effort cron opportunities; do not claim that changing cron text fixes GitHub scheduler delivery.
+4. Continue independent Classic Macro-Off formula/parity work without changing original source settings; preserve Macro-On and Lab as separate.
+5. Do not merge the updated PR until its fresh PR check passes; verify the main push CI after merge.
+6. Leave live alerts, wallet orders, automatic trading, paid feeds and profitability claims disabled. Seek integration Administration/branch-protection scope separately.
+
+Full audit: [research/DEC3_0421_AUTONOMOUS_AUDIT.md](research/DEC3_0421_AUTONOMOUS_AUDIT.md).
+
 ## Fresh connected-GitHub audit — 2026-12-03 03:11 Manila / 19:11:19 UTC
 
 - Current main is signature-verified `c96cfb14205d267a6142c5f048857f3591d2395f`; latest scheduled capture #258 uses this exact main SHA. Current Actions API inventory fetched from the requested latest-100 endpoint across all eight populated pages: 713 runs (296 schedule, 254 push, 161 pull_request, 2 workflow_dispatch). Fifteen historical failures are non-scheduled only (8 push, 7 pull_request); no scheduled failure in the repository inventory.
