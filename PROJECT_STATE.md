@@ -1,3 +1,14 @@
+## Fresh connected-GitHub audit — 2026-12-03 06:53 Manila / 2026-12-02 22:53 UTC
+
+- Main at audit start `425dd3a7f13c482f7d9ea3959390e75d7f193533`; genuine main/event=schedule capture #260 [run #46985930682](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46985930682) completed 22:32:22Z; job log confirms 319 tests passed.
+- Actions inventory across eight pages: 728 total (298 schedule, 259 push, 169 pull_request, 2 workflow_dispatch). Fifteen historical failures are non-scheduled only (8 push, 7 PR). Capture: 255 successful scheduled main runs. Daily paper audit: 11 successful scheduled main runs (#7–#13, #15, #17, #20, #21). Failed daily #44897739711 is push.
+- #260 artifacts 4/4 CRC/SHA verified. Raw bars 2,600/1,300/650, zero duplicates/gaps/invalid OHLCV; 1,300 complete 30m and 649 complete 1h groups matched. Compact Classic and Lab embedded record hashes independently matched.
+- 254 intervals: min 38.867m, median 58.983m, P90 90.667m, P95 125.150m, max 150.033m; all 254 exceed 15m, 110 exceed 60m. #259→#260 101.583m. Latest 15m close at 22:44:59.999Z was unobserved at 22:53Z; 15-minute target remains unmet.
+- Eleven scheduled daily JSON archives downloaded and verified. Latest #21: 12 records, zero duplicates, missing 79/34/12, coverage 12.5%/25%/50%, no trades, performance insufficient. Rolling reports: six DATA_GAP, one legacy two-bar OPEN, one legacy noncausal SL, one causal SHORT then DATA_GAP; zero valid resolved causal outcomes. 7 bps/side illustrative; all safety/profitability flags false. #22 due 23:28Z / 07:28 Manila, not yet due.
+- #44898036259 is a push smoke (two records, one schedule and one push, zero trades, insufficient samples); #44897289838 is first genuine scheduled capture. Do not conflate event types or infer profitability.
+- #260 Macro-Off scores 0/7–5/7, 0/7–5/7, 0/7–6/7 (bull–bear); no EMA cross. ADR14 3,115.142857; UTC-day usage 57.461249%; ATR14×1.5 317.527021 / 458.624486 / 686.386366. No ladder. Macro-On and Lab separate; source settings unchanged; parity/profitability unverified.
+- No production source/workflow/Pine/Pages or trading permission change. Full report: [research/DEC3_0653_AUTONOMOUS_AUDIT.md](research/DEC3_0653_AUTONOMOUS_AUDIT.md).
+
 ## Fresh connected-GitHub audit — 2026-12-03 05:44 Manila / 2026-12-02 21:44:39 UTC
 
 - Current main is signature-verified at `372980b96c523aafd7ee978f2a018b4cc8248698`. PR #144 merged as 275d4a4b707eb292081e68eb8e68ff2f30a32e0b and PR #145 merged as main `372980b96c523aafd7ee978f2a018b4cc8248698`; both PR CI and both post-merge main CI runs passed 319 tests plus the no-live-alert guard. This corrects the prior top-of-file handoff that still named 275d4a4 as main.
