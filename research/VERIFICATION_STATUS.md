@@ -1,3 +1,7 @@
+## 2026-12-02 11:33:52 Manila post-merge verification
+
+PR #122 merged as main commit [`44eea028a5463be87fc765aa2919facf6eebb347`](https://github.com/Elikers/hyperliquid-btc-dashboard/commit/44eea028a5463be87fc765aa2919facf6eebb347), signature verified. Final-head PR CI #46803419628 and main CI [#46803461931](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46803461931) both passed 319 tests. Actions inventory 665; scheduled captures 246/246, daily audits 11/11, no scheduled failures/incomplete. Latest capture remains #251 at 03:33:52Z, 11.04m old; no #252 after :27Z, next :37Z future. Daily #22 not due until 23:28Z. No production source, workflow, Pine setting or Pages changes.
+
 ## 2026-12-02 11:32:47 Manila schedule follow-up
 
 PR #122 pull_request CI [#46803301051](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46803301051) passed 319 tests. Latest capture remains #251; no #252 was visible at 03:32:47Z after the :27Z cron opportunity. Snapshot age 9.96m. Next :37Z opportunity is future. Scheduled totals remain 246 capture and 11 daily successes, zero scheduled failures/incomplete. Daily #22 is not due until 23:28Z. No exact missed-slot or failure claim.
