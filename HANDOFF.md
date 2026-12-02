@@ -1,3 +1,15 @@
+## Fresh handoff — 2026-12-02 10:06 Manila
+
+Audit base main `e27565ec02b69a5112a666d3c4007e2206afa835` is signature-verified. The fresh Actions inventory contains 657 runs: 245/245 genuine scheduled captures and 11/11 genuine scheduled daily audits succeeded; 15 historical failures remain non-scheduled (8 push, 7 pull_request). Reference #44898036259 is a push smoke; #44897289838 is the first scheduled capture.
+
+**New capture #250:** [run 46783627024](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46783627024), main/event=schedule, started 01:00:12Z, snapshot 01:00:20.079Z, all steps succeeded and 319 tests passed. Four archives passed ZIP CRC, GitHub SHA-256 and embedded JSON hash checks. The 15m/30m/1h lookback series contain 2600/1300/650 bars with no duplicates, internal gaps, invalid OHLCV or cross-timeframe mismatches. However, #249→#250 took 102.20m and all 244 adjacent scheduled-run intervals exceed 15m. At 02:06:19Z #250's snapshot was 65.98m old; #251 was not yet due at the next :07Z cron opportunity.
+
+**Daily audit #21 is no longer missing:** [run 46783924807](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46783924807) is a genuine successful main/event=schedule run, started 01:02:14Z and completed 01:02:39Z. It arrived about 94m14s after the configured 23:28Z schedule. Its JSON archive passed CRC and SHA checks. The report contains 12 verified scheduled source records and zero duplicate observations, but only 12/96 15m, 12/48 30m and 12/24 1h bars; internal missing bars are 79/34/12. There are zero hypothetical candidates or resolved trades. This is inadequate forward evidence, not a profitability result.
+
+**Classic research:** #250 independently reproduces 2/7 bull–4/7 bear on 15m, 1/7–4/7 on 30m and 1h; no new EMA9/21 crossover and the session gate blocks entries. ADR14 is 3,115.142857 USDC; ATR14 is 217.822489 / 319.432875 / 499.800642. Original Pine source hash and settings are unchanged. TradingView parity remains unverified; preserve separate Macro-On and Lab implementations.
+
+**Next actions:** monitor #251 and subsequent actual schedule intervals; keep measuring continuous closed-bar coverage; manually review the now-complete post-rollout pilot evidence without treating its `READY_FOR_MANUAL_EVIDENCE_REVIEW` label as a success claim; continue Pine parity work; obtain branch protection through an admin-capable GitHub connection. No code/workflow repair was justified and no production or Pages files changed. Full evidence: [research/DEC2_1006_AUTONOMOUS_AUDIT.md](research/DEC2_1006_AUTONOMOUS_AUDIT.md).
+
 ## Fresh handoff — 2026-12-02 08:31 Manila
 
 Current main is e15edc6cc4ec65d8a4f7c98198b2bb6011158cc1; PR #119 is merged and main CI #46775577355 passed 319 tests. No production or workflow changes were made.
