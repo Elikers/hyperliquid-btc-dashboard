@@ -1,3 +1,14 @@
+## Latest handoff — 2026-12-02 18:19 Manila / 10:19:45 UTC
+
+- Main: signed/verified `6790ce8676c82e1ffdd47caa88467e10a40c9a54`; PR #132 merged. Main CI #46840726758 was a successful push CI (not a scheduled capture), with 319 tests recorded in project state.
+- Latest genuine scheduled capture: #254 [#46858989583](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46858989583), main/current SHA, 10:13:41Z start / 10:13:48.400Z snapshot / 10:13:57Z completion. Four artifacts passed ZIP CRC, GitHub SHA-256 and internal JSON digest checks. Raw candle quality: 2,600/1,300/650 bars, zero duplicates/gaps/invalid OHLCV; 1,300 complete 30m and 650 complete 1h reconstructions match exactly.
+- #253→#254 was **145.62m**. Across 248 intervals: 38.87m min, 58.27m median, 85.61m p90, 109.98m p95, 150.03m max; 248/248 exceed 15m. Collection cadence remains unreliable.
+- Full Actions inventory: 690 runs, 292 schedule / 245 push / 151 pull_request / 2 workflow_dispatch. Fifteen historical failures are non-scheduled only (8 push, 7 pull_request); no scheduled failure or incomplete run. Capture 249/249 successful main schedule runs; daily audit 11/11. #44898036259 is a push smoke; #44897289838 is first genuine schedule capture.
+- Daily #21 remains latest genuine scheduled audit. Its 12 source run IDs were individually verified as successful main schedule captures. 12 records, 0 duplicates, missing 79/34/12, coverage 12/96, 12/48, 12/24; zero candidates/open/closed/resolved. Daily #22 is due 23:28Z. Eleven scheduled JSON archives all passed ZIP CRC and GitHub SHA-256 verification. Across overlapping historical reports there are zero valid resolved causal outcomes; preserve DATA_GAP/two-bar OPEN/noncausal SL exclusions. 7 bps/side is illustrative only.
+- Independent #254 Classic Macro-Off: 15m 0/7 bull / 5/7 bear; 30m 1/7 / 5/7; 1h 0/7 / 5/7; no new EMA9/21 cross, no entry. ADR14 3,115.142857 USDC; ATR14×1.5 334.661095 / 490.604440 / 733.831370. Recalculation reproduces research formulas but does not certify TradingView parity.
+- Original Pine source/settings unchanged; Macro-On eight-factor and experimental Lab remain separate. Numerical parity and profitability remain unverified. Main protection is still blocked by empty rulesets and branch-protection HTTP 403; administrator access required. No production code, workflow or Pages change justified.
+- Full evidence: [research/DEC2_1819_AUTONOMOUS_AUDIT.md](research/DEC2_1819_AUTONOMOUS_AUDIT.md).
+
 ## Latest handoff — 2026-12-02 17:02 Manila / 09:02:34 UTC
 
 - Main: signed/verified `2142c16830bf6d03106fca5904102380b9b0f7e4`; PR #131 merged. Main push CI [#46840726758](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46840726758) succeeded with 319 tests; it is not a scheduled market capture.
