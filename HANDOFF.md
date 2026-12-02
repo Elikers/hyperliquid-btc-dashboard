@@ -1,3 +1,30 @@
+## Latest verified capture — #259
+
+- [#259 / run #46967781585](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46967781585) is a genuine main/event=schedule success, completed 20:50:46Z on Dec 2; all 16 steps and 319 tests passed.
+- Its four archives passed ZIP CRC and GitHub SHA-256 checks. Raw 15m/30m/1h counts 2,600/1,300/650; zero duplicates, internal gaps or invalid OHLCV; 1,299 complete 30m and 649 complete 1h groups independently reconstructed with zero mismatches.
+- #258→#259 run-creation interval: 125.717m. Across 253 intervals, min 38.867m, median 58.917m, P90 90.617m, P95 125.150m, max 150.033m; 253/253 exceed 15m.
+- Classic Macro-Off #259: 15m 4/7 bull, 1/7 bear; 30m 3/7, 2/7; 1h 1/7, 4/7. No EMA9/21 cross. ADR14 3,115.142857 USDC; usage 49.307530%; ATR14×1.5 289.427750 / 457.633758 / 686.847502. No entry or risk ladder.
+- PR #144 is still awaiting its refreshed PR CI. Daily #21 remains latest; #22 is due 23:28Z / 07:28 Manila.
+## Fresh engineering handoff — 2026-12-03 04:46:48 Manila / 20:46:48 UTC
+
+### Verified state
+- Main SHA: cdaf919e6afdaa994ea8bf660edd5a804d32d88c, signature verified. PR #142 and #143 merged; their PR and main CI runs all passed 319 tests plus the no-live-alert guard.
+- Latest genuine scheduled capture remains #258 / run #46943561158. #259 was absent after the 20:42Z opportunity. At cutoff, #258 was 2h01m39s past completion and nine 15m closes had elapsed since its last closed 15m bar. Do not infer exact missed cron slots.
+- Actions inventory: 718 runs (296 schedule, 256 push, 164 pull_request, 2 workflow_dispatch); 15 failures, all non-scheduled (8 push, 7 PR). Capture has 253 main/schedule successes plus 5 push. Daily audit has 11 main/schedule successes plus 10 push (9 success, 1 failure).
+- Capture #258 archives 4/4 verified; eleven scheduled daily JSON archives plus the November 21 push smoke also verified, 16/16 total. Raw 15m/30m/1h bars 2,600/1,300/650, zero duplicates/gaps/invalid OHLCV; independent 30m/1h aggregation matched 1,300/649 groups.
+- Daily #21 remains latest: 12 records, 0 duplicates, internal missing 79/34/12, coverage 12.5%/25%/50%, zero candidates/open/closed/resolved trades. Daily #22 is due 23:28Z / 07:28 Manila, not yet due.
+- Rolling reports: six DATA_GAP candidates, one two-bar legacy OPEN, one noncausal legacy SL, one causal SHORT followed by DATA_GAP; zero valid resolved causal outcomes. 7 bps/side is illustrative only.
+- Classic Macro-Off #258 independently reproduced: 15m 0/7 bull, 5/7 bear; 30m 0/7, 5/7; 1h 0/7, 6/7; no crossover. ADR14 3,115.142857 USDC; UTC-day usage 49.307530%; ATR14 x 1.5 360.473729 / 504.647385 / 708.595328. Source hash and original settings remain unchanged. Macro-On and Lab remain separate; TradingView parity is unverified.
+- Pages assets unchanged. Branch protection remains inaccessible through the connected integration.
+
+### Next actions
+1. Verify capture #259 and later scheduled intervals; only count completed successful main/event=schedule runs.
+2. Inspect daily #22 only after its genuine scheduled execution at 23:28Z / 07:28 Manila.
+3. Continue full-bar Classic Macro-Off parity without changing original settings; preserve Macro-On and Lab separately.
+4. Keep the 15-minute target marked unmet; do not treat GitHub cron opportunities as guaranteed.
+5. Keep live alerts, wallet orders, automatic trading, paid feeds and profitability claims disabled.
+
+Full audit: research/DEC3_0446_AUTONOMOUS_AUDIT.md.
 ## Post-merge verification — 2026-12-03 04:33 Manila / 20:33:05 UTC
 
 - PR #142 [Research: Dec 3 capture #258 collection-gap audit](https://github.com/Elikers/hyperliquid-btc-dashboard/pull/142) was merged by squash at 20:32:56Z as commit `f848f44d43fcfb28eeabab82e8444d262875f521` (parent `c96cfb14205d267a6142c5f048857f3591d2395f`). GitHub commit verification reports `verified=true`, reason `valid`.
