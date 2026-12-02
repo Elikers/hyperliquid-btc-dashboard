@@ -1,3 +1,11 @@
+## Post-merge verification — 2026-12-02 21:55 Manila / 13:55:17 UTC
+
+- [PR #137](https://github.com/Elikers/hyperliquid-btc-dashboard/pull/137) merged successfully as signature-verified main commit `5249dec9996a1f236f8a9d59ea2a555a5a22d612`. PR CI [#46896606281](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46896606281) and post-merge main push CI [#46896685155](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46896685155) both passed; both logs report 319 tests and the no-live-alert guard. These are PR/push CI, not scheduled market captures.
+- Refreshed Actions inventory after merge: 700 runs (293 schedule, 249 push, 156 pull_request, 2 workflow_dispatch); 14 retained historical failures (7 push, 7 pull_request), zero scheduled failures. The API no longer returns one previously listed old push failure; current counts are based on the fresh seven-page response.
+- Latest capture remains #255 [#46882146784](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46882146784), a genuine main/event=schedule success at 12:32:38Z. At 13:55:17Z it is 82m39s old; #256 remains absent after the 13:52Z configured opportunity; next opportunity is 13:57Z. No new capture artifact exists.
+- PR #137 changed only documentation and added `research/DEC2_2147_AUTONOMOUS_AUDIT.md`; no production source, workflows, Pine settings or Pages files changed. All artifact, provenance, Classic Macro-Off and safety findings in the preceding audit remain unchanged.
+- Full report: [research/DEC2_2147_AUTONOMOUS_AUDIT.md](research/DEC2_2147_AUTONOMOUS_AUDIT.md).
+
 ## Fresh connected-GitHub audit — 2026-12-02 21:47 Manila / 13:47:14 UTC
 
 - Main signature verified: `2fb5633366a4c77c5980847f88ed5e150c466ce0`. PR #136 merged docs-only; main CI #46891959564 is event=push and logged 319 passing tests.
