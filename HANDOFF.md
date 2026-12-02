@@ -1,3 +1,10 @@
+## Latest verified capture — #259
+
+- [#259 / run #46967781585](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46967781585) is a genuine main/event=schedule success, completed 20:50:46Z on Dec 2; all 16 steps and 319 tests passed.
+- Its four archives passed ZIP CRC and GitHub SHA-256 checks. Raw 15m/30m/1h counts 2,600/1,300/650; zero duplicates, internal gaps or invalid OHLCV; 1,299 complete 30m and 649 complete 1h groups independently reconstructed with zero mismatches.
+- #258→#259 run-creation interval: 125.717m. Across 253 intervals, min 38.867m, median 58.917m, P90 90.617m, P95 125.150m, max 150.033m; 253/253 exceed 15m.
+- Classic Macro-Off #259: 15m 4/7 bull, 1/7 bear; 30m 3/7, 2/7; 1h 1/7, 4/7. No EMA9/21 cross. ADR14 3,115.142857 USDC; usage 49.307530%; ATR14×1.5 289.427750 / 457.633758 / 686.847502. No entry or risk ladder.
+- PR #144 is still awaiting its refreshed PR CI. Daily #21 remains latest; #22 is due 23:28Z / 07:28 Manila.
 ## Fresh engineering handoff — 2026-12-03 04:46:48 Manila / 20:46:48 UTC
 
 ### Verified state
