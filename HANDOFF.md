@@ -1,3 +1,21 @@
+## 2026-12-02 11:32:47 Manila follow-up
+
+PR #122 CI [#46803301051](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46803301051) passed 319 tests. At 03:32:47Z, the latest capture remained #251; no #252 was visible after the :27Z configured opportunity. Snapshot age 9.96m; next :37Z opportunity still future. Do not infer an exact missed cron slot or a scheduled failure. Daily #22 is not due until 23:28Z. Full audit remains in [research/DEC2_1126_AUTONOMOUS_AUDIT.md](research/DEC2_1126_AUTONOMOUS_AUDIT.md).
+
+## Fresh handoff — 2026-12-02 11:26 Manila
+
+Current main is signature-verified at `c58fed7d0f4fd5aa5a845d8419aa274d2959aad0`; PR #121 is merged and main CI #46793414201 passed 319 tests.
+
+**Latest capture #251:** [run 46802113802](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46802113802), genuine main/event=schedule, snapshot 03:22:49.605Z. All 16 steps and 319 pre-sampling tests passed. Four archives passed ZIP CRC/SHA and embedded digest checks. Raw 15m/30m/1h lookback bars 2600/1300/650 are gap-free, duplicate-free and valid, with zero cross-timeframe mismatches. At the 03:26:14Z cutoff it was 3.41m old; next :27Z cron had not yet arrived. The #250→#251 interval was 142.50m; all 245 adjacent scheduled intervals exceed 15m (median 58.07m, max 150.03m). The 15-minute objective remains unmet.
+
+**Daily paper audit #21:** [run 46783924807](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46783924807) is a successful genuine main/event=schedule run, delayed about 94m14s after 23:28Z. Its JSON archive passed ZIP CRC/SHA. It has 12 source records (all verified scheduled main captures), zero duplicates, missing internal bars 79/34/12, and coverage 12/96, 12/48, 12/24. There are zero hypothetical candidates/trades/resolved outcomes. Daily #22 is not due until Dec 2 23:28Z.
+
+All 11 scheduled daily JSON archives were re-downloaded and verified. Older reports #7–#17 are mixed-event: 216 source IDs include 5 push captures; do not label them scheduled-only. #20 and #21 are strict scheduled-only. Across overlapping reports there are six DATA_GAP, one OPEN after two bars, one legacy noncausal SL excluded, and zero valid resolved causal outcomes. 7 bps/side is illustrative only; all profitability and live-trading flags remain false.
+
+Independent #251 Classic Macro-Off reproduction matches the archived scores (15m 1/7–6/7, 30m 2/7–5/7, 1h 1/7–4/7); no EMA9/21 crossover, off-session, no candidate. ADR14 3,115.142857 USDC / 17.5915% used; ATR14 225.821603 / 312.631256 / 485.083207. Original Pine hash and settings unchanged; TradingView parity unverified. Keep Macro-On eight-factor and Lab separate.
+
+**Next:** monitor #252 and later actual intervals; inspect #22 after its genuine schedule; continue Pine parity; obtain branch protection through an admin-capable connection. Main remains unprotected (rulesets empty; branch-protection endpoint 403). No production code, workflow, Pine settings or Pages files changed. Full evidence: [research/DEC2_1126_AUTONOMOUS_AUDIT.md](research/DEC2_1126_AUTONOMOUS_AUDIT.md).
+
 ## Fresh handoff — 2026-12-02 10:06 Manila
 
 Audit base main `e27565ec02b69a5112a666d3c4007e2206afa835` is signature-verified. The fresh Actions inventory contains 657 runs: 245/245 genuine scheduled captures and 11/11 genuine scheduled daily audits succeeded; 15 historical failures remain non-scheduled (8 push, 7 pull_request). Reference #44898036259 is a push smoke; #44897289838 is the first scheduled capture.
