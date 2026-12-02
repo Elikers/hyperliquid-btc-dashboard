@@ -148,3 +148,12 @@ D-014 scheduled-only provenance remains enforced for prospective paper evidence.
 - Public Pages assets `docs/index.html` and `docs/app.js` remain untouched.
 
 **Research-only boundary preserved:** no paid feeds, secrets, live Discord trading alerts, wallet orders, automatic trading or profitability claims.
+
+
+## Post-merge verification — 2026-12-02 18:29 Manila / 10:29:04 UTC
+
+- PR [#133](https://github.com/Elikers/hyperliquid-btc-dashboard/pull/133) merged successfully as signature-verified main commit `bcaa3c6b934f2876e001f476a22533082bfae901`. PR CI [#46861449959](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46861449959) and post-merge main push CI [#46861570436](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46861570436) both passed syntax, offline market-data/parity and no-live-alert checks. These are PR/push CI, not scheduled market captures.
+- Refreshed the full Actions endpoint after merge: **692 runs** (292 schedule, 246 push, 152 pull_request, 2 workflow_dispatch). The 15 historical failures remain non-scheduled only (8 push, 7 pull_request). Capture remains 249/249 successful main scheduled runs; daily audit remains 11/11.
+- At 10:29:04Z, capture #254 [#46858989583](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46858989583) remained the latest genuine scheduled capture and was 16.32m old. No #255 appeared after the 10:22Z and 10:27Z configured opportunities; 10:37Z was the next opportunity. The 15m collection objective remains unmet.
+- Pages files remain unchanged: `docs/index.html` blob `1a12b4ba4811fa44beef7041a2b76fc1c63c054e`; `docs/app.js` blob `a356480ba9ff88df11e950ce9c06ae407ff57661`.
+- Main branch protection remains blocked: rulesets empty; branch-protection GET HTTP 403 through the connected integration. Administrator-capable access remains required.
