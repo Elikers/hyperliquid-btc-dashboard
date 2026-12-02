@@ -1,3 +1,17 @@
+## Fresh connected-GitHub follow-up — 2026-12-02 08:31 Manila / 00:31 UTC
+
+- Current main: e15edc6cc4ec65d8a4f7c98198b2bb6011158cc1 (signed/verified); PR #119 merged; main CI #46775577355 passed 319 tests.
+- Complete Actions inventory: 651 runs; 636 successes, 15 failures, 0 incomplete. All 15 failures were non-scheduled (8 push, 7 pull_request); no scheduled failures.
+- Capture: 244/244 genuine main event=schedule successes. Latest #249 snapshot 2026-12-01 23:18:14.931 UTC; age 73.70 minutes at 00:31:57 UTC; #250 absent. All 243 intervals exceeded 15 minutes (median 57.90m, maximum 150.03m).
+- Capture #249 archives: 4/4 ZIP CRC and SHA-256 verified; 15m/30m/1h historical bars 2600/1300/650, zero duplicates, gaps, invalid OHLCV, or cross-timeframe mismatches.
+- Daily audit: 10/10 genuine event=schedule executions and 10/10 JSON archives verified. Latest #20 is strict scheduled-only (21 source records, 0 duplicates) but covers only 20/96 15m, 20/48 30m, and 20/24 1h closed bars. One causal hourly SHORT remains DATA_GAP after one forward bar; zero valid resolved causal outcomes.
+- Daily #21, due 23:28 UTC Dec 1, had no scheduled run or artifact at 00:31:57 UTC Dec 2 (63.95 minutes overdue). This is a missing run record, not a recorded failed execution.
+- Older daily reports #7–#17 contain five push capture sources among 216 distinct source IDs; #20's 21 source IDs were all independently verified as successful main scheduled captures.
+- Independent #249 Classic Macro-Off reproduction matched archived 7-factor scores, ATR14, and ADR14 exactly; no crossover, session blocked, no entry. TradingView parity remains unverified.
+- Main branch still reports protected=false. Pages files are unchanged. No production code or workflow changes were justified.
+
+See research/DEC2_0831_AUTONOMOUS_AUDIT.md for run IDs, archive digests, report-by-report ledger metrics, failure classification, and parity calculations. Next: monitor #250, investigate missing #21, continue Pine parity, preserve Macro-On and Lab separation, and obtain owner/admin branch protection.
+
 ## Fresh connected-GitHub audit — 2026-12-02 07:58:25 Asia/Manila (2026-12-01 23:58:25 UTC)
 
 - Current main is signature-verified at f42d740ff03fbe081fb00143135785cfbe5a655d; PR #118 is merged. Main CI [#46765223689](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46765223689) passed syntax, offline market-data/parity tests, no-live-alert checks and **319 tests**. This audit changes documentation only; no strategy code, capture/audit workflow, original Pine setting, or Pages file is changed.
