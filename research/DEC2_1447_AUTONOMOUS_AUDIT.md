@@ -117,3 +117,8 @@ Macro-On eight-factor and experimental Lab remain separate. Original source sett
 - `main.protected=false`; rulesets list empty; branch-protection GET returns HTTP 403 `Resource not accessible by integration`. Administrator-capable access is required.
 
 Research-only safety preserved: no paid feeds, secrets, live Discord alerts, wallet orders or automatic trading. Profitability remains unproven.
+
+
+## Post-merge verification — 2026-12-02 14:56 Manila / 06:56 UTC
+
+PR [#129](https://github.com/Elikers/hyperliquid-btc-dashboard/pull/129) merged as `c3107e0800687861f45d1c2f87dbdea6aaa52e4a`. Main push CI [#46828576487](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46828576487) completed successfully and its job log confirms 319 tests passed. This documentation CI is not a scheduled market capture. At 06:56:28Z, capture #252 remained the latest target workflow run and #253 was not yet visible; the next configured opportunity was 06:57Z. Daily #21 remained latest and #22 was not due until 23:28Z. No production code, workflow, Pine settings or Pages assets changed.
