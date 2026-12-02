@@ -1,3 +1,11 @@
+## PR #124 post-merge verification — 2026-12-02 11:47 Manila / 03:47 UTC
+
+PR [#124](https://github.com/Elikers/hyperliquid-btc-dashboard/pull/124) merged as signature-verified main commit 5255bdb145e4f84ea946279cfb25edeee030621e. PR CI [#46805090844](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46805090844) and post-merge main CI [#46805144706](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46805144706) both succeeded; each logged 319 tests, OK. PR #124 changed only PROJECT_STATE.md, HANDOFF.md, research/VERIFICATION_STATUS.md and added research/DEC2_1140_AUTONOMOUS_AUDIT.md.
+
+Post-merge Actions refresh at 03:47:33 UTC: 669 total runs. Capture remains 246/246 successful main schedule runs; daily paper audit remains 11/11; no scheduled failures/incomplete. Historical failures remain 8 push and 7 pull_request. Latest capture remains #251 / #46802113802, snapshot 03:22:49.605Z; at 03:47:33Z it was 24.72m old. #252 was not visible after the 03:42Z opportunity; next :52Z opportunity was still future. This is an observation gap, not a recorded scheduled failure or verified exact missed slot. Daily audit #22 is not due until 2026-12-02 23:28 UTC.
+
+The underlying artifact, daily-ledger and Classic Macro-Off evidence is recorded in research/DEC2_1140_AUTONOMOUS_AUDIT.md. No production source, workflow, Pine setting, alert permission or Pages file changed. Main remains unprotected; rulesets are empty and branch-protection GET remains HTTP 403 through the connected integration.
+
 ## Fresh connected-GitHub audit — 2026-12-02 11:40 Manila / 03:40 UTC
 
 - Current main is signature-verified at ccfa00746b95b2834a7359818c7ee84074d1e8f6. PR #122 final-head CI #46803608898 and post-merge main CI #46803659675 passed syntax/parity/no-live-alert checks and 319 tests.
