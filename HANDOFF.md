@@ -1,3 +1,15 @@
+## Fresh handoff — 2026-12-02 11:40 Manila
+
+Current main ccfa00746b95b2834a7359818c7ee84074d1e8f6 is signature-verified. PR #122 and post-merge main CI passed 319 tests. Full audit: [research/DEC2_1140_AUTONOMOUS_AUDIT.md](research/DEC2_1140_AUTONOMOUS_AUDIT.md).
+
+**Capture:** latest genuine scheduled capture is #251 / [run 46802113802](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46802113802), snapshot 03:22:49.605Z. At 03:40:19Z it was 17.49m old and #252 was not yet visible after :37Z; next :42Z opportunity was future. #250→#251 was 142.50m. All 245 observed adjacent schedule intervals exceed 15m (median 58.07m, maximum 150.03m); this is run-start history, not exact missed-slot attribution. Four #251 archives passed ZIP CRC/SHA and embedded digest checks; raw candles 2600/1300/650 are gap-free, duplicate-free and valid, with zero cross-timeframe mismatches.
+
+**Daily audit:** #21 / [run 46783924807](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46783924807) is a genuine successful main schedule execution delayed 94m14s. Its JSON archive passed CRC/SHA; all 12 source captures are successful main schedule runs, with zero duplicates, missing internal bars 79/34/12 and coverage 12/96, 12/48, 12/24. No candidates, open/closed trades or resolved outcomes. All 11 daily archives were re-downloaded and verified. Older reports #7–#17 contain five push sources among 216 IDs; #20/#21 are strict schedule-only. 7 bps/side remains illustrative; profitability flags false.
+
+**Classic Macro-Off:** independent #251 reproduction matched stored scores (15m 1/7–6/7, 30m 2/7–5/7, 1h 1/7–4/7); no EMA9/21 cross and off-session. ADR14 3,115.142857 USDC / 17.5915% used; ATR14 225.821603 / 312.631256 / 485.083207. Original Pine hash unchanged; TradingView parity unverified. Keep Macro-On eight-factor and experimental Lab separate.
+
+**Next:** monitor #252 and actual capture intervals; inspect daily #22 after its 23:28Z Dec 2 schedule; continue Pine parity; obtain branch protection. Main remains unprotected (rulesets empty; protection endpoint 403). Pages files unchanged. No production source/workflow/Pine/Pages change. All research-only boundaries remain active.
+
 ## Current main verification — 2026-12-02 11:33:52 Manila
 
 PR #122 is merged. Current main [`44eea028a5463be87fc765aa2919facf6eebb347`](https://github.com/Elikers/hyperliquid-btc-dashboard/commit/44eea028a5463be87fc765aa2919facf6eebb347) is signature-verified. Final-head PR CI #46803419628 and post-merge main CI [#46803461931](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46803461931) both passed 319 tests plus syntax/parity/no-live-alert checks.
