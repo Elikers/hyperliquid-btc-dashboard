@@ -1,3 +1,13 @@
+## Latest handoff — 2026-12-02 17:02 Manila / 09:02:34 UTC
+
+- Main: signed/verified `2142c16830bf6d03106fca5904102380b9b0f7e4`; PR #131 merged. Main push CI [#46840726758](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46840726758) succeeded with 319 tests; it is not a scheduled market capture.
+- Latest genuine scheduled capture remains #253 [#46835640670](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46835640670), 07:48:04Z start / 07:48:17.940Z snapshot. At 09:02:34Z it is 74.50m old; no #254 after ten configured opportunities. The 15m collection objective remains unmet (247/247 intervals >15m; median 58.08m, max 150.03m).
+- All four #253 archives and all eleven scheduled daily-audit JSON archives re-downloaded and passed ZIP CRC + GitHub SHA-256 checks. Raw #253 historical bars 2,600/1,300/650 have no duplicates/gaps/invalid OHLCV; higher-timeframe reconstruction has zero mismatches. The compact Classic record is only one new observation per timeframe.
+- Daily #21 remains latest; #22 is due 23:28Z, not yet due. #21 has 12 records, 0 duplicates, missing 79/34/12, coverage 12/96,12/48,12/24 and no candidate/open/closed/resolved trades. Across overlapping daily reports, six DATA_GAPs, a two-bar legacy OPEN, a noncausal legacy SL and one causal SHORT followed by DATA_GAP; zero valid resolved causal outcomes. 7 bps/side is illustrative.
+- Classic Macro-Off source/settings unchanged; #253 scores 3/7-2/7 (15m), 2/7-3/7 (30m), 1/7-4/7 (1h), no EMA cross. ADR14 3,115.142857 USDC; ATR14×1.5 299.6190/445.3921/692.4662. Exact TradingView parity and profitability remain unverified. Macro-On eight-factor and Lab stay separate.
+- Main protection remains unavailable (rulesets empty; branch-protection GET 403). No code/test failure justified production repair. Pages assets unchanged. No paid feeds, secrets, live alerts, wallet orders or automatic trading.
+- Full evidence: [research/DEC2_1702_AUTONOMOUS_AUDIT.md](research/DEC2_1702_AUTONOMOUS_AUDIT.md).
+
 ## Latest handoff — 2026-12-02 16:11 Manila / 08:11:12 UTC
 
 - Main: signature-verified `cdac2a2d724dd17a5cdee385bdf79c71e5ecf002`. Latest scheduled capture #253 [run #46835640670](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46835640670), main/event=schedule, 07:48:04Z start, 07:48:17.940Z snapshot, 07:48:29Z completion; 16/16 steps and 319 tests passed. Capture #252→#253 interval **132.38m**; the 15m objective remains unmet.

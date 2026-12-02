@@ -1,3 +1,13 @@
+## Latest connected-GitHub verification — 2026-12-02 17:02 Manila / 09:02:34 UTC
+
+- Current main `2142c16830bf6d03106fca5904102380b9b0f7e4` is signed/verified. PR #131 merged; main push CI #46840726758 passed syntax, parity/safety checks and **319 tests**.
+- Actions: 687 total; 291 schedule, 244 push, 150 pull_request, 2 workflow_dispatch. 15 failures are non-scheduled only (8 push, 7 PR). Capture #253 is latest successful main schedule; no #254 at 09:02:34Z (74.50m age; ten configured opportunities passed). All 247 run intervals exceed 15m.
+- Capture #253 artifacts: 4/4 ZIP CRC + SHA-256 verified; raw 2,600/1,300/650, zero duplicate/gap/invalid bars; 1,299 30m and 649 1h reconstructions match. Compact forward record is one observation per timeframe.
+- Daily audit: 11/11 scheduled JSON archives re-downloaded and verified. Latest #21 has 12 records, 0 duplicates, 79/34/12 missing bars, 12/96,12/48,12/24 coverage, zero candidates/open/closed/resolved. #22 is not due until 23:28Z. Across reports zero valid resolved causal outcomes; 7 bps/side is illustrative.
+- Classic Macro-Off #253 scores: 15m 3/7 bull and 2/7 bear; 30m 2/7 and 3/7; 1h 1/7 and 4/7. No EMA9/21 cross or entry. Source unchanged; exact TradingView parity unverified. Macro-On eight-factor and experimental Lab remain separate.
+- No source/test defect justified repair. Branch protection still requires admin (rulesets empty; GET 403); Pages and safety flags unchanged.
+- Full report: [research/DEC2_1702_AUTONOMOUS_AUDIT.md](research/DEC2_1702_AUTONOMOUS_AUDIT.md).
+
 ## Latest connected-GitHub verification — 2026-12-02 16:11 Manila / 08:11:12 UTC
 
 - Main signature verified: `cdac2a2d724dd17a5cdee385bdf79c71e5ecf002`. Actions inventory: 685 total, 291 schedule, 243 push, 149 pull_request, 2 workflow_dispatch; 15 historical failures are push/PR only, zero scheduled failures/incomplete runs.
