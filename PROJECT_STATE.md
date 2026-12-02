@@ -1,3 +1,7 @@
+## 2026-12-02 11:32:47 Manila schedule refresh
+
+PR #122 CI [#46803301051](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46803301051) passed 319 tests. Latest Actions inventory is 661 runs (the new item is pull_request CI). Capture #251 remains latest; no #252 was visible at 03:32:47Z after the :27Z configured opportunity. Snapshot age 9.96m; next :37Z opportunity was still future. This is not an exact missed-slot attribution or a recorded workflow failure. Scheduled totals remain 246/246 captures and 11/11 daily audits successful, with zero scheduled failures/incomplete. Daily #22 is not due until 23:28Z. No source/workflow/Pages change.
+
 ## Fresh connected-GitHub audit — 2026-12-02 11:26 Manila / 03:26:14 UTC
 
 - Current main `c58fed7d0f4fd5aa5a845d8419aa274d2959aad0` is signature-verified; PR #121 merged. Main CI [#46793414201](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46793414201), capture #251 and daily audit #21 each passed **319 tests**.
