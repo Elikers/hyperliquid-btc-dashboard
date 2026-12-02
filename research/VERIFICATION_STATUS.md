@@ -1,3 +1,17 @@
+## 2026-12-02 08:31 Manila follow-up
+
+- Main e15edc6cc4ec65d8a4f7c98198b2bb6011158cc1 is signature-verified; PR #119 merged; main CI #46775577355 passed 319 tests.
+- Actions inventory: 651 runs, 636 success, 15 non-scheduled failures (8 push, 7 pull_request), no scheduled failures or incomplete runs.
+- Capture #249 is the latest scheduled capture; its snapshot is 73.70 minutes old at 00:31:57 UTC Dec 2. #250 absent. All 243 observed capture intervals exceed 15 minutes.
+- Capture #249 artifacts 4/4 CRC/SHA verified; raw 15m/30m/1h bars 2600/1300/650 with zero duplicates, gaps, invalid OHLCV, or aggregation mismatches.
+- Daily scheduled audits: 10 successful executions, 10/10 JSON archives CRC/SHA verified. Latest #20 is strict scheduled-only, 21 records, zero duplicates; closed-bar coverage 20/96, 20/48, 20/24. One causal 1h SHORT is DATA_GAP after one forward bar; zero valid resolved causal outcomes.
+- Daily #21 (23:28 UTC Dec 1) absent at 00:31:57 UTC Dec 2; 63.95 minutes overdue. This is not a recorded workflow failure.
+- Older daily reports #7–#17 contain five push source captures among 216 distinct IDs; #20's 21 source IDs are all verified successful main scheduled captures.
+- Independent Classic Macro-Off reproduction from #249 matches archived 7-factor scores, ATR14, and ADR14. No crossover; session gate blocks entry. TradingView parity remains unverified.
+- Main branch reports protected=false; owner/admin action required. No production-code repair justified; keep Macro-On and Lab separate and preserve Pages/source settings.
+
+See research/DEC2_0831_AUTONOMOUS_AUDIT.md for detailed artifact digests, run classifications, per-report metrics, fee assumptions, safety flags, and parity blockers.
+
 ## Fresh connected-GitHub audit — 2026-12-02 07:58:25 Asia/Manila (2026-12-01 23:58:25 UTC)
 
 - Current main is signature-verified at f42d740ff03fbe081fb00143135785cfbe5a655d; PR #118 is merged. Main CI [#46765223689](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46765223689) passed syntax, offline market-data/parity tests, no-live-alert checks and **319 tests**. This audit changes documentation only; no strategy code, capture/audit workflow, original Pine setting, or Pages file is changed.
