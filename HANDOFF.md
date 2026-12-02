@@ -1,3 +1,14 @@
+## Latest handoff — 2026-12-02 21:47 Manila / 13:47:14 UTC
+
+- Main is signature-verified at `2fb5633366a4c77c5980847f88ed5e150c466ce0`; PR #136 is merged. Main safety CI [#46891959564](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46891959564) is a successful push CI, not a capture, with 319 tests.
+- Latest genuine scheduled capture is still #255 [#46882146784](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46882146784), 12:32:38Z start / 12:32:45.674Z snapshot / 12:32:57Z complete. At 13:47:14Z it is 74m36s old; no #256 after ten configured opportunities. Next cron opportunity 13:52Z. All 249 historical intervals exceed 15m (median 58.45m, p95 118.23m, max 150.03m).
+- Refreshed Actions inventory: 699 runs (293 schedule, 249 push, 155 pull_request, 2 manual); 15 historical failures are non-scheduled only (8 push, 7 PR). Capture has 250 successful main schedule + 5 push; daily audit 11 successful main schedule + 10 push (9 success, 1 failure). #44898036259 is push smoke; #44897289838 is first genuine scheduled capture.
+- #255's four archives pass ZIP CRC and GitHub SHA-256. Raw 15m/30m/1h bars 2,600/1,300/650 have zero duplicates, internal gaps or invalid OHLCV; all 1,300 30m and 649 complete 1h aggregates reconstruct from 15m with zero mismatches; one leading 1h partial group excluded.
+- All eleven scheduled daily JSON archives pass CRC/SHA. Daily #21 remains latest: 12 records, 0 duplicates, coverage 12/96, 12/48, 12/24, internal missing 79/34/12, total unobserved 84/36/12; 0 candidates/open/closed/resolved. Its 12 source IDs and #20's 21 source IDs are all successful main schedule captures. Daily #22 is not due until 23:28Z.
+- Independent #255 Classic Macro-Off: 15m 5/7 bull / 0/7 bear; 30m 3/7 / 2/7; 1h 2/7 / 3/7; no EMA9/21 cross. ADR14 3,115.142857 USDC; ATR14×1.5 272.784994 / 434.274814 / 700.640314. Original Pine settings unchanged; TradingView parity and profitability unverified. Keep Macro-On eight-factor and Lab separate.
+- Historical review: PR #46536798032's timestamp-window test failure is covered by current main code/test and the 319-test CI; old #46147683092 backtest failure was missing Counter import, now present in main, but the dedicated workflow has not been rerun. No scheduled failures.
+- Main protection remains blocked (rulesets empty; branch-protection GET 403). Pages hashes unchanged. No production source repair justified. Full report: research/DEC2_2147_AUTONOMOUS_AUDIT.md.
+
 ## Latest handoff — 2026-12-02 21:16 Manila / 13:16:21 UTC
 
 - Main at audit start: signature-verified 80998202912dc82d32bd6273fa7f4ec2b24a0dcd. PR #135 merged. Main safety CI #46872911710 is a successful push CI; capture #255 independently passed 319 tests.
