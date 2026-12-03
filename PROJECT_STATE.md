@@ -1,3 +1,21 @@
+## Fresh connected-GitHub audit — 2026-12-03 08:15 Manila / 2026-12-03 00:15:01 UTC
+
+- Main at audit start: `425dd3a7f13c482f7d9ea3959390e75d7f193533`. Latest genuine capture remains #260 / [run #46985930682](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46985930682), main/event=schedule, completed 22:32:22Z Dec 2. No #261 by 00:15:01Z Dec 3.
+- Actions API paginated across eight pages: 729 runs (298 schedule, 259 push, 170 pull_request, 2 workflow_dispatch). Fifteen historical failures: 8 push and 7 pull_request; zero recorded scheduled failures. Capture: 255 successful main/schedule runs; daily audit: 11 successful main/schedule runs.
+- Capture #260 raw artifact 15662146198 SHA-256 and ZIP CRC verified. 15m/30m/1h: 2,600/1,300/650 bars; zero duplicate timestamps, internal gaps or invalid OHLCV. Independent aggregation matched 1,300 complete 30m and 649 complete 1h groups with zero OHLCV/trade-count mismatches. All four #260 artifacts verified 4/4.
+- 254 capture intervals: min 38.867m, median 58.967m, P90 90.667m, P95 125.150m, max 150.033m; 254/254 exceed 15m and 110 exceed 60m. #259→#260 was 101.583m. At cutoff #260 was 102.65m past completion; seven later 15m closes had elapsed. 15-minute target remains unmet.
+- All eleven scheduled daily JSON archives #7–#21 and the Nov 21 push smoke artifact were re-downloaded: 12/12 CRC and GitHub SHA-256 checks passed. Latest daily remains #21; #22 was due 2026-12-02 23:28Z and was still absent at 2026-12-03 00:15:01Z (47m overdue). This is a missing scheduled execution, not a recorded failed run; target workflow has 11 schedule executions and zero recorded scheduled failures.
+- Daily #21: 12 records, 0 duplicates, expected 96/48/24, observed 12/12/12, missing 79/34/12, coverage 12.5%/25%/50%, zero trades, all performanceSufficient=false. Across rolling reports: six DATA_GAP candidates, one legacy OPEN after two bars, one legacy SL without causal-entry metadata, one causal 1h SHORT then DATA_GAP; zero valid resolved causal outcomes. 7 bps/side is illustrative only; all source/profitability/Discord/automatic-trading flags false.
+- #44898036259 remains a push smoke with two records (one schedule source #44897289838 and one push source #44895884495), zero trades and insufficient samples. #44897289838 is the first genuine scheduled capture. Do not conflate event types or infer profitability.
+- Independent #260 Classic Macro-Off reproduction: scores 0/7 bull–5/7 bear (15m), 0/7–5/7 (30m), 0/7–6/7 (1h); no EMA9/21 crossover. ADR14 3,115.142857 USDC; UTC-day range usage 57.461249%; ATR14×1.5 317.527021 / 458.624486 / 686.386366 USDC. No entry or 1R/2R/3R ladder.
+- Macro-On eight-factor and BTC-only experimental Lab remain separate. Original source/settings, capture workflow and docs/ Pages chart unchanged. TradingView parity and profitability remain unverified. Branch protection remains unverified/unavailable through the connected admin endpoint. No paid feeds, secrets, live alerts, wallet orders or automatic trading.
+
+## Current next steps
+
+1. Verify #261 and later actual main/event=schedule capture runs; do not infer exact missed cron slots from the eight best-effort opportunities.
+2. Investigate the overdue daily #22 only if a real schedule run appears; distinguish absent execution from an actual failed run.
+3. Continue independent full-bar Classic Macro-Off parity without changing original settings; preserve Macro-On and Lab separately.
+4. Keep all live alert, wallet and automatic-trading permissions disabled.
 ## Fresh connected-GitHub audit — 2026-12-03 05:44 Manila / 2026-12-02 21:44:39 UTC
 
 - Current main is signature-verified at `372980b96c523aafd7ee978f2a018b4cc8248698`. PR #144 merged as 275d4a4b707eb292081e68eb8e68ff2f30a32e0b and PR #145 merged as main `372980b96c523aafd7ee978f2a018b4cc8248698`; both PR CI and both post-merge main CI runs passed 319 tests plus the no-live-alert guard. This corrects the prior top-of-file handoff that still named 275d4a4 as main.

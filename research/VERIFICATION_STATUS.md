@@ -1,3 +1,14 @@
+## Fresh connected-GitHub verification — 2026-12-03 08:15 Manila / 2026-12-03 00:15:01 UTC
+
+- Main at audit start `425dd3a7f13c482f7d9ea3959390e75d7f193533`; latest genuine scheduled capture #260 [#46985930682](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46985930682). No #261 by 00:15:01Z.
+- Actions inventory: 729 total (298 schedule, 259 push, 170 pull_request, 2 workflow_dispatch). Fifteen failures are non-scheduled only (8 push, 7 PR). Capture 255 successful main/schedule; daily audit 11. No scheduled failure recorded.
+- #260 raw artifact 15662146198: ZIP CRC and SHA-256 passed; 2,600/1,300/650 bars, no duplicates, internal gaps or invalid OHLCV; independent aggregation matched 1,300 30m and 649 complete 1h groups with zero mismatches. All four capture artifacts passed.
+- Capture cadence: 254 intervals, min 38.867m, median 58.967m, P90 90.667m, P95 125.150m, max 150.033m; 254/254 exceed 15m. #259→#260 101.583m.
+- Eleven scheduled daily JSON archives and the Nov 21 push smoke re-downloaded and verified 12/12. Latest daily #21: 12 records, zero duplicates, missing 79/34/12, coverage 12.5%/25%/50%, no trades, insufficient sample. Daily #22 due 23:28Z Dec 2 was absent at 00:15Z Dec 3; 47m overdue, with no failed run recorded.
+- Rolling outcomes: six DATA_GAP, one legacy two-bar OPEN, one noncausal legacy SL, one causal 1h SHORT then DATA_GAP; zero valid resolved causal outcomes. 7 bps/side illustrative. All safety and profitability flags false.
+- #44898036259 is the two-record push smoke; #44897289838 is first genuine scheduled capture. Do not treat the smoke or zero trades as performance evidence.
+- Classic Macro-Off #260: 15m 0/7 bull, 5/7 bear; 30m 0/7, 5/7; 1h 0/7, 6/7. No EMA cross. ADR14 3,115.142857; usage 57.461249%; ATR14×1.5 317.527021 / 458.624486 / 686.386366. No ladder. Macro-On/Lab separate; exact parity unverified.
+- No production code, workflow, Pine settings, Pages assets or trading permissions changed. Full audit: [DEC3_0815_AUTONOMOUS_AUDIT.md](DEC3_0815_AUTONOMOUS_AUDIT.md).
 ## Fresh connected-GitHub verification — 2026-12-03 05:44 Manila / 2026-12-02 21:44:39 UTC
 
 - Current main `372980b96c523aafd7ee978f2a018b4cc8248698` is signature-verified. PR #144 and #145 are merged; PR #144 PR/main CI #46968783592 and #46968945118, and PR #145 PR/main CI #46969186827 and #46969264243, all passed 319 tests and the no-live-alert guard.
