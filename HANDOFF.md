@@ -1,15 +1,14 @@
-## Fresh handoff — 2026-12-03 06:53 Manila / 2026-12-02 22:53 UTC
+## Fresh handoff — 2026-12-03 08:15 Manila / 2026-12-03 00:15:01 UTC
 
-- Main at audit start `425dd3a7f13c482f7d9ea3959390e75d7f193533`; latest genuine capture #260 / [run #46985930682](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46985930682), main/event=schedule, 319 tests passed.
-- #260 artifacts 4/4 CRC/SHA verified. Raw 15m/30m/1h 2,600/1,300/650; zero duplicates/gaps/invalid OHLCV; 1,300 complete 30m and 649 complete 1h groups matched.
-- 255 successful scheduled captures, 254 intervals: min 38.867m, median 58.983m, P90 90.667m, P95 125.150m, max 150.033m; all exceed 15m. #259→#260 101.583m.
-- Actions 728 total: 298 schedule, 259 push, 169 pull_request, 2 workflow_dispatch. Fifteen historical failures: 8 push, 7 PR; zero scheduled failures. Capture 255 scheduled successes; daily audit 11.
-- Eleven scheduled daily JSON archives verified. Latest #21: 12 records, zero duplicates, missing 79/34/12, coverage 12.5%/25%/50%, no trades, performance insufficient. Rolling reports: six DATA_GAP, one legacy two-bar OPEN, one legacy noncausal SL, one causal 1h SHORT then DATA_GAP; zero valid resolved causal outcomes. 7 bps/side illustrative.
-- Daily #22 due 23:28Z / 07:28 Manila, not yet due at cutoff.
-- Classic Macro-Off #260: 0/7–5/7, 0/7–5/7, 0/7–6/7 (bull–bear, 15m/30m/1h); no crossover; ADR14 3,115.142857; usage 57.461249%; ATR14×1.5 317.527021 / 458.624486 / 686.386366. No ladder. Macro-On/Lab separate; source settings and Pages unchanged; parity/profitability unverified.
+- Main at audit start: `425dd3a7f13c482f7d9ea3959390e75d7f193533`. Latest capture #260 / [#46985930682](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46985930682), main/schedule. #261 absent at 00:15:01Z.
+- Actions: 729 total (298 schedule, 259 push, 170 PR, 2 dispatch); 15 historical failures, all non-scheduled (8 push, 7 PR). Capture 255 successful schedule runs; daily 11. No recorded scheduled failures.
+- #260 artifacts 4/4 verified; raw bars 2,600/1,300/650, zero duplicates/gaps/invalid OHLCV; aggregation 1,300/649 complete groups, zero mismatches. #259→#260 101.583m; all 254 intervals exceed 15m (median 58.967m, max 150.033m).
+- All eleven daily JSON artifacts plus push smoke 12/12 verified. Daily #21 latest: 12 observations per timeframe; missing 79/34/12; coverage 12.5%/25%/50%; no trades and insufficient sample. Daily #22 due 23:28Z Dec 2, absent at 00:15Z Dec 3 (47m overdue); no failed run recorded.
+- Rolling paper reports: six DATA_GAP, one legacy two-bar OPEN, one noncausal legacy SL, one causal SHORT then DATA_GAP; zero valid resolved causal outcomes. Illustrative cost 7 bps/side.
+- Classic Macro-Off #260: 0/7–5/7, 0/7–5/7, 0/7–6/7 (bull–bear); no crossover. ADR14 3,115.142857; usage 57.461249%; ATR14×1.5 317.527021 / 458.624486 / 686.386366. No entry/risk ladder. Macro-On/Lab separate; parity/profitability unverified.
+- #44898036259 is push smoke only; #44897289838 first schedule capture. Preserve source settings, Pages, no-live-alert/no-wallet/no-auto-trading boundaries.
 
-Next: verify later capture; inspect #22 after its real schedule execution; continue full-bar Macro-Off parity. Alerts, wallet orders and auto-trading remain disabled. Full report: research/DEC3_0653_AUTONOMOUS_AUDIT.md.
-
+Next: verify #261, check for a genuine #22 schedule run, continue Classic parity and keep all execution disabled. Full report: research/DEC3_0815_AUTONOMOUS_AUDIT.md.
 ## Fresh handoff — 2026-12-03 05:44 Manila / 21:44:39 UTC
 
 - Main is signature-verified at `372980b96c523aafd7ee978f2a018b4cc8248698`; PR #144 and #145 merged. Four PR/main CI runs passed 319 tests and no-live-alert guard.
