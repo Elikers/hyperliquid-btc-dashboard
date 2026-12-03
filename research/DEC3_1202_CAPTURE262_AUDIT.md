@@ -1,3 +1,25 @@
+## Full scheduled daily JSON archive recheck — 2026-12-03 12:02 Manila
+
+All twelve successful scheduled daily paper-audit artifacts (#7, #8, #9, #10, #11, #12, #13, #15, #17, #20, #21, #22) were independently downloaded in this pass. All 12/12 ZIP archives passed CRC testing and SHA-256 comparison with GitHub artifact metadata. Each contains one `daily_forward_audit.json`; no archive was truncated.
+
+| Daily run | Read records | Duplicate observations | Missing bars 15m/30m/1h | Hypothetical trade records |
+|---:|---:|---:|---:|---:|
+| #7 | 19 | 6 | 33/9/0 | 0 |
+| #8 | 29 | 7 | 66/20/0 | 0 |
+| #9 | 22 | 0 | 70/24/2 | 1 DATA_GAP |
+| #10 | 23 | 0 | 71/24/1 | 2 DATA_GAP |
+| #11 | 23 | 1 | 71/24/2 | 2 DATA_GAP + 1 OPEN |
+| #12 | 23 | 0 | 70/24/1 | 0 |
+| #13 | 23 | 0 | 70/24/1 | 1 legacy SL (noncausal) |
+| #15 | 27 | 3 | 67/21/0 | 0 |
+| #17 | 27 | 3 | 66/20/0 | 0 |
+| #20 | 21 | 0 | 74/27/3 | 1 DATA_GAP |
+| #21 | 12 | 0 | 79/34/12 | 0 |
+| #22 | 11 | 0 | 75/33/11 | 0 |
+
+The rolling reports overlap in time; do not sum their records as independent trades. Across the reports, the six DATA_GAP records, one OPEN record (only two observed forward bars) and one legacy SL lacking causal-entry metadata are not valid resolved causal outcomes. No report has a performanceSufficient=true timeframe. All 12 reports use the illustrative 7 bps one-way-per-side fee assumption and keep originalViprasolVerified, discordEligible, automaticTrading and profitableStrategyVerified false.
+
+
 # December 3, 2026 — capture #262 and daily paper audit #22
 
 Audit cutoff: 2026-12-03 12:02:13 Manila (04:02:13 UTC). Repository: [Elikers/hyperliquid-btc-dashboard](https://github.com/Elikers/hyperliquid-btc-dashboard).
