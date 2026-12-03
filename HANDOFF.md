@@ -1,3 +1,13 @@
+## Fresh autonomous audit — 2026-12-04 05:19 Manila / 2026-12-03 21:19:36 UTC
+
+- Current main remains `d458ddf1de95236e078b848e6da6a1c5119f9ce2` (valid signed commit); all four durable docs were read before live inspection. Full repository Actions API pagination across eight pages: 782 unique runs (312 schedule, 268 push, 200 pull_request, 2 dispatch); 15 failures are 8 push + 7 PR, zero scheduled failures. Target successes: 265 main/event=schedule captures and 12 main/event=schedule daily audits.
+- Latest [capture #270 / run 47203349323](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47203349323) is main/schedule/success on current main SHA, completed 2026-12-03 21:08:21Z. All 16 steps succeeded; 319 tests passed. Four actual ZIP archives freshly downloaded; all CRC checks and GitHub SHA-256 comparisons passed. Raw candles: 2,600/1,300/650 for 15m/30m/1h, zero duplicates, interval gaps or invalid OHLCV; both embedded forward-record checksums matched.
+- Latest capture gap #269→#270 = 122.05m. Across 264 intervals: min/median/P90/P95/max = 38.867/59.183/111.833/132.383/164.667m; 264/264 exceed 15m, 120 exceed 60m. These are run-creation intervals, not exact missed cron-slot attribution. 15m target remains unmet.
+- Latest genuine scheduled daily remains #22 [run 47010463293](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47010463293); #23 is due 23:28Z Dec 3 / 07:28 Manila Dec 4, not yet due. Re-downloaded #22 JSON archive passed CRC/SHA and parsing: 11 reads, zero duplicates; expected 96/48/24, observed 11/11/11, internal missing 75/33/11, total unobserved 85/37/13, coverage 11.46%/22.92%/45.83%; zero candidates/open/closed/resolved, all sufficiency flags false. 7 bps/side is illustrative. Historical DATA_GAP and OPEN-after-two-bars are not resolved causal outcomes.
+- #270 Classic Macro-Off record: 15m 2/4, 30m 2/4, 1h 1/6 bull/bear; no EMA9/21 crossover; ADR14 3,047.142857 USDC, UTC-day ADR usage 288.926395%; blocked ADR_EXHAUSTED + NO_NEW_EMA_CROSS; no ladder. Macro-On and Lab remain separate; exact Pine parity unverified.
+- PR #157 remains open; its head CI #47188035825 passed. No production source/settings/workflows changed. Full report: `research/DEC4_0519_CAPTURE270_AUDIT.md`.
+
+
 # Autonomous QA — capture #269 and complete Actions inventory
 
 **Audit cutoff:** 2026-12-04 03:40:54 Asia/Manila (2026-12-03 19:40:54 UTC)
