@@ -1,3 +1,10 @@
+# Autonomous QA — capture #269 and complete Actions inventory
+
+**Audit cutoff:** 2026-12-04 03:40:54 Asia/Manila (2026-12-03 19:40:54 UTC)
+
+
+Full report: `research/DEC4_0340_CAPTURE269_AUDIT.md`.
+
 ## Artifact-level QA refresh — 2026-12-04 02:53 Manila
 
 - Main remains `d458ddf1de95236e078b848e6da6a1c5119f9ce2`; PR #157 CI [#47171517112](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47171517112) passed; PR remains open/mergeable, not merged.
