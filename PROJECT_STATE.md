@@ -1,3 +1,12 @@
+## Post-merge verification — 2026-12-03 12:08 Manila / 2026-12-03 04:08:26 UTC
+
+- PR #149 merged successfully at 04:08:11Z as main commit `1af958bda1c84ac6fb20aa60efa3efa6d942d992`; GitHub commit signature verification is valid. The merged PR changed documentation only.
+- Post-merge main push CI [#47032957246](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47032957246) completed successfully at 04:08:26Z. Syntax check, offline market-data/parity tests and no-live-alert guard passed; 319 tests passed.
+- Latest genuine capture at the 04:08:26Z Actions refresh remains #262 [#47025348758](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47025348758), main/event=schedule/success. No #263 is present yet. #262 completed at 03:08:59Z and is 59.45 minutes old at this refresh; its latest 15m bar closed 02:59:59.999Z, with four subsequent 15m closes elapsed.
+- Daily #22 remains the latest genuine scheduled paper audit; #23 is next due 2026-12-03 23:28Z / 2026-12-04 07:28 Manila and is not overdue.
+- All twelve scheduled daily JSON archives and all four #262 capture archives were downloaded and independently CRC/SHA-256 verified. No production source, strategy, cron, Pine setting, Pages asset or trading permission was changed.
+- This post-merge handoff supersedes the pre-merge status in the preceding audit section. Keep all strategy and trading safeguards unchanged.
+
 ## Full scheduled daily JSON archive recheck — 2026-12-03 12:02 Manila
 
 All twelve successful scheduled daily paper-audit artifacts (#7, #8, #9, #10, #11, #12, #13, #15, #17, #20, #21, #22) were independently downloaded in this pass. All 12/12 ZIP archives passed CRC testing and SHA-256 comparison with GitHub artifact metadata. Each contains one `daily_forward_audit.json`; no archive was truncated.
