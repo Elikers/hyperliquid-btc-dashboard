@@ -1,3 +1,13 @@
+## Fresh artifact-level QA — 2026-12-04 02:53 Manila
+
+- Current main `d458ddf1de95236e078b848e6da6a1c5119f9ce2`; PR #157 head CI #47171517112 passed, PR remains open and mergeable.
+- Full eight-page Actions inventory: 777 runs; 310 schedule, 268 push, 197 pull_request, 2 dispatch. Fifteen historical failures all push/PR; zero scheduled failures. 263 successful main/schedule capture runs and 12 daily audits.
+- Latest capture #268 [#47158798638](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47158798638), main/schedule/success. No #269 at 18:53Z cutoff. Downloaded all four capture archives and daily #22: 5/5 ZIP CRC, SHA-256 vs GitHub digest, and JSON checks passed.
+- Raw candles 2600/1300/650; no duplicate timestamps, interval gaps or invalid OHLCV; cross-timeframe reconstruction 1300/650 groups, zero mismatches. 262/262 capture intervals >15m; min/median/P90/P95/max 38.867/59.033/104.300/131.517/164.667m. Latest #267→#268 119.55m.
+- Daily #22: 11 unique observations; 85/37/13 total unobserved bars (75/33/11 internal); coverage 11.46/22.92/45.83%; zero candidates, open/closed/resolved trades; flags false. 7 bps per-side illustrative fee. #23 due 23:28Z, not yet due.
+- Macro-Off #268 has no new EMA cross; scores 5/1, 3/3, 2/4; ADR14 3047.142857, 288.9264% used; ADR_EXHAUSTED + NO_NEW_EMA_CROSS. No Pine parity claim. Macro-On and Lab separate.
+- Details and five archive hashes in `research/DEC4_0253_ARTIFACT_LEVEL_QA.md`. No production change or permission change.
+
 ## Fresh autonomous QA — 2026-12-04 00:39 Manila / 2026-12-03 16:39:35 UTC
 
 - Re-read PROJECT_STATE.md, DECISIONS.md, HANDOFF.md and research/VERIFICATION_STATUS.md before this audit. Current main remains signed commit `d458ddf1de95236e078b848e6da6a1c5119f9ce2`; post-merge main CI [#47142194648](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47142194648) completed successfully (offline-tests).
