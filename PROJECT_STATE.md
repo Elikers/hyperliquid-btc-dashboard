@@ -1,3 +1,14 @@
+## Artifact-level QA refresh — 2026-12-04 02:53 Manila
+
+- Main remains `d458ddf1de95236e078b848e6da6a1c5119f9ce2`; PR #157 CI [#47171517112](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47171517112) passed; PR remains open/mergeable, not merged.
+- Retrieved all eight Actions API pages: 777 runs (310 schedule, 268 push, 197 pull_request, 2 workflow_dispatch); 15 failures (8 push, 7 pull_request), zero scheduled failures. Genuine main/schedule successes: 263 capture and 12 daily audit.
+- Capture #268 [#47158798638](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47158798638) remains latest; no #269 by 18:53Z. All four #268 archives and daily #22 were freshly downloaded, ZIP CRC checked, SHA-256 matched to GitHub metadata and JSON parsed (5/5).
+- Raw 15m/30m/1h bars 2600/1300/650; zero duplicates, internal gaps or invalid OHLCV; 15m reconstruction matches all 1300 30m and 650 1h groups.
+- Cadence: 262/262 intervals >15m; min 38.867m, median 59.033m, P90 104.300m, P95 131.517m, max 164.667m. Latest #267→#268 119.55m. Run timestamps do not prove exact missed cron slots.
+- Daily #22 remains latest: 11 unique observations, zero duplicates; coverage 11/96, 11/48, 11/24; internal missing 75/33/11; zero candidates/open/closed/resolved trades; all sufficiency/profitability flags false. 7 bps per-side fee is illustrative. Daily #23 is not due until 23:28Z / 07:28 Manila.
+- Classic Macro-Off #268: no EMA9/21 cross; bull/bear 5/1, 3/3, 2/4; ADR14 3047.142857 USDC, ADR usage 288.9264%; blocked ADR_EXHAUSTED and NO_NEW_EMA_CROSS. Macro-On and Lab remain separate. No production code change justified.
+- Full artifact hashes and analysis: `research/DEC4_0253_ARTIFACT_LEVEL_QA.md`. Research-only restrictions unchanged.
+
 ## Fresh autonomous QA — 2026-12-04 00:39 Manila / 2026-12-03 16:39:35 UTC
 
 - Re-read PROJECT_STATE.md, DECISIONS.md, HANDOFF.md and research/VERIFICATION_STATUS.md before this audit. Current main remains signed commit `d458ddf1de95236e078b848e6da6a1c5119f9ce2`; post-merge main CI [#47142194648](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47142194648) completed successfully (offline-tests).
