@@ -51,3 +51,8 @@ These are formula reproductions, not certified TradingView parity. EMA9/21, 5/7,
 Inspected current capture/daily workflow definitions, Classic factors/decision/ADR/risk code, forward observation writer and causal ledger. Workflows and the 319-test pre-sampling suite succeeded; no deterministic current source/test defect justified a code change. Capture cron remains eight best-effort opportunities/hour and daily audit at 23:28Z. No workflow/strategy/Pine/Pages change was made. Branch protection remains an outstanding permission/configuration check. No paid feeds, secrets, live Discord alerts, wallet orders, automatic trading or profitability claims were introduced.
 
 References: [November 21 push smoke #44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) is not a scheduled daily audit; [first scheduled capture #44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) is genuine schedule evidence.
+
+
+### Artifact inventory completion (same audit cutoff)
+
+The fourth capture artifact was also downloaded separately: Lab forward observation artifact **15679704472**, 711 bytes, SHA-256 `84f30d27105c8cf1d7aba52dcf4014ed2f56fe69dac0cb8a8478d1663c147abc`; ZIP CRC passed. Its embedded record SHA-256 `bf05f8b611bf3f289fa5f3bc45d9e18abb6502a752a1b12650731ad4053d8a25` independently recomputed and matched. All four capture #262 artifacts are therefore individually downloaded and verified, not merely inspected inside the raw bundle.
