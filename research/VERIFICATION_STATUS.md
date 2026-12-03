@@ -1,3 +1,13 @@
+## Artifact-level QA refresh — 2026-12-04 02:53 Manila
+
+- 777 Actions runs across eight API pages; 310 schedule, 268 push, 197 pull_request, 2 dispatch; 15 historical failures are push/PR only; zero scheduled failures. 263 genuine successful main/schedule captures; 12 genuine daily audits.
+- Capture #268 remains latest; #269 absent at 18:53Z. All four capture archives and daily #22 independently downloaded; 5/5 ZIP CRC and SHA-256 against GitHub artifact metadata passed; JSON parsed.
+- Candle quality: 2600/1300/650 closed bars; no duplicates, interval gaps or invalid OHLCV; independent 15m→30m/1h aggregation had zero mismatches.
+- Cadence remains inadequate: 262/262 intervals >15m, median 59.033m, max 164.667m; latest 119.55m. No exact missed-slot claim.
+- Daily #22 remains sparse: 11 observations per timeframe, coverage 11.46%/22.92%/45.83%, internal missing 75/33/11; zero candidates/open/closed/resolved outcomes; 7 bps per-side illustrative cost; all profitability flags false. Daily #23 not yet due.
+- Classic Macro-Off #268 no crossover, 5/1, 3/3, 2/4 scores; ADR14 3047.142857, utilization 288.9264%, blocked by ADR_EXHAUSTED/NO_NEW_EMA_CROSS. Exact Pine parity unverified; Macro-On and Lab separate.
+- Full checksums/report: `research/DEC4_0253_ARTIFACT_LEVEL_QA.md`.
+
 ## Fresh autonomous QA — 2026-12-04 00:39 Manila / 2026-12-03 16:39:35 UTC
 
 - Re-read PROJECT_STATE.md, DECISIONS.md, HANDOFF.md and research/VERIFICATION_STATUS.md before this audit. Current main remains signed commit `d458ddf1de95236e078b848e6da6a1c5119f9ce2`; post-merge main CI [#47142194648](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47142194648) completed successfully (offline-tests).
