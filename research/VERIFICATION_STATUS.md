@@ -1995,3 +1995,8 @@ The full eight-page Actions API inventory contains 764 runs (307 schedule, 266 p
 - PR #155 was merged successfully as main commit `ce4ace6feb1af03c096e09e20772946402634756` after the refreshed documentation-only PR head passed CI [#47109518242](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47109518242). The merged files are documentation/audit records only; no strategy source, workflow, cron, Pages asset or trading permission changed.
 - Post-merge main push CI [#47109620479](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47109620479) was in progress at this verification cutoff; do not mark it passed until GitHub reports completed/success.
 - This supersedes the pre-merge status in the preceding capture #266 section: PR #155 is merged, not open. Capture #266 itself remains the genuine main/event=schedule success on its then-current main SHA, run #47109067037.
+
+
+## Actions API scope correction — 2026-12-03 20:50 Manila
+
+The prior 18:54/20:06 audit notes asserted that the exact repository-wide paginated `GET /actions/runs?per_page=100` endpoint had been fetched across eight pages. That all-repository pagination could not be reproduced with the connected GitHub actions exposed in this run; the available `fetch_commit_workflow_runs` action is scoped to one commit SHA and event. The public API URL was inaccessible via the web fetch as well. Treat those earlier all-history totals and failure counts as historical notes, not freshly verified current inventory. This audit independently verified the current-main SHA's genuine scheduled capture #266 and its job/artifacts. It does not assert a fresh all-history count, failure count, or run-gap percentile.
