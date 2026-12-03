@@ -143,3 +143,13 @@ Exact TradingView parity remains unverified, especially VWAP/session anchoring, 
 No deterministic production-code or test defect was found. Capture #265 passed all 319 pre-sampling tests and all workflow steps; no production repair was justified. Documentation-only PR #153 is updated with this audit; its new revision must pass CI before merge.
 
 No paid feed, secret, live Discord trade alert, wallet order, automatic trading or profitability claim was introduced. Public Pages chart, original source settings, Classic Macro-Off, separate Macro-On and experimental Lab remain unchanged.
+
+
+## Post-merge verification — 2026-12-03 18:33 Manila / 2026-12-03 10:33:12 UTC
+
+- Documentation PR #153 [capture #265 audit](https://github.com/Elikers/hyperliquid-btc-dashboard/pull/153) merged successfully at 10:33:00Z as main commit `d1593a01c32e0bafdb7627fb82c59f169cec0166`.
+- PR revision CI [#47087077454](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47087077454) passed the offline-tests job. Post-merge main push CI [#47087160154](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47087160154) also completed successfully.
+- The merge contains documentation only: PROJECT_STATE.md, HANDOFF.md, research/VERIFICATION_STATUS.md and two audit reports. No production source, workflow, cron, original Pine setting, Pages asset or trading permission changed.
+- Capture #265 [#47086120886](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47086120886) remains the latest genuine capture at the 10:28:26Z data cutoff. Its four artifacts and all twelve scheduled daily JSON archives were independently downloaded and integrity-verified. The 15-minute collection objective remains unmet; daily #23 is not due until 23:28Z.
+- Main push CI passed after the documentation merge. Do not interpret this push CI as a scheduled capture or daily paper audit.
+
