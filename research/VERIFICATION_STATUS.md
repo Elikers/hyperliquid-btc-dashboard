@@ -1,3 +1,10 @@
+# Autonomous QA — capture #269 and complete Actions inventory
+
+**Audit cutoff:** 2026-12-04 03:40:54 Asia/Manila (2026-12-03 19:40:54 UTC)
+
+
+Full report: `research/DEC4_0340_CAPTURE269_AUDIT.md`.
+
 ## Artifact-level QA refresh — 2026-12-04 02:53 Manila
 
 - 777 Actions runs across eight API pages; 310 schedule, 268 push, 197 pull_request, 2 dispatch; 15 historical failures are push/PR only; zero scheduled failures. 263 genuine successful main/schedule captures; 12 genuine daily audits.
