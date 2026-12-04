@@ -44,3 +44,26 @@ Capture #284 scores (bull/bear): 2/4 on 15m, 3/3 on 30m, 4/2 on 1h. No new EMA9/
 ## Disposition
 
 No deterministic source/test defect justified a production repair. No source, workflow, cron, Pages asset, original settings or trading permissions changed. No paid feeds, secrets, live Discord trading alerts, wallet orders or automatic trading. Profitability remains unverified.
+
+
+## All 13 scheduled daily paper JSON artifacts
+
+All 13 genuine scheduled daily-audit artifacts (#7–#13, #15, #17, #20–#23) were downloaded. All 13 ZIP CRC checks passed, their calculated SHA-256 hashes matched GitHub artifact metadata, and every JSON payload parsed. Every report assumes 7 bps one-way per side, illustrative only. All performanceSufficient flags remain false.
+
+| Daily | Reads | Duplicates | Missing 15m/30m/1h | Trade ledger |
+|---:|---:|---:|---:|---|
+| #7 | 19 | 6 | 33/9/0 | none |
+| #8 | 29 | 7 | 66/20/0 | none |
+| #9 | 22 | 0 | 70/24/2 | 1 DATA_GAP |
+| #10 | 23 | 0 | 71/24/1 | 2 DATA_GAP |
+| #11 | 23 | 1 | 71/24/2 | 2 DATA_GAP + 1 OPEN (2 bars) |
+| #12 | 23 | 0 | 70/24/1 | none |
+| #13 | 23 | 0 | 70/24/1 | legacy SL without causal-entry metadata |
+| #15 | 27 | 3 | 67/21/0 | none |
+| #17 | 27 | 3 | 66/20/0 | none |
+| #20 | 21 | 0 | 74/27/3 | 1 DATA_GAP |
+| #21 | 12 | 0 | 79/34/12 | none |
+| #22 | 11 | 0 | 75/33/11 | none |
+| #23 | 11 | 0 | 76/33/11 | none |
+
+The windows overlap, so duplicate observations are not independent samples. DATA_GAP and OPEN records are unresolved; the legacy SL is not causally admissible. There are no valid resolved causal outcomes in this archive set. All original-source, Discord, automatic-trading and profitability flags remain false.
