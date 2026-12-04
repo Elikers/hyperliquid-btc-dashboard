@@ -2254,3 +2254,8 @@ Full report: `research/DEC4_0742_AUTONOMOUS_AUDIT.md`.
 - PR #157 remains open/unmerged; current head `d0cde5708b7d0f0a9addc652097a9aa467baf311` has successful Verify research safety CI #47264283129. This audit update is documentation-only and will require a new CI result. No paid feeds, secrets, live Discord alerts, wallet orders, automatic trading, source-setting changes or profitability claims introduced.
 
 Full report: `research/DEC4_1316_CAPTURE275_AUDIT.md`.
+
+
+## Latest verified handoff — Dec 4, 2026 15:27 Manila
+
+Capture #276 (#47280913474) is a genuine main/schedule success. Its four artifacts passed independent ZIP CRC and SHA-256 checks; candle counts and cross-timeframe OHLCV reconstruction passed. Capture cadence remains materially slower than 15 minutes (270/270 intervals >15m; median 59.4m). Daily #23 is a genuine scheduled success but delayed 123m15s; its JSON archive is independently verified and has only 11 observations per timeframe, substantial missing bars, zero trades and all performance sufficiency flags false. Do not infer profitability. Classic Macro-Off settings remain unchanged; no new EMA crossover or entry on #276. Pine parity remains unverified. See `research/DEC4_1527_CAPTURE276_AUDIT.md`. PR #157 remains open; previous CI passed but the new revision must run CI. No live trading, alerts, wallet actions, paid feeds or secrets.
