@@ -2152,3 +2152,12 @@ Classic #286 bull/bear scores: 0/5, 1/4, 1/5 on 15m/30m/1h; no EMA cross. ADR14 
 - Recomputed capture cadence across 280 intervals: min 38.867m, median 59.750m, P90 110.967m, P95 132.383m, max 164.667m; 280/280 exceed 15m and 134 exceed 60m. The 15-minute objective remains unmet; these are run-creation intervals, not exact missed cron slots.
 - The documentation update on this PR branch triggered [CI #47390559265](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47390559265), which completed successfully for commit `aaf5787f94327dec4c85a8617f343fd6263a3494`. PR #158 remains open/unmerged. Daily #24 is not due until 23:28Z Dec 4 / 07:28 Manila Dec 5. No production source, workflow, cron, Pages asset, strategy setting or permission changed.
 - Full report: `research/DEC5_0146_CAPTURE287_FOLLOWUP.md`.
+
+
+## Capture #289 and daily #23 connected audit — 2026-12-05 04:12 Manila / 2026-12-04 20:12 UTC
+
+- Nine-page Actions API inventory: 841 total; 334 schedule, 268 push, 237 pull_request, 2 dispatch. 15 failures: 8 push, 7 PR; no scheduled failures. 283 successful main/schedule captures; 13 successful main/schedule daily audits. Historical #44898036259 is push smoke; #44897289838 is first scheduled capture.
+- Capture #289 [#47413070078](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47413070078), main/schedule/success, 16/16 steps passed. Raw, Classic, historical-only and Lab archives downloaded and CRC/SHA verified. Raw 15m/30m/1h counts 2,600/1,300/650; no duplicate timestamps, internal gaps or invalid OHLCV. #288→#289 interval 68.30m; across 282 intervals median 59.75m and all exceed 15m.
+- Daily #23 [#47244174542](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47244174542) archive CRC/SHA verified and JSON parsed. 11 read records, 0 duplicate observations, internal missing 76/33/11, coverage 11.46/22.92/45.83%, zero hypothetical candidates/open/closed/resolved outcomes; performanceSufficient false for all timeframes. 7 bps/side illustrative only.
+- #289 Classic Macro-Off: no new EMA9/21 cross; scores 15m 0/6, 30m 1/5, 1h 0/7; ADR14 3,485.785714 USDC, 15m usage 136.5259%; ADR_EXHAUSTED and NO_NEW_EMA_CROSS block all frames. No risk ladder. Macro-On eight-factor and BTC-only Lab stay separate. Pine parity/profitability false.
+- Full evidence: research/DEC5_0412_CAPTURE289_FULL_AUDIT.md. No production changes justified; research-only boundaries unchanged.
