@@ -2375,3 +2375,15 @@ Full report: `research/DEC4_0742_AUTONOMOUS_AUDIT.md`.
 - PR #157 remains open/unmerged; current head `d0cde5708b7d0f0a9addc652097a9aa467baf311` has successful Verify research safety CI #47264283129. This audit update is documentation-only and will require a new CI result. No paid feeds, secrets, live Discord alerts, wallet orders, automatic trading, source-setting changes or profitability claims introduced.
 
 Full report: `research/DEC4_1316_CAPTURE275_AUDIT.md`.
+
+
+## Fresh connected-GitHub audit — capture #276 (2026-12-04 15:27 Manila)
+
+- Full nine-page Actions inventory: 805 unique runs (322 schedule, 268 push, 213 pull_request, 2 workflow_dispatch); 15 failures, all non-scheduled (8 push, 7 PR). Target genuine scheduled successes: 271 captures and 13 daily audits. Nov 21 #44898036259 is push smoke; #44897289838 is first scheduled capture; #44897739711 is failed push, not schedule.
+- Latest capture #276 [#47280913474](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47280913474) is main/event=schedule/success, created 06:23:14Z Dec 4. All 16 job steps succeeded. Four actual archives downloaded; all ZIP CRCs and SHA-256 matched GitHub metadata. Raw 15m/30m/1h counts 2,600/1,300/650; zero duplicate timestamps, internal gaps or invalid OHLCV. Independent reconstruction: 1,299 complete 30m and 649 complete 1h groups, one partial boundary each, zero mismatches. Artifact hashes and sizes are in `research/DEC4_1527_CAPTURE276_AUDIT.md`.
+- Across 270 capture intervals: min 38.867m, median 59.400m, P90 111.833m, P95 132.983m, max 164.667m; all 270 exceed 15m, 126 exceed 60m. #275→#276 67.400m. #276 was 63m46s old at cutoff; #277 not yet present. Cron is best-effort; run gaps do not prove exact missed slots.
+- Daily #23 [#47244174542](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47244174542) is genuine schedule success, delayed 123m15s from its 23:28Z opportunity. Its 2,672-byte JSON archive passed ZIP CRC, SHA-256 and JSON parsing. 11 reads, zero duplicates; observed 11/11/11 of expected 96/48/24 bars; internal missing 76/33/11; total unobserved 85/37/13; coverage 11.46%/22.92%/45.83%. Zero candidates/open/closed/resolved trades; all performanceSufficient flags false. 7 bps one-way-per-side fee remains illustrative. Daily #24 is due Dec 4 23:28Z / Dec 5 07:28 Manila.
+- Classic Macro-Off #276: bull/bear 1/5, 0/5, 1/5 across 15m/30m/1h; no new EMA9/21 cross, entry or ladder. ADR14 3,485.785714 USDC; utilization 64.9782%. Outside-session and no-new-cross blockers. Preserve EMA9/21, seven factors/minimum 5/7, ADR14, ATR14×1.5, 1R/2R/3R. Pine VWAP/session, lower-timeframe merge and ATR parity remain unverified. Macro-On eight-factor and BTC-only Lab remain separate.
+- No deterministic source/test defect justified production edits. No production/workflow/cron/Pages/settings changes or trading permissions introduced. PR #157 is open/unmerged; previous revision CI #47279257319 passed, but this update needs fresh CI. No profitability claim supported.
+
+Full report: `research/DEC4_1527_CAPTURE276_AUDIT.md`.
