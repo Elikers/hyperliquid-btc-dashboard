@@ -2125,3 +2125,13 @@ All 13 successful scheduled daily audit artifacts (#7–#13, #15, #17, #20–#23
 | #23 | 11 | 0 | 76/33/11 | none |
 
 All 13 reports use the illustrative 7 bps one-way-per-side fee assumption. Every timeframe in every report has performanceSufficient=false; originalViprasolVerified, discordEligible, automaticTrading and profitableStrategyVerified remain false. The rolling windows overlap: duplicate observations within reports must not be summed as independent samples. Across the historical ledger, DATA_GAP records are unresolved, #11's OPEN record had only two forward bars, and #13's legacy SL lacks causal-entry metadata. None is a valid resolved causal outcome. The remaining zero-trade reports are not profitability evidence.
+
+
+## Capture #286 handoff — 2026-12-05 01:26 Manila
+
+- Current main SHA remains `d458ddf1de95236e078b848e6da6a1c5119f9ce2`. Latest genuine scheduled capture is #286 [#47379165655], main/event=schedule/success; 319 tests passed; four artifacts passed ZIP CRC and GitHub SHA-256 checks. Candle integrity and cross-timeframe aggregation passed.
+- Repository-wide Actions API was paginated across all nine pages: 829 unique runs; 15 historical failures, all push/pull_request; zero scheduled failures. Capture has 280 successful main/schedule runs; daily audit has 13. Keep event provenance distinct.
+- Capture interval distribution: 279 intervals, min 38.867m, median 59.667m, P90 111.833m, P95 132.983m, max 164.667m; 279/279 exceed 15m. The collection target remains unmet.
+- Latest daily audit remains #23; #24 due Dec 5 07:28 Manila. Its 11-observation sample has substantial missing bars, zero trades and all performance sufficiency flags false. 7 bps/side is illustrative only.
+- Preserve original Classic Macro-Off settings and separate Macro-On/Lab. Pine parity and profitability remain unverified. No live alerts, wallet orders or automatic trading.
+- PR #158 remains open/unmerged; this documentation refresh requires its own CI. Do not merge until the latest head CI passes.
