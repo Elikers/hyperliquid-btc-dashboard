@@ -2063,3 +2063,14 @@ The fourth capture artifact was also downloaded separately: Lab forward observat
 ## Actions API scope correction — 2026-12-03 20:50 Manila
 
 The prior 18:54/20:06 audit notes asserted that the exact repository-wide paginated `GET /actions/runs?per_page=100` endpoint had been fetched across eight pages. That all-repository pagination could not be reproduced with the connected GitHub actions exposed in this run; the available `fetch_commit_workflow_runs` action is scoped to one commit SHA and event. The public API URL was inaccessible via the web fetch as well. Treat those earlier all-history totals and failure counts as historical notes, not freshly verified current inventory. This audit independently verified the current-main SHA's genuine scheduled capture #266 and its job/artifacts. It does not assert a fresh all-history count, failure count, or run-gap percentile.
+
+
+## Fresh autonomous QA handoff — 2026-12-04 22:15 Manila
+
+Current main `d458ddf1de95236e078b848e6da6a1c5119f9ce2`. Latest genuine capture #283 [#47347156214](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47347156214), main/schedule/success, all 16 steps successful. All four capture archives independently downloaded; ZIP CRC, GitHub SHA-256 metadata and embedded forward checksums passed. Candle counts 2,600/1,300/650; no duplicates, interval gaps or invalid OHLCV. Latest #282→#283 run gap 82.317m. Across 277 successful scheduled captures, all 276 intervals exceed 15m (median 59.75m, max 164.667m); 15m cadence remains unmet.
+
+Repository-wide Actions pagination completed: 822 runs, 328 schedule, 268 push, 224 pull_request, 2 dispatch; 15 failures (8 push, 7 PR), zero schedule failures. 277 scheduled capture successes and 13 scheduled daily-audit successes. Do not count push/PR as scheduled. #44898036259 remains push smoke with two observations; #44897289838 remains first scheduled capture.
+
+Daily #23 [#47244174542](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47244174542) is latest genuine scheduled audit. JSON artifact integrity passed; 11 reads, zero duplicates, 11/11/11 observed of 96/48/24, total missing 85/37/13, zero candidates/open/closed/resolved trades, all sufficiency flags false, illustrative 7 bps/side. Daily #24 due Dec 4 23:28 UTC / Dec 5 07:28 Manila; not due at handoff.
+
+Classic Macro-Off settings preserved: EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5, 1R/2R/3R. #283 scores 6/0, 4/1, 5/2 (bull/bear for 15m/30m/1h); no crossover; ADR14 3,485.785714 USDC; ADR use 101.583984%; all blocked ADR_EXHAUSTED + NO_NEW_EMA_CROSS. Pine session/VWAP, HTF merge and ATR parity unverified. Macro-On eight-factor and BTC Lab remain separate. No production code repair justified. Full report: `research/DEC4_2215_CAPTURE283_FULL_ACTIONS_AUDIT.md`.
