@@ -17,7 +17,7 @@ Artifacts downloaded and checked:
 |---|---:|---:|---|
 | Raw candles | 15878340714 | 153176 | d6cd5d078d84a5a4b098ce2989169de166f1dbd12086f8b4547c3d556725cd6e |
 | Compact Classic | 15877821048 | 953 | c0c87369bcf0fdf2c183e1a453d03ffd6601e246685495331a73dc82d98c05cf |
-| Liquidity Lab | 15877616228 | 738 | 398f83f44d287427178b848e6da6a1b4a4c2a9e |
+| Liquidity Lab | 15877616228 | 738 | 398f83f44d28742717849672f26ddb8cac3329c8696a37404cf1da84dfcf229a |
 | Historical-only | 15875713921 | 4904 | fe7277885acf737f7ea6880d2cf484bf108b9d620b5555adcde1ebf67afd9da8 |
 
 All ZIP CRC checks passed. Raw archive contains eight members; JSON parsed. Compact Classic/Lab embedded record digests were independently recomputed. (Use GitHub artifact metadata as canonical digest; do not treat artifact size as evidence of market-data quality.)
