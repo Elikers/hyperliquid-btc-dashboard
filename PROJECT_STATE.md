@@ -2303,3 +2303,14 @@ Full report: `research/DEC4_0211_AUTONOMOUS_AUDIT.md`.
 - No deterministic production code/test defect justified a source repair. PR #157's latest CI passed; it remains open/unmerged. No paid feeds, secrets, live Discord alerts, wallet orders, automatic trading or profitability claim introduced.
 
 Full report: `research/DEC4_0742_AUTONOMOUS_AUDIT.md`.
+
+
+## Fresh autonomous audit — 2026-12-04 08:53 Manila / 2026-12-04 00:53:59 UTC
+
+- Current main: `d458ddf1de95236e078b848e6da6a1c5119f9ce2`; complete eight-page Actions inventory: 788 unique runs (314 schedule, 268 push, 204 pull_request, 2 dispatch). Fifteen failures are non-scheduled only: 8 push and 7 pull_request; zero recorded schedule failures. Target successes: 267 scheduled captures and 12 scheduled daily paper audits.
+- Latest genuine capture #272 [run 47236983455](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47236983455) is main/event=schedule/success. All 16 steps succeeded; 319 tests passed. Four capture ZIPs freshly downloaded, CRC-checked and SHA-256 matched GitHub metadata; raw candles 2,600/1,300/650 with zero duplicate timestamps, interval gaps or invalid OHLCV; cross-timeframe reconstruction passed.
+- Across 266 capture intervals, min/median/P90/P95/max = 38.867/59.217/111.833/132.383/164.667 minutes; all 266 exceed 15m. Latest #271→#272 = 104.017m. The 15-minute target remains unmet; intervals do not prove exact missed cron slots.
+- Latest scheduled daily audit remains #22 [run 47010463293]. Daily #23 is absent from the full inventory about 85 minutes after its 23:28Z cron opportunity (Dec 4 07:28 Manila). This is a delayed/missing execution record, not a failed run; scheduled failure count remains zero. #22 JSON freshly downloaded and CRC/SHA verified: 11 observations, zero duplicates; internal missing 75/33/11 of expected 96/48/24, zero candidates/open/closed/resolved trades, all sufficiency flags false. 7 bps/side is illustrative only.
+- #272 Classic Macro-Off: 15m bull/bear 4/1; 30m 4/2; 1h 1/5; no EMA9/21 crossover or candidate. ADR14 3,485.785714 (15m/30m), 3,047.142857 (1h); 1h ADR usage 288.9264%. Macro-On eight-factor and BTC-only Lab remain separate. Exact Pine parity remains unverified.
+- Main branch protection is disabled (`protected=false`); no admin settings changed. No deterministic production defect justified code edits. Public Pages, source settings and research-only restrictions remain unchanged.
+- Full report: `research/DEC4_0854_CAPTURE272_AUDIT.md`. See report for artifact IDs/hashes, daily assumptions, exact counts and provenance. #44898036259 remains push smoke; #44897289838 remains first genuine scheduled capture.
