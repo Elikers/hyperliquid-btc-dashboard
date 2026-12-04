@@ -2102,3 +2102,26 @@ Classic Macro-Off settings preserved: EMA9/21, 5/7 of seven factors, ADR14, ATR1
 - Classic #284 compact evidence: bull/bear 2/4 (15m), 3/3 (30m), 4/2 (1h); no new EMA9/21 crossover; ADR14 3,485.785714 USDC; UTC-day ADR utilization 101.583984%. All frames blocked by ADR_EXHAUSTED and NO_NEW_EMA_CROSS; no hypothetical entry/risk ladder. Original EMA9/21, seven factors with 5/7 threshold, ADR14, ATR14×1.5, 1R/2R/3R settings preserved. UTC VWAP/session anchoring, Pine HTF merging and ATR initialization remain unverified. Macro-On eight-factor and experimental BTC-only Lab remain separate.
 - PR #158 [documentation-only](https://github.com/Elikers/hyperliquid-btc-dashboard/pull/158) remains open/unmerged. Its then-current head CI #47360682474 passed; this refresh triggers a new CI. No production code defect justified a repair. No paid feeds, secrets, live Discord alerts, wallet orders, automatic trading or profitability claims introduced.
 - Full report: `research/DEC4_2339_FULL_ACTIONS_CAPTURE284_AUDIT.md`.
+
+
+## Complete 13-artifact daily paper audit archive recheck — 2026-12-04 23:39 Manila
+
+All 13 successful scheduled daily audit artifacts (#7–#13, #15, #17, #20–#23) were downloaded, ZIP-CRC checked, SHA-256 compared with GitHub artifact metadata, and JSON-parsed: 13/13 passed. Seven archives were downloaded in an initial batch and six in a second batch; no artifact was missing or expired.
+
+| Daily | Read observations | Duplicate observations | Missing bars 15m/30m/1h | Ledger records |
+|---:|---:|---:|---:|---|
+| #7 | 19 | 6 | 33/9/0 | none |
+| #8 | 29 | 7 | 66/20/0 | none |
+| #9 | 22 | 0 | 70/24/2 | 1 DATA_GAP |
+| #10 | 23 | 0 | 71/24/1 | 2 DATA_GAP |
+| #11 | 23 | 1 | 71/24/2 | 2 DATA_GAP + 1 OPEN |
+| #12 | 23 | 0 | 70/24/1 | none |
+| #13 | 23 | 0 | 70/24/1 | 1 legacy SL without causal-entry metadata |
+| #15 | 27 | 3 | 67/21/0 | none |
+| #17 | 27 | 3 | 66/20/0 | none |
+| #20 | 21 | 0 | 74/27/3 | 1 DATA_GAP |
+| #21 | 12 | 0 | 79/34/12 | none |
+| #22 | 11 | 0 | 75/33/11 | none |
+| #23 | 11 | 0 | 76/33/11 | none |
+
+All 13 reports use the illustrative 7 bps one-way-per-side fee assumption. Every timeframe in every report has performanceSufficient=false; originalViprasolVerified, discordEligible, automaticTrading and profitableStrategyVerified remain false. The rolling windows overlap: duplicate observations within reports must not be summed as independent samples. Across the historical ledger, DATA_GAP records are unresolved, #11's OPEN record had only two forward bars, and #13's legacy SL lacks causal-entry metadata. None is a valid resolved causal outcome. The remaining zero-trade reports are not profitability evidence.
