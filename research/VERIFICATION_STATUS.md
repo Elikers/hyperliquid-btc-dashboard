@@ -1,3 +1,16 @@
+## Fresh connected-GitHub audit — 2026-12-04 14:07 Manila / 2026-12-04 06:07:06 UTC
+
+- Main verified: `d458ddf1de95236e078b848e6da6a1c5119f9ce2`. Full nine-page Actions inventory: 803 unique runs (321 schedule, 268 push, 212 pull_request, 2 dispatch); 15 historical failures are non-scheduled only (8 push, 7 PR). Target genuine main/schedule successes: 270 captures and 13 daily audits.
+- Latest capture #275 [run #47272569235](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47272569235) succeeded; job log confirms 319 tests passed. All four capture ZIPs were downloaded, ZIP-CRC checked, SHA-256 matched to GitHub metadata, JSON parsed and compact-record checksums verified. Raw candles: 2,600/1,300/650 for 15m/30m/1h; zero duplicate timestamps, interval gaps or invalid OHLCV; 1,299 complete 30m and 649 complete 1h aggregates matched, one partial boundary each, zero mismatches.
+- All 269 observed capture intervals exceed 15m (min 38.867m, median 59.300m, P90 111.833m, P95 132.383m, max 164.667m); 125 exceed 60m. Latest #274→#275 interval 71.833m. #276 was not yet visible at 06:07:06Z, just after a configured cron minute; no exact missed-slot claim. 15-minute target remains unmet.
+- Daily #23 [run #47244174542](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47244174542) is a genuine scheduled success, delayed 123m15s after its 23:28Z opportunity, not failed. Its JSON archive downloaded and passed ZIP CRC, GitHub SHA-256 and JSON parsing. 11 reads, zero duplicate observations; total unobserved bars 85/37/13 of 96/48/24 expected (15m/30m/1h), coverage 11.46%/22.92%/45.83%; 0 candidates/open/closed/resolved trades, all sufficiency flags false. 7 bps one-way per side remains illustrative. Zero trades are not profitability evidence. Daily #24 is due Dec 4 23:28Z / Dec 5 07:28 Manila.
+- Re-inspected capture/daily workflows and Classic Macro-Off/factor/ADR/ATR/Pine-parity modules. Original EMA9/21, 5/7, ADR14, ATR14×1.5, 1R/2R/3R preserved. No independent authenticated original Pine closed-bar export exists; VWAP session, HTF merge and ATR parity remain unverified. Macro-On eight-factor and BTC-only Lab remain separate. No deterministic source/test defect; no production, workflow, cron, Pages or trading-permission change.
+- PR #157 remains open/unmerged. Its previous CI #47273087622 succeeded on a pull_request event, not schedule; this documentation refresh requires a new CI result. No paid feed, secret, live Discord alert, wallet order, automatic trading or profitability claim introduced.
+
+Full report: `research/DEC4_1407_FULL_ACTIONS_CAPTURE275_AUDIT.md`.
+
+---
+
 ## Fresh autonomous audit — 2026-12-04 07:23 Manila / 2026-12-03 23:23:37 UTC
 
 - Current main verified: `d458ddf1de95236e078b848e6da6a1c5119f9ce2`. Read PROJECT_STATE.md, DECISIONS.md, HANDOFF.md and research/VERIFICATION_STATUS.md before live inspection. No production source, workflow, Pine input, Pages asset or trading permission changed.
