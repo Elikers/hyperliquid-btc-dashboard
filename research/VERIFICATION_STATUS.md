@@ -2092,3 +2092,14 @@ All 13 successful scheduled daily audit artifacts (#7–#13, #15, #17, #20–#23
 | #23 | 11 | 0 | 76/33/11 | none |
 
 All 13 reports use the illustrative 7 bps one-way-per-side fee assumption. Every timeframe in every report has performanceSufficient=false; originalViprasolVerified, discordEligible, automaticTrading and profitableStrategyVerified remain false. The rolling windows overlap: duplicate observations within reports must not be summed as independent samples. Across the historical ledger, DATA_GAP records are unresolved, #11's OPEN record had only two forward bars, and #13's legacy SL lacks causal-entry metadata. None is a valid resolved causal outcome. The remaining zero-trade reports are not profitability evidence.
+
+
+## Capture #286 verification — 2026-12-05 01:26 Manila
+
+The nine-page Actions inventory contains 829 unique runs: 331 schedule, 268 push, 228 pull_request and 2 dispatch. Fifteen historical failures are non-scheduled only (8 push, 7 pull_request). There are 280 successful main/schedule capture runs and 13 successful main/schedule daily audits. Historical provenance remains #44898036259 push smoke, #44897289838 first scheduled capture, #44897739711 failed push.
+
+Capture #286 [#47379165655] is a genuine main/schedule success with all 16 steps successful and 319 tests passing. All four artifacts passed ZIP CRC and GitHub digest comparison. Raw candle counts are 2,600/1,300/650 for 15m/30m/1h with zero duplicates, interval gaps or invalid OHLCV; independent aggregation matched all 1,300 complete 30m and 649 complete 1h bars. Across 279 run intervals, min/median/P90/P95/max are 38.867/59.667/111.833/132.983/164.667 minutes; all exceed 15m. Target remains unmet.
+
+Daily #23 remains latest; #24 is due Dec 5 07:28 Manila. Daily #23 has 11 unique observations, 85/37/13 total unobserved bars, 11.46%/22.92%/45.83% coverage, zero hypothetical trades and all performance sufficiency flags false. 7 bps/side remains illustrative. No profitability inference.
+
+Classic #286 bull/bear scores: 0/5, 1/4, 1/5 on 15m/30m/1h; no EMA cross. ADR14 3,485.785714 USDC and UTC-day utilization 101.583984%; all frames blocked ADR_EXHAUSTED and NO_NEW_EMA_CROSS. Original Classic settings remain unchanged. Macro-On and Lab remain separate; Pine parity unverified. No production changes or trading permissions.
