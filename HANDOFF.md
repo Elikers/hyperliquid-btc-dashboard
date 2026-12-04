@@ -2184,3 +2184,13 @@ All 13 reports use the illustrative 7 bps one-way-per-side fee assumption. Every
 - Recomputed capture cadence across 280 intervals: min 38.867m, median 59.750m, P90 110.967m, P95 132.383m, max 164.667m; 280/280 exceed 15m and 134 exceed 60m. The 15-minute objective remains unmet; these are run-creation intervals, not exact missed cron slots.
 - The documentation update on this PR branch triggered [CI #47390559265](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47390559265), which completed successfully for commit `aaf5787f94327dec4c85a8617f343fd6263a3494`. PR #158 remains open/unmerged. Daily #24 is not due until 23:28Z Dec 4 / 07:28 Manila Dec 5. No production source, workflow, cron, Pages asset, strategy setting or permission changed.
 - Full report: `research/DEC5_0146_CAPTURE287_FOLLOWUP.md`.
+
+
+## Handoff — capture #289 / daily #23 audit — 2026-12-05 04:12 Manila / 2026-12-04 20:12 UTC
+
+- Main: d458ddf1de95236e078b848e6da6a1c5119f9ce2. Read all four required project documents before live inspection.
+- Full Actions history: 841 runs; 334 schedule, 268 push, 237 pull_request, 2 dispatch. 15 historical failures are non-scheduled (8 push, 7 PR); no scheduled failures. Capture: 283 successful main/schedule runs; daily paper audit: 13.
+- Capture #289 [#47413070078](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47413070078) all 16 steps successful. Four archives CRC/SHA verified; raw candle counts 2,600/1,300/650 and no duplicates/gaps/invalid OHLCV. #288→#289 interval 68.30m; cadence target remains unmet.
+- Daily #23 [#47244174542](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47244174542) JSON CRC/SHA verified: 11 records, no duplicates, internal missing 76/33/11, coverage 11.46/22.92/45.83%, zero candidates or resolved trades; all performance flags false; illustrative fee 7 bps/side.
+- Classic Macro-Off remains EMA9/21, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R. #289 had no crossover; all timeframes blocked by ADR exhaustion and no new cross. Macro-On eight-factor and BTC-only Lab remain isolated. No Pine parity or profitability claim.
+- Full details: research/DEC5_0412_CAPTURE289_FULL_AUDIT.md. Next: check daily #24 after 23:28Z Dec 4 / 07:28 Manila Dec 5 and capture #290 at/after the next configured slot. Keep research-only safeguards.
