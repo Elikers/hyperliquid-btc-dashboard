@@ -1,3 +1,12 @@
+## Connected-GitHub verification — capture #281 — 2026-12-04 20:23 Manila
+
+- Main: `d458ddf1de95236e078b848e6da6a1c5119f9ce2`. Commit-scoped schedule query confirms capture #281 and daily #23 as main/event=schedule/completed/success. The same SHA push query returns main CI #429 only (push), not scheduled capture.
+- Capture #281 [#47323020878](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47323020878): 16/16 steps success. Four artifacts independently downloaded; all ZIP CRC, SHA-256 metadata comparisons and JSON parsing passed. Raw 15m/30m/1h bars 2600/1300/650; zero duplicate timestamps, interval gaps or invalid OHLCV. 1300 complete 30m and 650 complete 1h groups independently reconstructed from 15m, zero mismatches. Classic/Lab recordSha256 independently verified.
+- Daily #23 [#47244174542](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47244174542): JSON artifact ID 15792981569, 2672 B, CRC/SHA/JSON passed. 11 reads, zero duplicates; missing internal 76/33/11; coverage 11.46%/22.92%/45.83%; zero candidates/open/closed/resolved outcomes; all performance sufficiency false; illustrative fee 7 bps per side.
+- Macro-Off #281: bull/bear 1/4, 1/4, 1/5 for 15m/30m/1h; no new EMA9/21 crossover; ADR14 3485.785714 USDC and utilization 101.583984%; ADR_EXHAUSTED + NO_NEW_EMA_CROSS; no entry/risk ladder. Pine VWAP/session, lower-timeframe merging and ATR parity remain unverified. Macro-On and Lab remain separate.
+- Repository-wide Actions pagination unavailable through current connector; this pass is commit-scoped only. Do not claim full historical run counts, failures or cadence percentiles. Historical provenance: #44898036259 is push smoke, #44897289838 first scheduled capture.
+- Full report: `research/DEC4_2023_CAPTURE281_AUDIT.md`. PR #157 prior head CI #47318702699 passed; latest documentation revision requires new CI. No production source/settings/workflow/Pages or trading permissions changed.
+
 ## Fresh connected-GitHub audit — 2026-12-04 14:07 Manila / 2026-12-04 06:07:06 UTC
 
 - Main verified: `d458ddf1de95236e078b848e6da6a1c5119f9ce2`. Full nine-page Actions inventory: 803 unique runs (321 schedule, 268 push, 212 pull_request, 2 dispatch); 15 historical failures are non-scheduled only (8 push, 7 PR). Target genuine main/schedule successes: 270 captures and 13 daily audits.
