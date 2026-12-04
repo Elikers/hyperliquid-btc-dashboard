@@ -2420,3 +2420,9 @@ Full report: `research/DEC4_1527_CAPTURE276_AUDIT.md`.
 - Original settings preserved: EMA9/21, seven factors/minimum 5 of 7, ADR14, ATR14×1.5, 1R/2R/3R. Source still explicitly labels UTC-day VWAP/session, Pine lower-timeframe merge and ATR equivalence as unverified. Exact independent original Pine closed-bar export/authentication remains the parity blocker. Macro-On eight-factor remains separate and blocked by unverified NQ1!/TradingView provenance. BTC-only Lab remains separate/experimental and generated no candidate. No source settings changed.
 - Workflow source confirms capture cron `7,12,22,27,37,42,52,57 * * * *` UTC is best-effort; daily cron `28 23 * * *`. No production defect/test failure found. No code fix justified.
 - PR #157's current head at audit start was `53d09b2bbec49161a8b513d9c8f3aba52f97b39a`; its offline-tests CI [#47290075919](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47290075919) passed. This audit update is documentation-only and is not yet merged or CI-verified. Keep main, Pages chart, original source settings, Macro-On/Lab separation, no-paid-feed/no-secrets/no-live-alert/no-wallet/no-automation boundaries unchanged.
+
+
+## Post-update CI verification — 2026-12-04 16:00 Manila / 08:00 UTC
+
+- The documentation commit `c02debf1eed25601ab86a2dbd4c2dd58c53c175e` triggered PR workflow [#47293972261](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47293972261). The `offline-tests` job completed successfully: syntax check, offline market-data/parity tests and no-live-alert workflow guard all passed; job log confirms 319 tests passed in 0.505s.
+- PR #157 remains open, unmerged, mergeable, with 19 changed files. CI success verifies the documentation branch's offline test gate; it does not verify TradingView parity, 15-minute collection reliability or profitability. Main remains `d458ddf1de95236e078b848e6da6a1c5119f9ce2`.
