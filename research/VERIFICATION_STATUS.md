@@ -2232,3 +2232,14 @@ Full report: `research/DEC4_0742_AUTONOMOUS_AUDIT.md`.
 - PR #157 remains open/unmerged; current head `d0cde5708b7d0f0a9addc652097a9aa467baf311` has successful Verify research safety CI #47264283129. This audit update is documentation-only and will require a new CI result. No paid feeds, secrets, live Discord alerts, wallet orders, automatic trading, source-setting changes or profitability claims introduced.
 
 Full report: `research/DEC4_1316_CAPTURE275_AUDIT.md`.
+
+
+## Capture #276 / daily #23 verification — 2026-12-04 15:27 Manila
+
+The nine-page Actions API inventory contains 805 unique runs: 322 schedule, 268 push, 213 pull_request and 2 dispatch. Fifteen failures are confined to push (8) and pull_request (7); zero scheduled failures in the inventory. Genuine target successes: 271 scheduled captures and 13 scheduled daily audits. Historical provenance: #44898036259 is push smoke, #44897289838 first scheduled capture, #44897739711 failed push.
+
+Capture #276 (#47280913474) completed successfully on main/event=schedule. Four artifacts independently passed ZIP CRC and SHA-256 comparison with GitHub metadata. Raw candles 2,600/1,300/650 across 15m/30m/1h; zero duplicates, gaps or invalid OHLCV; 1,299 complete 30m and 649 complete 1h reconstructions matched. Cadence over 270 intervals: min 38.867m, median 59.400m, P90 111.833m, P95 132.983m, max 164.667m; all exceed 15m.
+
+Daily #23 (#47244174542) is genuine schedule success, delayed 123m15s. Its JSON archive passed CRC/SHA/parse. 11 records, no duplicate observations; 11/11/11 observed versus 96/48/24 expected; internal missing 76/33/11; total unobserved 85/37/13; coverage 11.46%/22.92%/45.83%. Zero hypothetical trades or resolved outcomes; all performanceSufficient flags false. Fee assumption 7 bps/side is illustrative.
+
+Classic Macro-Off retains EMA9/21, seven factors/5-of-7, ADR14, ATR14×1.5 and 1R/2R/3R. #276 had no crossover/entry; ADR14 3,485.785714 USDC and 64.9782% used. Pine VWAP/session, lower-timeframe merge and ATR parity remain unverified. Macro-On and Lab remain separate. No source defect justified edits; no production or trading permissions changed. Full details: `research/DEC4_1527_CAPTURE276_AUDIT.md`.
