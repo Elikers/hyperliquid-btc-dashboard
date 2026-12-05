@@ -48,7 +48,7 @@ All 14 artifacts associated with successful main/event=schedule daily runs (#7â€
 | #23 | 11 | 0 | 76/33/11 | 0 |
 | #24 | 21 | 0 | 72/26/3 | 0 |
 
-The table uses the JSON per-timeframe internal missing count. Daily #24's total expected-but-unobserved bars are 75/27/4 after including leading/trailing missing bars; coverage is 21/96, 21/48 and 20/24 (21.88%, 43.75%, 83.33%). Its six? No: the archive ledger is empty. The 24h schedule report recorded 21/192 configured opportunities, 21 successes, zero failures/incomplete runs, and a 139.7-minute largest run-creation gap; exact missed cron slots are not verified.
+The table uses the JSON per-timeframe internal missing count. Daily #24's total expected-but-unobserved bars are 75/27/4 after including leading/trailing missing bars; coverage is 21/96, 21/48 and 20/24 (21.88%, 43.75%, 83.33%). The 24h schedule report recorded 21/192 configured opportunities, 21 successes, zero failures/incomplete runs, and a 139.7-minute largest run-creation gap; exact missed cron slots are not verified.
 
 Across the 14 archives: six DATA_GAP records, one OPEN record after two forward bars, and one legacy SL without causal-entry metadata. There are **zero verified resolved causal outcomes**. Later archives #20â€“#24 have zero duplicate observations; older duplicates remain visible. Rolling 24h reports overlap and must not be summed as independent samples. Every report uses the illustrative 7 bps one-way-per-side fee assumption, not measured fills. All performance-sufficiency flags and originalViprasolVerified, discordEligible, automaticTrading and profitableStrategyVerified flags remain false. Daily #25 is not yet due (next cron: 2026-12-05 23:28Z / Dec 6 07:28 Manila).
 
