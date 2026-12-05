@@ -2340,3 +2340,11 @@ The prior 18:54/20:06 audit notes asserted that the exact repository-wide pagina
 - No paid feeds, secrets, live Discord alerts, wallet orders, automatic trading, Pages changes or profitability claims introduced.
 
 Full report: `research/DEC6_0641_CAPTURE316_FULL_ACTIONS_AUDIT.md`.
+
+
+## Daily archive deep revalidation — 2026-12-06 06:41 Manila
+
+- Freshly downloaded all 14 successful main/event=schedule `BTC paper research daily audit` artifacts (#7–#13, #15, #17, #20–#24), not merely their metadata. All 14/14 ZIP archives passed CRC, the JSON member parsed, and SHA-256 matched the GitHub artifact registry.
+- Across these overlapping rolling reports, readRecords sum to 292 (not an independent sample), 20 duplicate observations are reported within some individual reports, and eight trade records appear: six DATA_GAP, one OPEN after only two forward bars, and one legacy SL without independently verified causal-entry/fill metadata. Only the legacy record is marked resolved by the old schema; it is not accepted as a verified causal outcome. No archive reports performance sufficiency or profitability authorization.
+- Every archive uses the illustrative 7 bps one-way-per-side cost assumption. Every archive keeps originalViprasolVerified, discordEligible, automaticTrading, profitableStrategyVerified and profitabilityClaimAllowed false. Daily #24 remains latest; #25 scheduled execution at 2026-12-05 23:28Z / Dec 6 07:28 Manila was still in the future at 06:41 Manila.
+- Do not pool the 292 reads or trade records as independent observations because the daily windows overlap. The two-bar Nov 21 push smoke remains excluded from scheduled evidence.
