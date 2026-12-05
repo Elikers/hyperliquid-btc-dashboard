@@ -2079,3 +2079,30 @@ The prior 18:54/20:06 audit notes asserted that the exact repository-wide pagina
 - Daily #24 [run #47453259950](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47453259950) genuine scheduled success; its JSON artifact passed CRC/SHA verification. 21 reads, zero duplicate observations, zero candidates/open/closed trades. Coverage 21/96 (15m), 21/48 (30m), 20/24 (1h); 75/27/4 missing. 7 bps one-way-per-side fee remains illustrative; all sufficiency/authorization/profitability flags false.
 - Classic Macro-Off remains EMA9/21, 5/7, ADR14, ATR14 x1.5, 1R/2R/3R. Pine parity remains unverified; Macro-On and Lab remain separate. No source/settings/workflow/Pages or trading permissions changed.
 - Historical provenance preserved: #44898036259 push smoke (two observations); #44897289838 first scheduled capture; #44897739711 failed push, not schedule.
+
+
+## Complete scheduled daily artifact reconciliation (all 14 runs)
+All 14 genuine main/event=schedule/success daily runs (#7–#13, #15, #17, #20–#24) were enumerated from the complete Actions inventory. Their 14 matching btc-paper-audit-* ZIP archives were downloaded, ZIP CRC-tested, JSON-parsed, and SHA-256 compared with GitHub artifact metadata: 14/14 passed; none expired at audit time.
+
+| Daily run | Read records | Duplicate observations | Missing 15m/30m/1h | Trade records |
+|---:|---:|---:|---:|---:|
+| #7 | 19 | 6 | 33/9/0 | 0 |
+| #8 | 29 | 7 | 66/20/0 | 0 |
+| #9 | 22 | 0 | 70/24/2 | 1 DATA_GAP |
+| #10 | 23 | 0 | 71/24/1 | 2 DATA_GAP |
+| #11 | 23 | 1 | 71/24/2 | 2 DATA_GAP + 1 OPEN |
+| #12 | 23 | 0 | 70/24/1 | 0 |
+| #13 | 23 | 0 | 70/24/1 | 1 legacy SL |
+| #15 | 27 | 3 | 67/21/0 | 0 |
+| #17 | 27 | 3 | 66/20/0 | 0 |
+| #20 | 21 | 0 | 74/27/3 | 1 DATA_GAP |
+| #21 | 12 | 0 | 79/34/12 | 0 |
+| #22 | 11 | 0 | 75/33/11 | 0 |
+| #23 | 11 | 0 | 76/33/11 | 0 |
+| #24 | 21 | 0 | 72/26/3 internal-missing counts | 0 |
+
+Notes:
+- Missing counts in this table are the per-timeframe `byTimeframe.missingBars` values (internal gaps); the 24h coverage object also includes leading/trailing missing bars. For daily #24, total expected-but-unobserved is 75/27/4 (15m/30m/1h), comprising internal/trailing/leading as recorded in the JSON.
+- Across all 14 archives there are duplicate observations in older reports (#7, #8, #11, #15, #17). Later collector deduplication is reflected by zero duplicates in #20–#24. Rolling 24h windows overlap; never sum read records or trades across daily reports as independent samples.
+- Trade ledger across reports: six DATA_GAP records (no valid resolved outcome), one OPEN after two forward bars (#11), and one legacy SL (#13) without causal-entry metadata; the latter is not accepted as a verified causal outcome. #20 is also DATA_GAP after one forward bar despite causal-entry metadata. There are zero verified resolved causal outcomes across these artifacts.
+- All timeframe `performanceSufficient` flags are false in every report. All 14 use the illustrative 7 bps one-way-per-side fee assumption, not measured fills. All keep originalViprasolVerified, discordEligible, automaticTrading and profitability claim flags false.
