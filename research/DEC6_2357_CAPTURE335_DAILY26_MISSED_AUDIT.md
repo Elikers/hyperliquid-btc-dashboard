@@ -1,14 +1,6 @@
 # December 6, 2026 — Capture #335 and daily audit #26 schedule-gap audit
 
-Audit cutoff 23:57 Manila (15:57 UTC). See the top of `HANDOFF.md` / `PROJECT_STATE.md` and `research/VERIFICATION_STATUS.md` for the full evidence summary.
+**Correction added December 7, 2026:** The earlier claim that daily #26 was 29 minutes overdue at 23:57 Manila on Dec 6 was incorrect. The workflow cron is 23:28 UTC, which corresponds to **07:28 Manila on Dec 7**. At the original 23:57 Manila Dec 6 cutoff, that next execution was still 7 hours 31 minutes in the future. Daily #26 was therefore not missing or failed at that cutoff. At the Dec 7 01:53 Manila recheck it is still not yet due; recheck after 07:28 Manila. Do not classify the absence as a missed schedule.
 
-This report records:
-- Full 10-page Actions inventory: 978 unique executions, 388 schedule / 288 push / 300 pull_request / 2 workflow_dispatch; 15 failures, all push or pull_request, none scheduled.
-- 329 successful main/schedule candle captures and 15 successful main/schedule daily audits. The latest daily remains #25; #26 did not exist in the Actions inventory 29 minutes after its configured 07:28 Manila on December 7 schedule.
-- #334 and #335 genuine main/schedule capture provenance, successful job steps and artifact metadata.
-- Four #335 ZIPs independently downloaded, CRC-tested, JSON-parsed and SHA-256-matched against GitHub metadata.
-- Candle sample sizes, continuity, cross-timeframe reconstruction, Classic Macro-Off scores and separate Macro-On/Lab status.
-- Daily #25 sample size, duplicates, distinct ledger-vs-window missing-bar scopes, zero candidate/trade counts, illustrative 7 bps one-way-per-side fees and false performance/authorization flags.
-- Capture cadence statistics and outstanding original Pine parity blockers.
+The remaining Dec 6 capture #334/#335 and daily #25 artifact findings are historical observations and remain valid. See `research/DEC7_0153_CAPTURE337_ACTIONS_DAILY25_AUDIT.md` for the current Actions inventory, capture #337 verification, and corrected daily schedule interpretation.
 
-No production code, schedule, source settings, Pages, secrets, paid feeds, Discord alerts, wallet execution or automatic trading was changed. Zero trades are not profitability evidence.
