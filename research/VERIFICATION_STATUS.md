@@ -1,3 +1,18 @@
+# December 7, 2026 — Capture #344 / daily audit #26 check (07:46 Manila)
+
+Latest main before this audit: `b11a2a14f5892f4551fdeb7ca248869f7c7de833`. PR #188 passed exact-head CI [#47715951968](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47715951968) and was merged as `b11a2a14f5892f4551fdeb7ca248869f7c7de833`.
+
+- Latest genuine scheduled capture: [#344 / 47716151779](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47716151779), main/event=schedule, success at 07:25:43 Manila. All four actual ZIPs downloaded; CRC/JSON/SHA-256 verified. 15m/30m/1h bars 2,600/1,300/650; zero duplicates, interval gaps or invalid OHLCV.
+- 10-page Actions snapshot: 1,000 returned unique runs; 397 schedule, 310 pull_request, 293 push; 986 success, 13 failures, 1 in progress. All 13 failures were non-scheduled (7 PR research-safety, 3 push research-safety, 1 push daily audit, 2 push backtest). 338 successful main/schedule captures; no scheduled failures in this returned window.
+- Capture cadence: 337 intervals; min 38.05m, median 59.00m, P90 101.58m, P95 128.32m, max 164.67m; all 337 exceed 15m. #343→#344 was 45m36s.
+- Daily workflow is active and cron is 23:28 UTC. At 07:46 Manila, daily #26 had not appeared; latest remains scheduled #25. Treat as overdue/absent, not a failed run, until checking for schedule delay. #25 actual 2,959-byte JSON archive re-downloaded and hash verified; 25 records, 2 duplicate observations, missing ledger bars 67/21/1; 0 candidates/open/closed trades; 7 bps/side illustrative fees; all performance/authorization flags false.
+- Classic Macro-Off #344: bull/bear 2/4, 2/5, 4/3 (15m/30m/1h); ADR14 3,940.0714 USDC, 111.5716% utilized; no EMA cross and all frames blocked. Original Pine parity unverified. Macro-On and Lab remain separate.
+- No production source, settings, cron, Pages, credentials or trading permissions changed. No live alerts, wallet orders or auto-trading.
+
+Full evidence: [research/DEC7_0746_CAPTURE344_DAILY26_AUDIT.md](research/DEC7_0746_CAPTURE344_DAILY26_AUDIT.md).
+
+---
+
 # December 7, 2026 — Captures #342–#343 verification (07:22 Manila)
 
 Current main at audit start: `3acabcf15aaf4fd62d731eb6cf10081df2804429` (PR #187 merge). The GitHub connected workflow-run-by-commit endpoint confirms two successful `event=schedule` runs on the preceding main commit `7478e25a5a9c62dbad8c995f7ed07b3ae4e07817`: capture #342 [47706978626](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47706978626) and #343 [47711485863](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47711485863). Both jobs completed successfully; all 16 substantive capture steps succeeded. This is commit-scoped verification, not a complete 10-page repository-wide Actions inventory.
