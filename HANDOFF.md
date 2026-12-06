@@ -1,3 +1,19 @@
+## Latest audit — 2026-12-06 21:20 Manila / 13:20 UTC
+
+Main `3841ed13853a239d6528bef475c807aca31387f9`; CI [#47642880177](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47642880177) passed. Complete Actions API inventory: 967 unique runs (384 schedule, 286 push, 295 pull_request, 2 dispatch); 15 failures (8 push, 7 pull_request), zero scheduled failures. 325 successful main/schedule capture runs and 15 successful main/schedule daily audits. Do not conflate successful scheduled count with workflow run_number.
+
+Latest genuine scheduled capture [#331 / 47648264740](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47648264740), created 20:15:50 Manila on main at current SHA; all 16 steps passed. Four downloaded archives passed ZIP CRC, JSON parsing and GitHub SHA-256 checks: raw 153,958 B (`21ac1ced82b5d3b738b29bdcfed676abff8753216fd4d9e8df5196bca4fdedcd`), historical-only 4,846 B (`def2dce75c36fba64d9e12ade2b9d1b26a6c6b6136eb55780dc0e79f57417233`), Lab 726 B (`bde408751afe3a9a555ce64c1d0c9a9dd345613702af44135dab0e49725d1f4d`), Classic 925 B (`8bd70e9011ac4e99bfbe616ea63e0e280c02d00e1c97de2fc3aae00e066671b0`). Raw 15m/30m/1h bars 2600/1300/650; no duplicate timestamps, internal gaps or invalid OHLCV. Reconstructed 1,299 30m and 649 1h complete groups with zero mismatches. Classic Macro-Off bull/bear 7/0, 5/1, 6/0; ADR14 3,940.0714 USDC; no crossover; WEEKEND and NO_NEW_EMA_CROSS block all frames.
+
+Across 324 scheduled capture intervals: min 38.05m, median 59.20m, P90 103.83m, P95 129.05m, max 164.67m; all exceed 15m. Latest #330→#331 49m53s. Best-effort cron does not meet 15m objective.
+
+Latest genuine daily audit [#25 / 47585731885](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47585731885): artifact 2,959 B, ZIP CRC/JSON/SHA-256 passed. 24h expected/observed/missing 96/25/71 (15m), 48/25/23 (30m), 24/22/2 (1h); internal missing 67/21/0. 25 records, 2 duplicates, unique ledger bars 25/25/23; zero candidates/open/closed/resolved trades. 7 bps one-way per side is illustrative. All performance/authorization flags false. Daily #26 not due until 23:28 Manila.
+
+Macro-Off settings remain EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5 and 1R/2R/3R. VWAP/session/ADR boundaries, 15m security merge, DMI/ADX and ATR initialization, and independently authenticated contiguous Pine exports remain unresolved. Macro-On eight-factor and experimental BTC-only Lab remain separate. No production logic changed. Full report: [DEC6_2120_CAPTURE331_FULL_ACTIONS_DAILY25_AUDIT.md](research/DEC6_2120_CAPTURE331_FULL_ACTIONS_DAILY25_AUDIT.md).
+
+Safety: research-only; no paid feeds, secrets, live Discord, wallet orders, auto-trading or profitability claims.
+
+---
+
 ## Fresh connected-GitHub audit — 2026-12-06 17:15 Manila / 2026-12-06 09:15 UTC
 
 - Re-read PROJECT_STATE.md, DECISIONS.md, HANDOFF.md and research/VERIFICATION_STATUS.md. Current main head verified by the scheduled capture artifacts and commit-filtered run lookup: `b4dc4c5bf21f7e47f65cce86b6d5e671460910ed`. The connected GitHub tool exposes commit-filtered workflow runs but not the repository-wide paginated `GET /actions/runs?per_page=100&page=N` endpoint; this pass therefore does not invent a refreshed all-history run count or failure total. Prior full inventory baseline was 952 executions / 15 failures (8 push, 7 pull_request, 0 scheduled), before this run's latest capture executions.
