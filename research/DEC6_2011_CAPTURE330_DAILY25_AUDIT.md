@@ -2,7 +2,7 @@
 
 ## Scope and provenance
 
-Main: 3841ed13853a239d6528bef475c807aca31387f9. Capture [#330](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47643779701) is main/event=schedule/success. Main research safety CI [#47642880177](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47642880177) passed. Actions first page reports 963 total executions; pagination beyond page 1 was blocked by the connected fetch allowlist, so no new full-inventory event/failure totals are claimed. Last complete inventory baseline: 959 runs, 15 failures (8 push, 7 pull_request, 0 schedule).
+Main: 3841ed13853a239d6528bef475c807aca31387f9. Capture [#330](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47643779701) is main/event=schedule/success. Main research safety CI [#47642880177](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47642880177) passed. Actions first page reported 963 total executions initially and 965 at final recheck; its newest 100 contained 37 schedule, 18 push and 45 pull_request runs, with no failures in that page. Pagination beyond page 1 was blocked by the connected fetch allowlist, so no new full-inventory event/failure totals are claimed. Last complete inventory baseline: 959 runs, 15 failures (8 push, 7 pull_request, 0 schedule).
 
 Nov 21 push smoke [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) had only two observations and is not a scheduled audit. First genuine scheduled capture: [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838).
 
