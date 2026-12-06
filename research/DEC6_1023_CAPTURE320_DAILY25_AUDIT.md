@@ -2,7 +2,7 @@
 
 ## Scope and provenance
 
-Read the four required project documents before inspecting main, source, workflows and all 10 Actions API pages. Main after merging PR #171: cc3109d6757dca779c0dcd78deb9d898f49a3ce6. Post-merge CI #47597947470 was still running; PR #171 exact-head CI #47591207137 passed before merge.
+Read the four required project documents before inspecting main, source, workflows and all 10 Actions API pages. Main after merging PR #171: cc3109d6757dca779c0dcd78deb9d898f49a3ce6. Post-merge CI #47597947470 subsequently completed successfully; PR #171 exact-head CI #47591207137 passed before merge.
 
 Actions inventory: 933 unique runs (372 schedule, 278 push, 281 pull_request, 2 workflow_dispatch). Fifteen failures (8 push, 7 pull_request), zero scheduled. Successful main/schedule counts: 314 captures and 15 daily paper audits. #44898036259 is the Nov 21 push smoke with only two observations; #44897289838 is the first genuine scheduled capture; #44897739711 is failed push.
 
@@ -45,6 +45,6 @@ Original Classic Macro-Off settings remain EMA9/21, seven factors with 5/7 minim
 
 ## Changes and next checks
 
-PR #171 merged as cc3109d6757dca779c0dcd78deb9d898f49a3ce6; post-merge main CI #47597947470 was running at cutoff. This PR records evidence in PROJECT_STATE.md, HANDOFF.md, research/VERIFICATION_STATUS.md and this report. No production code, cron, Pages chart, original settings or permissions changed. Next: verify main CI, inspect next scheduled capture and four artifacts, then daily #26 after its scheduled run. No source edit was justified by a deterministic failure.
+PR #171 merged as cc3109d6757dca779c0dcd78deb9d898f49a3ce6; post-merge main CI #47597947470 completed successfully. This PR records evidence in PROJECT_STATE.md, HANDOFF.md, research/VERIFICATION_STATUS.md and this report. No production code, cron, Pages chart, original settings or permissions changed. Next: verify main CI, inspect next scheduled capture and four artifacts, then daily #26 after its scheduled run. No source edit was justified by a deterministic failure.
 
 Research-only: no paid feeds, secrets, live Discord trading alerts, wallet orders or automatic trading. Sparse data and zero trades do not prove profitability or its absence.
