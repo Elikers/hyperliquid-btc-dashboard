@@ -1,3 +1,21 @@
+# December 6, 2026 — Capture #333 and refreshed Actions audit
+
+Audited at 2026-12-06 22:31 Manila (14:31 UTC). Current main is `39c47acbabc2653debf2a04163f2211d713bf058`; main research-safety CI [#47659786637](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47659786637) passed. Latest scheduled capture #333 is on this current main SHA.
+
+## Latest verified state
+
+- 975 unique Actions executions across 10 API pages: 386 schedule, 288 push, 299 pull_request, 2 workflow_dispatch.
+- 15 failures: 8 push and 7 pull_request; zero scheduled failures.
+- 327 successful main/event=schedule captures; 15 successful main/event=schedule daily audits.
+- Capture #333 [run 47660304959](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47660304959) completed all 16 steps. Four uploaded artifacts independently passed ZIP CRC, JSON parsing and SHA-256 comparison with GitHub metadata.
+- Capture gaps: median 59.20 minutes; all 326 inter-run intervals exceeded 15 minutes. 15-minute objective remains unmet.
+- Daily #25 remains the latest completed scheduled paper audit; daily #26 was not yet due at this audit cutoff.
+- Macro-Off remains unverified against authenticated original Pine exports. Macro-On and experimental Lab remain separate. No trading/alert authorization.
+
+Full audit: `research/DEC6_2231_CAPTURE333_ACTIONS_DAILY25_AUDIT.md`.
+
+---
+
 # December 6, 2026 — Capture #332 and refreshed Actions audit
 
 Audited at 2026-12-06 22:10 Manila (14:10 UTC). Current main is `7d871ea571c33d1d1efdd2a8e5708c7d908c3a57`; this is a documentation-only descendant of the source commit used by capture #332. Main research-safety CI [#47655044322](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47655044322) passed. A commit-filtered schedule lookup for the exact current main SHA returned no runs; latest scheduled capture #332 is on its parent source SHA `3841ed13853a239d6528bef475c807aca31387f9`.
