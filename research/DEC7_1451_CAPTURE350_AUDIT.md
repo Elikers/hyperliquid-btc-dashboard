@@ -1,0 +1,10 @@
+# December 7, 2026 — Capture #350 verification (14:51 Manila)
+
+- Main at audit start: `f4e8fcc516f9264222a4b078e2839b9bff480ad1`; PR #194 exact-head offline tests passed and it was squash-merged as `df27c28aecaca82180952a4c114841c918660535`.
+- Genuine scheduled main capture #350: [run 47762419292](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47762419292), created 14:16:01 Manila, source SHA f4e8fcc516f9264222a4b078e2839b9bff480ad1. All 16 substantive job steps succeeded.
+- Four actual ZIP archives independently downloaded, CRC-tested and SHA-256 matched GitHub metadata: raw 154,191 B (ID 16034444179); Classic 939 B (ID 16035310530); Lab 730 B (ID 16035023262); historical-only 4,821 B (ID 16035120821). Digests are recorded in PROJECT_STATE.md, HANDOFF.md and VERIFICATION_STATUS.md.
+- Raw closed candles: 15m/30m/1h 2,600/1,300/650; zero duplicates, interval gaps, invalid OHLCV or negative volume. Independent 15m aggregation matched 1,299 30m and 649 1h complete bars with zero mismatches.
+- Classic Macro-Off: bull/bear 15m 7/0, 30m 6/0, 1h 6/0; 7 factors, 5/7 threshold; ADR14 4,046.4286 USDC. No EMA9/21 crossover; session/no-cross blocks; no direction or risk ladder. Pine parity unverified.
+- Full Actions endpoint: 1,026 reported, 1,000 returned; 344 successful scheduled main captures; 343 intervals, median 59.03m, max 164.67m, all >15m. Thirteen failures are non-scheduled (7 PR, 6 push); no scheduled failures in returned window.
+- Latest real scheduled daily paper audit remains #26 / 47720147425. Actual JSON ZIP was re-downloaded and revalidated: 26 records, 2 duplicate observations, ledger missing bars 67/21/0, separate 24h coverage 26/96, 25/48, 23/24; zero candidates/open/closed/resolved trades; illustrative 7 bps one-way per side. Daily #27 is not due until Dec 8, 07:28 Manila.
+- Preserve original Classic Macro-Off settings; Macro-On eight-factor and experimental BTC-only Lab remain separate. Research-only; no paid feeds, secrets, live alerts, wallet orders, automatic trading or profitability claims.
