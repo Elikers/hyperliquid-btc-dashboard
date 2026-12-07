@@ -2964,3 +2964,16 @@ Daily #27 is not due at this audit cutoff: cron `28 23 * * *` UTC corresponds to
 ## Classic parity and safety
 
 Preserve Classic Macro-Off EMA9/21 closed-bar crossover, 7 factors with 5/7 threshold, ADR14, ATR14×1.5 and 1R/2R/3R. Pine parity remains unverified: TradingView VWAP/session anchoring, ADR day boundary, HTF RSI/security merge, DMI/ADX initialization and ATR warmup/seed still require independent source-backed comparison. Macro-On eight-factor remains separate and NQ1!-blocked; experimental BTC-only Lab remains separate. No deterministic production source/test failure found. No production source/settings, cron, Pages, secrets, paid feed, live Discord alerts, wallet orders or automatic trading changed. No profitability claim supported.
+
+
+## December 7, 2026 — Capture #348 (12:00 Manila)
+
+Main at this audit: `22aa6194581bd2e2b96baf65c485e68ac62eb13a`; PR #192's exact-head offline-tests passed and it was squash-merged as `1839ad160340b57dc54c6aa8d92ce8b0810e2c12`. Genuine scheduled capture [#348 / 47744995232](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47744995232) succeeded on main at 11:49:24 Manila. Its four actual ZIPs passed CRC/JSON checks and independently computed SHA-256 matched GitHub metadata; raw candle archive contained 2,600/1,300/650 closed bars (15m/30m/1h), no duplicate timestamps, and cross-timeframe reconstruction had zero mismatches.
+
+The 10-page Actions inventory returned 1,000 unique runs of 1,019 total: 404 schedule, 316 pull_request, 280 push; 987 success and 13 failure. All 13 failures are non-scheduled (7 PR, 6 push). There are 342 successful main/schedule capture runs in this returned window. Across 341 intervals, median gap 59.03m, maximum 164.67m, and 341/341 exceed 15m; #347→#348 was 63m11s. The 15-minute target remains unmet. Push smoke #44898036259 (two observations) is not scheduled evidence; first genuine scheduled capture is #44897289838.
+
+Daily #26 [47720147425](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47720147425) remains the latest genuine scheduled daily paper audit. Its actual 2,977-byte JSON ZIP was re-downloaded and SHA-256/CRC/JSON verified. It reports 26 read records, 2 duplicate observations; unique ledger bars 26/26/24, ledger missing 67/21/0; separate 24h coverage 26/96, 25/48, 23/24; zero candidates/open/closed/resolved trades; illustrative 7 bps one-way-per-side cost; performance sufficiency false. Daily #27 is due Dec 8 at 07:28 Manila.
+
+Classic Macro-Off scores bull/bear 15m 5/0, 30m 5/1, 1h 6/0; ADR14 4,046.4286 USDC, utilization 40.31%/40.31%/36.13%. No new EMA9/21 crossover; session/weekend/no-cross gates block. Preserve EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and experimental Lab remain separate. Original Pine parity and profitability remain unverified. No production settings, cron, Pages, credentials or permissions changed; research-only safeguards remain intact.
+
+Full evidence and artifact digests: [research/DEC7_1200_CAPTURE348_AUDIT.md](research/DEC7_1200_CAPTURE348_AUDIT.md).
