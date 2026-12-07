@@ -1,3 +1,15 @@
+# December 8, 2026 — 06:25 Manila verification refresh
+
+Main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Latest audit report: `research/DEC8_0625_CAPTURE363_AUDIT.md` on documentation branch. Capture #363 is genuine main/event=schedule success. Its four downloaded ZIP archives and daily #26's downloaded JSON archive all passed ZIP CRC, JSON parse and SHA-256 metadata verification. Capture #363 candles: 2,600/1,300/650 closed bars (15m/30m/1h), unique and ordered, no interval gaps or invalid OHLCV. Classic Macro-Off has no new EMA9/21 crossover in this capture.
+
+Actions inventory: 1,062 total, 1,000 newest unique inspected; 357 successful main/schedule capture runs (#2–#363); 356/356 intervals >15m (median 59.26m, P90 101.58m, P95 128.32m, max 164.67m). Ten failures in the returned inventory are all non-scheduled. Scheduled daily audits: 16 successes (#7–#26), no scheduled failures; four run numbers in the #7–#26 sequence were push-triggered and excluded. Daily #27 is not due until 23:28 UTC / 07:28 Manila.
+
+Daily #26 JSON: 26 read records, 2 duplicate observations; observed unique 15m/30m/1h = 26/25/23; missing 24h bars = 70/23/1; ledger missing = 67/21/0; hypothetical candidates/open/closed/resolved = 0/0/0/0; illustrative fee assumption 7 bps per side; all performance/profitability flags false.
+
+No strategy/source settings changed. Original Viprasol Pine parity and profitability remain unverified. Macro-On eight-factor remains separate and NQ1!-gated; BTC-only Lab remains experimental. No live Discord, wallet orders or automatic trading.
+
+---
+
 # December 8, 2026 — 05:14 Manila audit refresh
 
 Main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Audit cutoff 2026-12-08 05:14 Manila (2026-12-07 21:14 UTC). Capture #362 is the latest successful main/event=schedule run in the first 1,000 Actions results: [run #362](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47917341839), created 04:57:32 Manila. Capture #361 was created 04:01:42 Manila; #361→#362 interval **55m50s**. At cutoff #362 was about 17m old; the 15-minute objective remains unmet. #360→#361 was **91m23s**.
