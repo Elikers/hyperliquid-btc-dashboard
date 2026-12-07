@@ -4,7 +4,7 @@ Main at audit start: `b11a2a14f5892f4551fdeb7ca248869f7c7de833`. PR #190's exact
 
 ## Actions inventory and event provenance
 
-Fetched the requested `GET /repos/Elikers/hyperliquid-btc-dashboard/actions/runs?per_page=100` endpoint with all 10 pages. GitHub reports `total_count=1011`; the endpoint returned its 1,000-item page window. Deduplicated returned runs: **1,000**. Event counts: **401 schedule, 312 pull_request, 287 push**. Outcomes: **987 success, 13 failure, 1 in progress**. All 13 failures are non-scheduled; there are **zero scheduled failures** in this returned window. Failures: 7 pull_request research-safety, 3 push research-safety, 1 push daily audit, 2 push historical backtest.
+Fetched the requested `GET /repos/Elikers/hyperliquid-btc-dashboard/actions/runs?per_page=100` endpoint with all 10 pages. GitHub reports `total_count=1011`; the endpoint returned its 1,000-item page window. Deduplicated returned runs: **1,000**. Event counts: **401 schedule, 312 pull_request, 287 push**. Outcomes: **986 success, 13 failure, 1 in progress**. All 13 failures are non-scheduled; there are **zero scheduled failures** in this returned window. Failures: 7 pull_request research-safety, 3 push research-safety, 1 push daily audit, 2 push historical backtest.
 
 There are **339 successful main/event=schedule Capture BTC research candles** runs in the returned window, from the first genuine scheduled capture [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) through #345. The November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) remains a push smoke with only two observations; it is not scheduled evidence.
 
