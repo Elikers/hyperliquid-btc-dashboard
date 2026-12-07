@@ -3486,3 +3486,16 @@ Downloaded the actual `btc-paper-audit-47720147425` archive (artifact **16017022
 ## Source and safety
 
 Inspected main capture workflow and `research/classic_macro_off.py`, plus the #359 generated evidence. Capture cron remains `7,12,22,27,37,42,52,57 * * * *` UTC and is not a reliable 15-minute collector. Classic Macro-Off remains EMA9/21, seven factors with 5/7 threshold, ADR14, ATR14×1.5 and 1R/2R/3R. No deterministic production source/test failure was established; no source, cron, Pages, strategy settings, permissions or secrets changed. No paid feeds, live Discord alerts, wallet orders or automatic trading.
+
+
+---
+
+## December 8, 2026 — 07:50 Manila QA update
+
+Main inspected: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Latest verified capture remains #364 / run `47940919518` (main, event=schedule, success); its four actual ZIP archives passed CRC, JSON and SHA-256 verification. Raw candle counts remain 2,600/1,300/650 (15m/30m/1h), unique, ordered, gap-free and valid OHLCV. Classic Macro-Off scores 5/0, 5/0 and 4/1; no new EMA crossover and no candidate.
+
+Fresh 10-page Actions inventory: 1,068 total, 1,000 inspected; 421 schedule, 338 pull_request, 241 push; 990 success and 10 failures (7 pull_request, 3 push, zero scheduled failures). Successful main/schedule capture count is 358 through #364. All 357 intervals exceeded 15 minutes (median 59.30m, P90 101.58m, max 164.67m); latest interval 65m51s. At 07:50 Manila, #364 was 44m24s old and #365 was absent.
+
+Scheduled daily audit count remains 16 successes (#7–#26); four of #7–#26 were push events, not schedule. Latest actual scheduled audit #26 remains the only available daily JSON. No #27 run was present by 07:50 Manila, despite the configured 07:28 Manila schedule; classify as late/missing pending a later Actions record. Its #26 JSON: 26 read records, 2 duplicates, 24h coverage 26/96, 25/48, 23/24; missing 70/23/1; ledger missing 67/21/0; zero candidates/open/closed/resolved; illustrative 7 bps per side; performance sufficiency and profitability flags false.
+
+Detailed run links, artifact IDs and hashes, source configuration, limitations and next actions are in `research/DEC8_0750_AUTONOMOUS_QA.md`. Preserve research-only scope and do not interpret zero trades as profitability.
