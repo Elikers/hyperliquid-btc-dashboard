@@ -1,3 +1,25 @@
+# December 7, 2026 — 22:09 Manila Actions inventory refresh
+
+Main at audit: `e4ccfc719f531ab5fe72dcb9f5c11e814efed909` (PR #200 merge). All four required project documents were read before this refresh. The main branch still begins these three operational documents with the older 17:33/#352 snapshot; this new entry is prepended to correct the handoff ordering without deleting the historical audit trail.
+
+## Actions API inventory
+
+Fetched all 10 pages of `GET /repos/Elikers/hyperliquid-btc-dashboard/actions/runs?per_page=100`. GitHub reports `total_count=1043`; 1,000 unique runs were returned and inspected. Event counts: **412 schedule, 324 pull_request, 264 push**. Outcomes: **989 success, 11 failure**, no cancelled or in-progress runs in this returned window. Failures: **7 pull_request research-safety, 2 push historical-backtest, 1 push daily-audit, 1 push research-safety**. No scheduled failures appear in the returned 1,000-run window; 43 runs outside it are excluded.
+
+There are **349 successful main/event=schedule** runs named `Capture BTC research candles` in the returned window, through #355. The November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) remains a **push** smoke and is not scheduled evidence; the first genuine scheduled capture remains [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838). Across the 348 consecutive scheduled-capture intervals, the recent 12 interval sample ranges from **45.60m to 105.63m**; latest #354→#355 was **62.90m**. All 348 intervals exceed the 15-minute objective (the full interval distribution is not recomputed in this refresh). Capture #355 was created 2026-12-07 12:46:26 UTC / 20:46:26 Manila. No #356 appears in the returned inventory at the 22:09 Manila cutoff; #355 was about **83 minutes old**. The workflow remains best-effort, not a reliable 15-minute collector.
+
+## Latest capture and daily audit provenance
+
+Latest successful scheduled main capture in the returned window: [#355 / 47823531551](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47823531551), source SHA `ad38b459ec33ade507bbb5535b6744985bf0b230`. The job status is completed/success. GitHub lists four unexpired capture artifacts: raw candles ID **16061136304** (154,195 B; SHA-256 `aae6caf4c1204291009f15301399d688a4912d7d4bbaee89d7231ac92db2fad8`), historical-only ID **16061096476** (4,847 B; `79c2de40c703ecb49a842827c7c7804126bfa162916f9a65b06ddbd053831550`), Classic evidence ID **16060881853** (929 B; `a0aedb12486390e8f7f23e6260a3e948120938c78e3a99129d5909d598d2fa17`), and Liquidity Lab ID **16059679399** (735 B; `fc0561d9c725a8ea93c65d5702c982641150b313911d00ba92364c054cc658cc`). These are GitHub metadata digests; this refresh did not redownload the ZIPs, so it does not claim a new independent CRC/hash verification.
+
+Latest successful scheduled main daily paper audit in the returned window remains [#26 / 47720147425](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47720147425). Its actual `btc-paper-audit-47720147425` artifact ID **16017022981**, 2,977 B, GitHub SHA-256 `18d371c631b3cbcdd7f9fa902444c59a049913e1d00b806c87ee1a222fb0a6dc`. Previously documented actual-JSON verification: 26 read records, 2 duplicate observations; unique ledger bars 26/26/24 with ledger missing bars 67/21/0; separate 24h coverage 26/96, 25/48, 23/24 (70/23/1 missing). Hypothetical candidates/open/closed/resolved all **0**; this is not profitability evidence. Cost assumption remains illustrative **7 bps per side**, not measured execution. Daily #27 is not present as a completed scheduled main run in this inventory; its configured cron is 23:28 UTC (December 8, 07:28 Manila).
+
+## Strategy and safeguards
+
+The current source still preserves Classic Macro-Off EMA9/21, seven factors with 5/7 threshold, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor and BTC-only Lab remain separate. Original Pine parity remains unverified; the gate requires independently sourced contiguous original TradingView reference bars and still blocks authentication. No strategy, risk, Pages, scheduler, permission or trading setting was changed. No paid feed, secret, live Discord alert, wallet order or automatic trading was introduced. No profitability claim is permitted.
+
+---
+
 # December 7, 2026 — Capture #352 and scheduled daily audit #26 (17:33 Manila)
 
 Current main at audit start: `bacd5f0bd8c503d109dbe7508a5b1fa9ffe72a10`. The latest completed main/event=schedule capture in the 1,000-run Actions API window is #352 [47790777195](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47790777195), created 2026-12-07 09:31:09 UTC / 17:31:09 Manila. It ran on main at the current main SHA, completed successfully, and all 16 substantive job steps succeeded.
