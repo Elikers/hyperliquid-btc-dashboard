@@ -1,3 +1,15 @@
+# December 8, 2026 — 06:25 Manila audit refresh
+
+Main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Fresh audit cutoff: 2026-12-08 06:25 Manila (2026-12-07 22:25 UTC). Latest verified scheduled capture: #363 / run `47929166305`. The detailed report, including actual ZIP CRC/SHA-256 and JSON inspection, is `research/DEC8_0625_CAPTURE363_AUDIT.md` on this documentation branch.
+
+Actions API: 1,062 total; 1,000 newest unique runs inspected (62 outside window). Events: 420 schedule / 333 pull_request / 247 push. Outcomes: 990 success / 10 failure; all 10 failures are non-scheduled (7 pull_request, 3 push). Successful main/event=schedule captures: 357 (#2–#363); 356/356 intervals exceed 15m, median 59.26m, P90 101.58m, P95 128.32m, max 164.67m. Latest #362→#363: 62.55m. Daily scheduled audit: 16 successful (#7–#26); #14/#16/#18/#19 in the run-number range were push events, not schedules. Daily #27 is not yet due at this cutoff (23:28 UTC / 07:28 Manila).
+
+Capture #363's four actual ZIPs and daily #26's actual JSON ZIP were downloaded. All five CRC tests, JSON parsing and SHA-256 comparisons against GitHub artifact metadata passed. Capture #363 raw candle counts 2,600/1,300/650 (15m/30m/1h), zero duplicates, interval gaps or invalid OHLCV. Classic Macro-Off: bull/bear 5/1, 5/0, 4/1; no new EMA crossover on any timeframe. Daily #26: 26 read records, 2 duplicate observations; 24h unique bars 26/25/23 of 96/48/24, missing 70/23/1, coverage 27.08%/52.08%/95.83%; ledger missing 67/21/0; hypothetical candidates/open/closed/resolved 0/0/0/0; illustrative fee assumption 7 bps per side; performance-sufficiency and profitability flags false.
+
+No production source, scheduler, Pages or strategy settings changed. Classic Macro-Off remains EMA9/21, 7 factors/5-of-7, ADR14, ATR14×1.5, 1R/2R/3R; Macro-On eight-factor and experimental BTC-only Lab remain separate. Original Pine parity and profitability remain unverified. No paid feeds, secrets, Discord trading alerts, wallet orders or automatic trading.
+
+---
+
 # December 8, 2026 — 05:14 Manila audit refresh
 
 Main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Audit cutoff 2026-12-08 05:14 Manila (2026-12-07 21:14 UTC). Capture #362 is the latest successful main/event=schedule run in the first 1,000 Actions results: [run #362](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47917341839), created 04:57:32 Manila. Capture #361 was created 04:01:42 Manila; #361→#362 interval **55m50s**. At cutoff #362 was about 17m old; the 15-minute objective remains unmet. #360→#361 was **91m23s**.
