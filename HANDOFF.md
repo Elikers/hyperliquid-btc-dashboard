@@ -1,3 +1,15 @@
+# December 8, 2026 — 07:17 Manila audit refresh
+
+Main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Latest verified capture: #364 / run `47940919518`, main/event=schedule, successful at 2026-12-08 07:05:56 Manila. All 16 capture job steps passed. Four actual artifacts were downloaded; ZIP CRC, JSON parsing and SHA-256 vs GitHub metadata all passed. Raw closed candles: 2,600/1,300/650 (15m/30m/1h), each ordered, unique, gap-free and valid OHLCV. Classic observation: bull/bear 5/0, 5/0, 4/1; no new EMA crossover; session and crossover gates blocked candidates. Detailed report: `research/DEC8_0717_CAPTURE364_AUDIT.md`.
+
+Actions inventory: GitHub total 1,066; 1,000 newest unique inspected (66 outside window); 421 schedule / 243 push / 336 pull_request; 990 success / 10 failure (7 PR, 3 push, 0 scheduled). Successful main/event=schedule captures: 358 (#2–#364), 357 intervals: min 38.05m, median 59.30m, P90 101.58m, P95 128.32m, max 164.67m; 357/357 exceed 15m and 168 exceed 60m. Latest #363→#364: 65m51s. Daily audit: 16 successful scheduled runs (#7–#26); #14/#16/#18/#19 were push, not schedule. #27 is not yet due at 07:17 Manila (configured 07:28).
+
+Daily #26 actual ZIP was downloaded again; CRC and SHA-256 matched GitHub metadata. JSON: 26 read records, 2 duplicate observations; 24h coverage 26/96, 25/48, 23/24 (27.08%, 52.08%, 95.83%), missing 70/23/1; ledger missing 67/21/0; candidates/open/closed/resolved 0/0/0/0; illustrative cost 7 bps one-way per side. All performance, profitability, original Viprasol, Discord and automatic-trading flags remain false.
+
+No production source, cron, Pages, settings, credentials or trading permissions changed. Macro-Off remains EMA9/21, seven factors/5-of-7, ADR14, ATR14×1.5, 1R/2R/3R; Macro-On eight-factor and BTC-only Lab remain separate. Original Pine parity and profitability remain unverified.
+
+---
+
 # December 8, 2026 — 06:25 Manila audit refresh
 
 Main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Fresh audit cutoff: 2026-12-08 06:25 Manila (2026-12-07 22:25 UTC). Latest verified scheduled capture: #363 / run `47929166305`. The detailed report, including actual ZIP CRC/SHA-256 and JSON inspection, is `research/DEC8_0625_CAPTURE363_AUDIT.md` on this documentation branch.
