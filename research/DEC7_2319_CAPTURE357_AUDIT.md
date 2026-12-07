@@ -6,7 +6,7 @@ Main at audit: `e4ccfc719f531ab5fe72dcb9f5c11e814efed909`. Latest successful mai
 
 ## Fresh Actions API inventory
 
-Fetched all 10 pages of `GET /repos/Elikers/hyperliquid-btc-dashboard/actions/runs?per_page=100`. GitHub reports total_count **1046**; 1,000 unique runs were returned and deduplicated. Event counts: **414 schedule, 325 pull_request, 261 push**. Outcomes: **989 success, 11 failure**. Failures in the returned window: 11 (7 pull_request, 4 push, 0 schedule). Runs outside the first 1,000 are excluded.
+Fetched all 10 pages of `GET /repos/Elikers/hyperliquid-btc-dashboard/actions/runs?per_page=100`. GitHub reports total_count **1047**; 1,000 unique runs were returned and deduplicated. Event counts: **414 schedule, 326 pull_request, 260 push**. Outcomes: **989 success, 11 failure**. Failures in the returned window: 11 (7 pull_request, 4 push, 0 schedule). Runs outside the first 1,000 are excluded.
 
 There are **351 successful main/event=schedule** runs named `Capture BTC research candles` in the returned window, from the first genuine scheduled capture [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) through #357. Across 350 intervals, min **38.05m**, median **59.21m**, max **164.67m**; **350/350** exceed 15 minutes and **163** exceed 60 minutes. The eight best-effort UTC cron opportunities are not a reliable 15-minute collection service.
 
