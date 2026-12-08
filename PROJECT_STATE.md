@@ -3983,3 +3983,18 @@ The November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashbo
 ## Source, CI and safeguards
 
 Re-read `.github/workflows/btc-forward-capture.yml`, `.github/workflows/btc-paper-audit.yml`, `research/classic_macro_off.py` and `research/classic_decision.py`. Capture cron remains `7,12,22,27,37,42,52,57 * * * *` UTC (best-effort); daily cron remains `28 23 * * *` UTC. Classic Macro-Off seven-factor implementation remains distinct from eight-factor Macro-On and experimental Lab. Latest existing PR #203 exact-head CI [#48037555036](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48037555036) passed for prior head `6d80cf03ac35e4163bc9bd639b4c37a2aeac9b68`; new documentation commit requires its own CI. No deterministic production source/test failure established; no production changes made. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading. Public Pages chart and settings unchanged.
+
+
+---
+
+# December 8, 2026 — 19:51 Manila — capture #375 and daily audit #27 refresh
+
+See [the complete verified audit addendum](research/DEC8_1951_CAPTURE375_DAILY27_AUDIT.md). Main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; this is documentation-only on PR #203 branch `docs/dec8-0331-postmerge-audit`.
+
+- Actions inventory: 1,108 total; newest 1,000 inspected; 422 schedule / 354 pull_request / 224 push; 993 success / 7 failures (5 PR, 2 push, 0 schedule).
+- 355 successful main/event=schedule captures through #375; all 354 intervals exceeded 15m (median 59.92m, max 164.67m); 176 exceeded 60m. Latest #374→#375: 65m29s. 15m target remains unmet.
+- Genuine scheduled capture [#375](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48050791724) completed all steps. Four actual ZIPs passed CRC, JSON and GitHub SHA-256 verification. Candle counts 2,600/1,300/650; no duplicates, interval gaps or invalid OHLCV; cross-timeframe reconstruction passed.
+- Classic Macro-Off scores 15m 5/7, 30m 6/7, 1h 4/7; no new EMA9/21 crossover; ADR14 3,948.2857 USDC and utilization 37.7632%. No hypothetical entry or risk ladder.
+- Latest genuine scheduled daily audit remains #27. Actual 3,237 B JSON ZIP passed CRC and SHA-256. 20 records, 1 duplicate; 24h coverage 20/96, 20/48, 19/24; missing 76/28/5; two unresolved LONG DATA_GAP candidates (one/two forward bars), zero closed. Illustrative 7 bps one-way fee; all sufficiency/profitability flags false.
+- 17 genuine scheduled daily audits #7–#27; #28 due Dec 9 07:28 Manila. Push/manual runs excluded. #44898036259 remains push smoke, not schedule; #44897289838 first true scheduled capture.
+- Main capture cron remains best-effort. No production changes, no paid feeds/secrets/Discord alerts/wallet orders/automatic trading. Original Viprasol parity and profitability remain unverified.
