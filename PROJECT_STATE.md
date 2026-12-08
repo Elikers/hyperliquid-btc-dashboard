@@ -4091,3 +4091,46 @@ Classic Macro-Off remains EMA9/21 crossover, seven factors with 5/7 threshold, A
 PR #203 remains open, unmerged, and its current head `93f43f87779f41f02ef36ecd7a5a450ad5a2d0ff` has successful exact-head research-safety CI [#48066906023](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48066906023). This is PR CI, not a scheduled capture. The new documentation commit will require its own CI result.
 
 No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading. Profitability is not established.
+
+# December 8, 2026 — 22:45 Manila autonomous audit refresh
+
+Main is 759bf4d563b9e8b079cff65b416ad4d3a75213e1. Audit cutoff: 2026-12-08 22:45:31 Manila (14:45:31 UTC). This documentation-only refresh is being committed to existing open PR #203; main, production code, workflows, Pages and settings are unchanged.
+
+## Actions inventory and provenance
+
+Fetched all 10 pages of the Actions runs API: 1,115 total, newest 1,000 inspected, 115 outside this window. Events: 424 schedule / 355 pull_request / 221 push. Outcomes: 995 success / 5 failure. The five failures are 3 pull_request research-safety test failures and 2 push historical-research failures; 0 scheduled failures in the inspected window.
+
+There are 357 successful main/event=schedule Capture BTC research candles runs in the inspected window. Across 356 intervals: minimum 38.05m, median 60.10m, P90 101.58m, P95 128.32m, maximum 164.67m; 356/356 exceed 15m and 178 exceed 60m. Latest capture #377 / 48075433492 was created 21:55:21 Manila; previous #376→#377 interval was 76m45s. The first genuine scheduled capture remains #44897289838, outside the newest-1,000 window. November 21 #44898036259 is a push daily-audit smoke, not schedule evidence; its two-observation sample is not a performance result. The 15-minute target remains unmet; GitHub cron is best-effort.
+
+The five inspected historical failures: PR #46536798032 (offline parity tests), PR #44961487475 (scheduled-only coverage fixture expected 1 but got 0), PR #44956803305 (historical artifact pagination safety-cap test), push #46147683092 (Counter NameError in historical backtest), and push #44963599180 (CLI received a literal trailing backslash). These are historical non-scheduled failures; current capture #377 completed its compileall/unit-test gate and all 16 steps, and current documentation PR #203 head CI #48080909709 passed. No reproducible current-main failure was established; no production fix was justified.
+
+## Capture #377 actual artifacts
+
+Downloaded all four actual capture ZIPs and the scheduled daily-audit ZIP. All ZIP CRC tests passed, JSON parsed, and independently calculated ZIP SHA-256 matched GitHub artifact metadata:
+
+- Raw capture artifact 16174306213, 154,280 B, SHA-256 b6a9ce393c4beca8c570d2dbe22d8f04f2a05890909ffe0242468149cf3162e2.
+- Historical-only artifact 16172963583, 4,785 B, SHA-256 3463d719cab061ea72934a92ee3f0c3ee05d97a01133ad56a7123884b5454e70.
+- Liquidity Lab artifact 16173188440, 733 B, SHA-256 0b5da1e3edba579abb79be61562504947f31f350d4af2d01346ca0bc5c9ebe62.
+- Compact forward evidence artifact 16172539154, 920 B, SHA-256 b7a311a8fe4d8c827f0cae4764d13dabd4cd32c6a05bbef2c9800f15ad16394b.
+
+Closed raw candles: 15m/30m/1h 2,600/1,300/650, each ordered with zero duplicate timestamps, zero interval gaps and zero invalid OHLCV/negative volume after numeric-string parsing. Cross-timeframe reconstruction: 30m 1,299 complete + 1 partial/non-overlap, 1h 649 complete + 1 partial/non-overlap, zero mismatches. Historical-only recovery remains excluded from forward observations.
+
+## Classic Macro-Off #377
+
+15m bull/bear 5/1, 30m 2/3, 1h 4/1; no new EMA9/21 crossover on any timeframe. ADR14 3,948.2857 USDC, utilization 41.0051%. No new hypothetical entry or risk ladder. Original settings remain EMA9/21, seven factors, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor remains separately blocked by unverified NQ1! provenance; BTC-only Lab remains separate and experimental. Original Pine parity remains unverified.
+
+## Scheduled daily audit #27 actual JSON
+
+Run #27 / 47951893541 is main/event=schedule/success. Actual artifact 16119761513, 3,237 B, ZIP SHA-256 3d0745525b8a191250fb5bd0fe7b0f8afafb66bb37f4c6b1d4b26048ca21a8d0; CRC and JSON parsing passed.
+
+The JSON reports 20 read records, 1 duplicate observation. 24h unique observed bars 15m/30m/1h 20/96, 20/48, 19/24; missing 76/28/5, coverage 20.83% / 41.67% / 79.17%. Ledger-specific missing counts 71/26/5. Two hypothetical LONG candidates remain open/unresolved, both DATA_GAP: 15m has 1 forward bar, 30m has 2; 1h has no candidate. 0 closed/resolved, no exit price and no realized R. Illustrative fee assumption 7 bps one-way per side, not measured execution. All performanceSufficient, original Viprasol, Discord, automatic trading and profitability flags remain false. The embedded schedule audit reports 20/192 configured opportunities in its 24h window (10.42%) and a largest run-creation gap 105.63m; the current cron is applied across that whole window, so this ratio is not an exact missed-slot count.
+
+The newest-1,000 inventory contains 17 successful main/event=schedule daily audits (#7–#27, with #14/#16/#18/#19 in the run-number range being push-triggered, not scheduled); six additional daily workflow executions are push successes. Daily #28 has not yet occurred at cutoff; configured cron is 23:28 UTC / 07:28 Manila next day. No failed scheduled daily audit appears in the inspected window.
+
+## Source and safeguards
+
+Re-read main .github/workflows/btc-forward-capture.yml, .github/workflows/btc-paper-audit.yml, research/classic_macro_off.py and research/classic_decision.py. Capture cron remains 7,12,22,27,37,42,52,57 * * * * UTC; daily audit remains 28 23 * * * UTC. Macro-Off and Macro-On implementations remain separate; experimental Lab remains separate. No production source, schedule, Pages, source settings, secrets, Discord alerts, wallet orders or trading permissions changed. Remaining Pine parity work: VWAP/session anchoring, HTF RSI/security merge, DMI/ADX initialization, ATR14 warmup and exact 1R/2R/3R parity. Profitability remains unverified.
+
+PR #203 remains open and unmerged. Current PR head before this refresh was 31af8233a6898af529956614bff23d40c51a4974; exact-head research-safety CI #48080909709 passed. This is pull_request CI, not scheduled evidence. This new documentation commit requires its own CI.
+
+No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
