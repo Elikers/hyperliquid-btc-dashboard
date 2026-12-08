@@ -51,3 +51,8 @@ Re-read the four required main documents and inspected both workflow definitions
 PR #203 remains open on `docs/dec8-0331-postmerge-audit`. Its exact current head before this update, `d332ebc4c5f955b32760c68fe6c45943d34ed285`, passed research-safety CI [#47955293623](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47955293623). This audit is being appended to that PR and will require a new exact-head CI result.
 
 No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading. Original Viprasol Pine parity and profitability remain unverified.
+
+
+## Historical November 21 push-smoke artifact (explicitly not scheduled)
+
+Separately downloaded the actual artifact from [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259). GitHub confirms the run event is `push`, workflow `BTC paper research daily audit`, completed success. Artifact `btc-paper-audit-44898036259`, ID **14704572593**, **1,004 B**, SHA-256 `13753408abba1b3c671cbaeac2fb4919b2158744d6184dca7df2c2637dd1fa58`; ZIP CRC passed and JSON parsed. The JSON contains **2 read records**, 2 unique bars per timeframe, zero hypothetical candidates and zero resolved trades; `performanceSufficient=false` for all timeframes, `hasEnoughSamplesForProfitClaim=false`, and `profitabilityClaimAllowed=false`. This is a smoke-test artifact only and is not counted among scheduled daily audits or scheduled candle captures. The first genuine scheduled capture remains #44897289838.
