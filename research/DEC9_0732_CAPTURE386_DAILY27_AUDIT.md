@@ -41,3 +41,13 @@ Re-read main `.github/workflows/btc-forward-capture.yml`, `.github/workflows/btc
 PR #203 remains open and unmerged; its head is still `dd8d725d2b457aa046cc25c61874ec470cb9125c`, with latest recorded CI #48185709592 successful for that older head. This audit's documentation update will create a new head and requires its own exact-head CI verification.
 
 No production source, cron, Pages chart, strategy settings, permissions or secrets changed. No paid feeds, live Discord alerts, wallet orders or automatic trading. Original Viprasol parity and profitability remain unverified.
+
+
+## Historical failure-log triage (2026-12-09 07:32 Manila)
+
+The three failures in the newest 1,000-run inventory were inspected at job-log level:
+- PR #46536798032, Verify research safety: one test expected an out-of-window capture artifact to be excluded but observed artifactCount=1 (318 tests, one failure). Current main retains the regression test and capture #386's full compile/unit-test gate passed; no current-main reproduction was observed.
+- Push #46147683092, historical backtest: 315 unit tests passed, then the replay command failed with `NameError: Counter is not defined`. Current main imports `Counter` in `research/backtest_real_btc_snapshot.py`; capture #386's full test gate passed.
+- Push #44963599180, historical backtest: tests passed and the first replay completed, but the following CLI received a literal trailing backslash and rejected it. Current main `.github/workflows/btc-backtest-forward.yml` has the corrected multiline command; capture #386's current-main test gate passed.
+
+These are historical non-scheduled failures. No current scheduled run failed in the inspected window. No speculative code change was needed.
