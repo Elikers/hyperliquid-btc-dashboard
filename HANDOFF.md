@@ -4225,3 +4225,13 @@ Re-read the current-main capture and daily-audit workflow definitions plus `rese
 Main SHA: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Latest verified scheduled capture #386 [48178438728](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48178438728); actual four ZIPs CRC/JSON/SHA verified. Latest scheduled daily audit #27 [47951893541](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47951893541); actual JSON archive verified. Daily #28 was not yet visible at 07:32 Manila. Full current Actions inventory: 1,136 total, newest 1,000 inspected; 365 successful main/schedule captures in window, all 364 intervals >15m (median 59.87m); 17 scheduled daily audits (#7–#27 with non-scheduled run-number holes excluded); 3 non-scheduled failures (1 PR, 2 push). Exact metrics, artifact digests and paper-ledger details are in `research/DEC9_0732_CAPTURE386_DAILY27_AUDIT.md`.
 
 Continue: check exact-head CI after this documentation commit; verify capture #387 and its artifacts; recheck daily #28 after schedule; continue independent original Pine Macro-Off parity (VWAP/session, HTF RSI/security merge, DMI/ADX, ATR14 warmup and 1R/2R/3R). Preserve Macro-On eight-factor and experimental Lab separately. Do not alter production source, schedules, Pages or source settings without a proven scoped defect. No paid feeds, secrets, Discord trading alerts, wallet orders or automation. No profitability claims.
+
+
+## Historical failure-log triage (2026-12-09 07:32 Manila)
+
+The three failures in the newest 1,000-run inventory were inspected at job-log level:
+- PR #46536798032, Verify research safety: one test expected an out-of-window capture artifact to be excluded but observed artifactCount=1 (318 tests, one failure). Current main retains the regression test and capture #386's full compile/unit-test gate passed; no current-main reproduction was observed.
+- Push #46147683092, historical backtest: 315 unit tests passed, then the replay command failed with `NameError: Counter is not defined`. Current main imports `Counter` in `research/backtest_real_btc_snapshot.py`; capture #386's full test gate passed.
+- Push #44963599180, historical backtest: tests passed and the first replay completed, but the following CLI received a literal trailing backslash and rejected it. Current main `.github/workflows/btc-backtest-forward.yml` has the corrected multiline command; capture #386's current-main test gate passed.
+
+These are historical non-scheduled failures. No current scheduled run failed in the inspected window. No speculative code change was needed.
