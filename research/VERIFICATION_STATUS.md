@@ -4192,3 +4192,13 @@ Latest scheduled daily audit #27 [47951893541](https://github.com/Elikers/hyperl
 Fresh ten-page Actions inventory: 1,136 total, 1,000 inspected; 432 schedule, 359 PR, 209 push; 997 success, 3 failures (1 PR, 2 push, none scheduled). 365 successful main/schedule captures in returned window, all 364 intervals >15m (median 59.87m, P90 100.32m, P95 125.72m, max 164.67m). First-ever scheduled capture #44897289838 predates this window; #44898036259 is push smoke. Full audit: `research/DEC9_0732_CAPTURE386_DAILY27_AUDIT.md`.
 
 Original Viprasol Pine parity remains unverified. Macro-Off remains EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R; Macro-On eight-factor and BTC-only Lab remain separate. No production source/settings/workflow/Pages changes or trading permissions. No profitability claim.
+
+
+## Historical failure-log triage (2026-12-09 07:32 Manila)
+
+The three failures in the newest 1,000-run inventory were inspected at job-log level:
+- PR #46536798032, Verify research safety: one test expected an out-of-window capture artifact to be excluded but observed artifactCount=1 (318 tests, one failure). Current main retains the regression test and capture #386's full compile/unit-test gate passed; no current-main reproduction was observed.
+- Push #46147683092, historical backtest: 315 unit tests passed, then the replay command failed with `NameError: Counter is not defined`. Current main imports `Counter` in `research/backtest_real_btc_snapshot.py`; capture #386's full test gate passed.
+- Push #44963599180, historical backtest: tests passed and the first replay completed, but the following CLI received a literal trailing backslash and rejected it. Current main `.github/workflows/btc-backtest-forward.yml` has the corrected multiline command; capture #386's current-main test gate passed.
+
+These are historical non-scheduled failures. No current scheduled run failed in the inspected window. No speculative code change was needed.
