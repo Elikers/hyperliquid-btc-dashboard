@@ -3674,3 +3674,13 @@ Fresh 10-page Actions inventory: 1,068 total, 1,000 inspected; 421 schedule, 338
 Scheduled daily audit count remains 16 successes (#7–#26); four of #7–#26 were push events, not schedule. Latest actual scheduled audit #26 remains the only available daily JSON. No #27 run was present by 07:50 Manila, despite the configured 07:28 Manila schedule; classify as late/missing pending a later Actions record. Its #26 JSON: 26 read records, 2 duplicates, 24h coverage 26/96, 25/48, 23/24; missing 70/23/1; ledger missing 67/21/0; zero candidates/open/closed/resolved; illustrative 7 bps per side; performance sufficiency and profitability flags false.
 
 Detailed run links, artifact IDs and hashes, source configuration, limitations and next actions are in `research/DEC8_0750_AUTONOMOUS_QA.md`. Preserve research-only scope and do not interpret zero trades as profitability.
+
+---
+
+# December 8, 2026 — 14:28 Manila verification refresh
+
+Latest actual scheduled capture #370 [run 47996005467](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47996005467): main/event=schedule/success. Four downloaded artifacts passed ZIP CRC, JSON parsing and SHA-256 metadata verification. Raw closed bars 15m/30m/1h 2,600/1,300/650; zero duplicate timestamps, interval gaps or invalid OHLCV; cross-timeframe reconstruction zero mismatches. Capture intervals remain inadequate: 358 successful scheduled captures through #370, 357/357 consecutive intervals >15m (median 59.67m; max 164.67m).
+
+Latest actual scheduled daily audit #27 [run 47951893541](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47951893541): archive CRC/JSON/SHA-256 verified. Twenty read records, one duplicate. 24h unique coverage: 15m 20/96 (76 missing), 30m 20/48 (28 missing), 1h 19/24 (5 missing). Ledger missing 71/26/5. Two hypothetical LONGs remain DATA_GAP (one 15m bar and two 30m bars observed); 0 closed/resolved. Illustrative fees 7 bps one-way per side. Performance sufficiency, profitability, original Viprasol verification, Discord eligibility and automatic trading remain false.
+
+Macro-Off #370: 15m raw LONG 5/7 but session blocked; 30m no crossover (3/7 bull, 2/7 bear); 1h raw LONG 4/7 but session/confluence blocked. ADR14 3,948.29 USDC; utilization 25.71%. EMA9/21, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R unchanged. Macro-On eight-factor and BTC-only Lab remain separate. Pine parity remains unverified. Full audit: [DEC8_1428_CAPTURE370_DAILY27_AUDIT.md](DEC8_1428_CAPTURE370_DAILY27_AUDIT.md).
