@@ -8,7 +8,7 @@
 - Historical provenance: [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) is first genuine scheduled capture. [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) is a successful **push** daily-audit smoke on Nov 21, 2026; exclude it from scheduled daily evidence.
 
 ## Actions inventory and cadence
-Unique run event counts: schedule 425, pull_request 339, push 236. Outcomes: 991 success, 9 failure. Failures in returned window: 7 pull_request and 2 push; none scheduled. The 75 runs outside the newest 1,000 are not classified here.
+Unique run event counts: schedule 425, pull_request 339, push 236. Outcomes: 991 success, 9 failure. Failures in returned window: 6 pull_request and 3 push; none scheduled. The 75 runs outside the newest 1,000 are not classified here.
 
 Successful main/event=schedule captures: 359, run numbers #2 through #365 (first actual scheduled #2). Across 358 intervals:
 - minimum 38.05 min
