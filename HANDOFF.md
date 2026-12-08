@@ -1,3 +1,17 @@
+# December 9, 2026 — 07:18 Manila audit (capture #386 / daily #27)
+
+Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation PR #203 head before this update: `849ce05f73f3928a8bcf597e259722ebe617013f`; exact-head Verify research safety CI #48170557061 passed. New audit report: `research/DEC9_0718_CAPTURE386_DAILY27_AUDIT.md`.
+
+Capture #386 is a genuine main/event=schedule success. All 16 job steps and four artifact uploads passed. The four actual ZIP archives passed CRC, JSON parsing and SHA-256 metadata verification; raw 15m/30m/1h counts are 2,600/1,300/650 with unique ordered contiguous timestamps, no invalid OHLCV, and zero 15m-to-higher-timeframe OHLCV mismatches. Historical recovery remains excluded from prospective evidence.
+
+The ten-page Actions API inventory reports 1,134 total runs; 1,000 unique were inspected, 134 outside the returned window. The returned window has 365 successful main scheduled captures (#19–#386); all 364 observed intervals exceed 15 minutes (median 59.90m, max 164.67m). Three failures are non-scheduled (one PR safety, two push backtests); zero scheduled failures appeared. The first scheduled capture #44897289838 is schedule; November 21 daily smoke #44898036259 is push and excluded.
+
+Daily audit #27 is a real successful main/event=schedule run. Its actual JSON archive passed CRC/JSON/SHA-256 checks. It contains 20 records, one duplicate, unique bars 20/20/19, missing bars 71/26/5, two open hypothetical LONG trades marked DATA_GAP (one and two forward bars), zero closed trades, illustrative 7 bps one-way fee assumption, and false performance-sufficiency/profitability flags. Daily #28 is due 07:28 Manila; not yet run at the 07:18 cutoff. Full detail is in the audit report.
+
+Classic Macro-Off settings remain EMA9/21, 7 factors, 5/7 threshold, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor and BTC-only experimental Lab remain separate. Original Pine parity and profitability remain unverified. No production source, cron, Pages, secrets, Discord alerts, wallet orders or automatic trading changed.
+
+---
+
 # December 9, 2026 — 05:50 Manila autonomous audit (capture #385 / daily #27)
 
 Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Current cutoff: 2026-12-09 05:50:12 Manila (2026-12-08 21:50:12 UTC). This update is documentation-only on PR #203; production source, workflow schedules, Pages and strategy settings are unchanged.
