@@ -4362,3 +4362,14 @@ Historical provenance remains: [#44898036259](https://github.com/Elikers/hyperli
 ## Source and safety
 
 Re-read the current-main capture and daily-audit workflow definitions plus `research/classic_macro_off.py`, `research/classic_decision.py`, and `research/pine_parity_gate.py`. Capture workflow compiles research and runs unit tests before collecting. No deterministic source/test failure was established, so no production source repair was justified. No main source, cron, Pages chart, indicator settings, secrets, paid feeds, Discord alerts, wallet orders or automatic trading changed. Independent Pine parity still needs VWAP/session anchoring, HTF RSI/security merge, DMI/ADX initialization, ATR14 warmup and authenticated original TradingView closed-bar references. Research-only safeguards remain intact; profitability is unverified.
+
+
+# December 9, 2026 — 07:32 Manila audit (capture #386 / daily #27)
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Full ten-page Actions inventory: 1,136 total, newest 1,000 inspected; 432 schedule / 359 pull_request / 209 push; 997 success / 3 failure (one PR, two push, zero scheduled failures in window). There are 365 successful main/event=schedule capture runs in the window (#19–#386); 364/364 intervals exceed 15m (median 59.87m, P90 100.32m, P95 125.72m, max 164.67m). First-ever scheduled capture #44897289838 predates the window. November 21 #44898036259 is push smoke, not scheduled evidence.
+
+Latest capture #386 [48178438728](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48178438728) is genuine main/event=schedule success. Four actual archives passed CRC, JSON and SHA-256 metadata checks. Raw 15m/30m/1h counts 2,600/1,300/650; zero duplicate timestamps, gaps, ordering errors or invalid OHLCV. Cross-timeframe reconstruction: 1,300 complete 30m and 649 complete 1h plus one partial boundary, zero mismatches. Classic Macro-Off: 15m 4/1, 30m 5/0, 1h 5/0 bull/bear; no new crossover; ADR14 3,948.2857 USDC, utilization 49.8951%.
+
+Latest actual scheduled daily audit remains #27 [47951893541](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47951893541); #28 was not yet present at 07:32 Manila (four minutes after configured 07:28). Actual JSON: 20 reads, 1 duplicate; 24h coverage 20/96, 20/48, 19/24; missing 76/28/5; ledger-specific missing 71/26/5; two unresolved LONG DATA_GAP candidates (one/two forward bars), zero closed. Illustrative fee 7 bps one-way per side; all sufficiency/profitability flags false. See [full audit](research/DEC9_0732_CAPTURE386_DAILY27_AUDIT.md).
+
+PR #203 remains open/unmerged; this documentation refresh requires exact-head CI. No production source/settings/cron/Pages changes. Original Viprasol parity and profitability remain unverified; research-only restrictions preserved.
