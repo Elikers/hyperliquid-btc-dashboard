@@ -4373,3 +4373,13 @@ Latest capture #386 [48178438728](https://github.com/Elikers/hyperliquid-btc-das
 Latest actual scheduled daily audit remains #27 [47951893541](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47951893541); #28 was not yet present at 07:32 Manila (four minutes after configured 07:28). Actual JSON: 20 reads, 1 duplicate; 24h coverage 20/96, 20/48, 19/24; missing 76/28/5; ledger-specific missing 71/26/5; two unresolved LONG DATA_GAP candidates (one/two forward bars), zero closed. Illustrative fee 7 bps one-way per side; all sufficiency/profitability flags false. See [full audit](research/DEC9_0732_CAPTURE386_DAILY27_AUDIT.md).
 
 PR #203 remains open/unmerged; this documentation refresh requires exact-head CI. No production source/settings/cron/Pages changes. Original Viprasol parity and profitability remain unverified; research-only restrictions preserved.
+
+
+## Historical failure-log triage (2026-12-09 07:32 Manila)
+
+The three failures in the newest 1,000-run inventory were inspected at job-log level:
+- PR #46536798032, Verify research safety: one test expected an out-of-window capture artifact to be excluded but observed artifactCount=1 (318 tests, one failure). Current main retains the regression test and capture #386's full compile/unit-test gate passed; no current-main reproduction was observed.
+- Push #46147683092, historical backtest: 315 unit tests passed, then the replay command failed with `NameError: Counter is not defined`. Current main imports `Counter` in `research/backtest_real_btc_snapshot.py`; capture #386's full test gate passed.
+- Push #44963599180, historical backtest: tests passed and the first replay completed, but the following CLI received a literal trailing backslash and rejected it. Current main `.github/workflows/btc-backtest-forward.yml` has the corrected multiline command; capture #386's current-main test gate passed.
+
+These are historical non-scheduled failures. No current scheduled run failed in the inspected window. No speculative code change was needed.
