@@ -4103,7 +4103,7 @@ PR #203 remains open. Exact-head CI #48132609771 passed for head 1c5e5d98d401a18
 
 # December 9, 2026 — 05:06 Manila audit refresh (connected GitHub verification)
 
-Main HEAD verified through GitHub branch/commit lookup: `759bf4d563b9e8b079cff65b416ad4d3a75213e1` (commit created 2026-12-07 19:32:02 UTC). The earlier assistant reports claiming captures #381–#383 at later times were not consistent with the repository's actual run history at this audit. The latest actual main/event=schedule capture is **#384**, not #383. Do not carry forward unsupported run IDs or artifact claims.
+Main HEAD verified through GitHub branch/commit lookup: `759bf4d563b9e8b079cff65b416ad4d3a75213e1` (commit created 2026-12-07 19:32:02 UTC). The previously reported captures #381, #382 and #383 are present in the current-main scheduled run history; the latest actual main/event=schedule capture is now **#384**.
 
 ## Latest scheduled capture #384
 
