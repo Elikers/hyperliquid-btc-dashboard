@@ -1,3 +1,17 @@
+# December 8, 2026 — 09:42 Manila audit refresh
+
+Main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Latest capture #366 / run `47960873576` is a successful main/event=schedule execution at 09:14:36 Manila; all 16 capture steps passed. #365→#366 gap **74m27s**. All four actual capture ZIPs passed CRC, JSON parsing and SHA-256 metadata verification. Raw candle counts are 2,600/1,300/650 (15m/30m/1h), with zero duplicate timestamps, interval gaps or invalid OHLCV. Full hashes and Classic scores are in `research/DEC8_0942_CAPTURE366_DAILY27_AUDIT.md`.
+
+Fresh ten-page Actions inventory: GitHub total **1,079**, 1,000 unique inspected (79 outside window); events **426 schedule / 341 pull_request / 233 push**; outcomes **991 success / 9 failure**. All nine failures are non-scheduled (7 PR, 2 push); no scheduled failure appears in the returned window. Successful main/event=schedule captures: **360** from first genuine scheduled #44897289838 through #366; all **359/359** intervals exceed 15m (min 38.05m, median 59.30m, P90 101.58m, P95 128.32m, max 164.67m; 169 exceed 60m). Latest gap 74m27s; 15-minute objective remains unmet.
+
+Daily audit: **17** successful main/event=schedule executions, latest #27 / run `47951893541`. Actual `btc-paper-audit-47951893541` archive passed CRC and SHA-256. JSON: 20 read records, 1 duplicate; 24h unique bars 20/96, 20/48, 19/24; missing 76/28/5; ledger missing 71/26/5. Two hypothetical LONG candidates (15m and 30m) are both unresolved DATA_GAP; open/unresolved 2, closed/resolved 0, no realized R. Illustrative fee assumption 7 bps one-way per side. All performance/profitability/original-Viprasol/Discord/automatic-trading flags remain false. Do not interpret these candidates as outcomes.
+
+Historical #44898036259 was verified separately as a successful **push** daily-audit smoke; it is not schedule evidence. #44897289838 is the first genuine scheduled capture. Capture/daily workflows and Classic source were inspected. Classic Macro-Off remains EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and experimental BTC-only Lab remain separate. No production source, scheduler, Pages or settings changed. Original Pine parity and profitability remain unverified.
+
+PR #203 remains open. Its prior head `d332ebc4c5f955b32760c68fe6c45943d34ed285` passed exact-head research-safety CI #47955293623; this documentation refresh triggers a new CI run. See detailed report for archive IDs, hashes, ledger assumptions and source checks.
+
+---
+
 # December 8, 2026 — 08:32 Manila audit refresh
 
 Main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Fresh Actions cutoff: 2026-12-08 08:32 Manila (00:32 UTC). Capture #365 / run `47949673123` is a successful `main` + `event=schedule` execution created 08:00:09 Manila. All 16 job steps passed. Four actual ZIP archives downloaded; CRC, JSON parsing and SHA-256 vs GitHub artifact metadata passed. Candle archive: 15m/30m/1h = 2,600/1,300/650 ordered unique closed bars; zero interval gaps, invalid OHLCV or negative volume. Classic Macro-Off: no new crossover; bull/bear scores 2/4 (15m), 3/2 (30m), 3/2 (1h); ADR14 4,046.43 USDC and utilization 70.68%. Detailed report: `research/DEC8_0832_CAPTURE365_DAILY27_AUDIT.md`.
