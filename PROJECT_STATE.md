@@ -1,3 +1,5 @@
+Historical failure triage: the three returned-window failures were non-scheduled and are not currently reproduced. Current code contains the stale-capture timestamp exclusion and its regression test; current backtest source imports Counter; current backtest workflow has valid shell continuations. Capture #386 and daily #27 passed their compile/unit-test gates. Exact-head PR #203 offline-tests check #48185592521 passed for commit `61053dce4a6a46c13ee0af9ae118298908dcff59`; PR remains open/unmerged.
+
 # December 9, 2026 — 07:18 Manila audit (capture #386 / daily #27)
 
 Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation PR #203 head before this update: `849ce05f73f3928a8bcf597e259722ebe617013f`; exact-head Verify research safety CI #48170557061 passed. New audit report: `research/DEC9_0718_CAPTURE386_DAILY27_AUDIT.md`.
