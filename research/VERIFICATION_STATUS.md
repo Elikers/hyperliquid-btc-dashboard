@@ -4083,3 +4083,20 @@ Daily #7–#27 are **17 successful genuine scheduled audits** in the inspected w
 Inspected main `.github/workflows/btc-forward-capture.yml`, `.github/workflows/btc-paper-audit.yml`, `research/classic_macro_off.py`, `research/classic_decision.py` and `research/pine_parity_gate.py`. Capture cron remains `7,12,22,27,37,42,52,57 * * * *` UTC; daily audit cron remains `28 23 * * *` UTC. No deterministic current production source/test defect was established; no production source, cron, Pages, settings, permissions or secrets changed. Outstanding Pine parity includes VWAP/session anchoring, HTF RSI/security merge, DMI/ADX initialization, ATR14 warmup and independently sourced original TradingView reference bars. No paid feeds, live Discord alerts, wallet orders or automatic trading.
 
 PR #203 remains open and unmerged. Its prior head `5174ed3ba94e9fd8efba21b180b1fa3979d02ed2` had successful exact-head research-safety run [#48086115802](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48086115802) with event=pull_request. This new documentation commit requires its own CI; pull_request CI is not scheduled capture evidence.
+
+
+## December 9, 2026 — 03:58 Manila scheduled audit refresh
+
+Production main remains 759bf4d563b9e8b079cff65b416ad4d3a75213e1. All four required documents were reread before the audit; DECISIONS.md remains unchanged.
+
+Actions API: 1,126 total; newest 1,000 unique inspected. Events: 429 schedule, 356 pull_request, 215 push. Outcomes: 997 success, three failures (PR #46536798032; push #46147683092 and #44963599180); zero scheduled failures.
+
+Capture: 362 successful main/event=schedule runs; 361 consecutive intervals all exceed 15 minutes. Min 38.05m, median 59.92m, P90 100.32m, P95 125.72m, max 164.67m; 180 exceed 60m. Latest #383 / 48147616788 at Dec 9 03:54:46 Manila; #382 to #383 62m22s. First scheduled #44897289838; push smoke #44898036259 remains excluded.
+
+Capture #383: all four actual ZIPs passed CRC, JSON and SHA-256 metadata verification. Raw 15m/30m/1h counts 2600/1300/650; zero duplicates, out-of-order timestamps, interval gaps or invalid OHLCV after numeric-string parsing. Cross-timeframe reconstruction 1299 complete 30m and 649 complete 1h groups, one partial boundary per higher timeframe, zero mismatches. Classic Macro-Off scores bull/bear 15m 6/0, 30m 4/1, 1h 4/2; no new crossover. ADR14 3948.2857 USDC; utilization 49.8951%.
+
+Daily #27 / 47951893541: actual 3,237 B btc-paper-audit archive passed CRC, JSON and SHA-256 metadata verification. 20 records, one duplicate; unique coverage 20/96 15m, 20/48 30m, 19/24 1h; missing 76/28/5, ledger-specific missing 71/26/5. Two hypothetical LONGs remain open DATA_GAP (one/two forward bars), zero closed. 7 bps one-way fee is illustrative. All performance sufficiency, profitability and original-parity flags false. 17 successful genuine scheduled daily audits #7–#27; daily #28 not yet due.
+
+Capture cron remains 7,12,22,27,37,42,52,57 UTC. #383 compile/unit-test gate passed. Classic baseline unchanged: EMA9/21, seven factors, 5/7, ADR14, ATR14 x1.5, 1R/2R/3R. Independent Pine parity remains incomplete for VWAP/session, HTF RSI/security merge, DMI/ADX, ATR14 warmup and reference bars. Macro-On and Lab remain separate. No production source, schedule, Pages, settings, secrets, paid feeds, live Discord, wallet or auto-trading changes.
+
+PR #203 remains open. Exact-head CI #48132609771 passed for head 1c5e5d98d401a18cec45560215ee3902bb6d49c8 (event=pull_request).
