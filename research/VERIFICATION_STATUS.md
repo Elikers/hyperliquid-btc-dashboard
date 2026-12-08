@@ -4181,3 +4181,14 @@ Historical provenance remains: [#44898036259](https://github.com/Elikers/hyperli
 ## Source and safety
 
 Re-read the current-main capture and daily-audit workflow definitions plus `research/classic_macro_off.py`, `research/classic_decision.py`, and `research/pine_parity_gate.py`. Capture workflow compiles research and runs unit tests before collecting. No deterministic source/test failure was established, so no production source repair was justified. No main source, cron, Pages chart, indicator settings, secrets, paid feeds, Discord alerts, wallet orders or automatic trading changed. Independent Pine parity still needs VWAP/session anchoring, HTF RSI/security merge, DMI/ADX initialization, ATR14 warmup and authenticated original TradingView closed-bar references. Research-only safeguards remain intact; profitability is unverified.
+
+
+# December 9, 2026 — 07:32 Manila verification refresh
+
+Production main `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; latest genuine scheduled capture #386 [48178438728](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48178438728), all capture steps successful. Four downloaded archives passed CRC, JSON parse and SHA-256 vs GitHub artifact metadata. Raw bars 15m/30m/1h 2,600/1,300/650; no duplicate timestamps, gaps, out-of-order bars or invalid OHLCV; 15m reconstruction matches all 1,300 30m and 649 complete 1h groups (one partial 1h boundary).
+
+Latest scheduled daily audit #27 [47951893541](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47951893541); downloaded JSON archive passed CRC/parse/SHA. 20 records, 1 duplicate; coverage 20/96, 20/48, 19/24; missing 76/28/5; ledger missing 71/26/5; 2 unresolved LONG DATA_GAP candidates, 0 closed. 7 bps one-way fee is illustrative; performance sufficiency and profitability flags false.
+
+Fresh ten-page Actions inventory: 1,136 total, 1,000 inspected; 432 schedule, 359 PR, 209 push; 997 success, 3 failures (1 PR, 2 push, none scheduled). 365 successful main/schedule captures in returned window, all 364 intervals >15m (median 59.87m, P90 100.32m, P95 125.72m, max 164.67m). First-ever scheduled capture #44897289838 predates this window; #44898036259 is push smoke. Full audit: `research/DEC9_0732_CAPTURE386_DAILY27_AUDIT.md`.
+
+Original Viprasol Pine parity remains unverified. Macro-Off remains EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R; Macro-On eight-factor and BTC-only Lab remain separate. No production source/settings/workflow/Pages changes or trading permissions. No profitability claim.
