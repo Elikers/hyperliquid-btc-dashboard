@@ -57,3 +57,13 @@ Schedule subreport records 20 observed scheduled captures against 192 configured
 
 No deterministic production defect was established; no production source, cron, Pages chart, strategy settings, secrets, Discord alerts, wallet orders or trading permissions changed. Continue independent original Pine parity work: VWAP/session anchoring, HTF RSI/security merge, DMI/ADX initialization, ATR14 warmup, and exact risk-ladder parity. Do not call parity or profitability verified. Keep Macro-On and Lab separate.
 
+
+
+## Historical non-scheduled failure triage
+
+Inspected the failed-job logs for all three failures in the returned 1,000-run inventory:
+- PR research-safety #269 (Nov 30) failed `test_excludes_capture_timestamp_outside_24h_window`: expected zero records, got one. Current `collect_forward_artifacts.py` parses each payload's `capturedAtUtc` and rejects timestamps outside the requested window before appending to records. The regression test remains present. The latest scheduled capture #386 and scheduled daily audit #27 both passed their full research compile/unit-test gates. This historical failure is not currently reproduced.
+- Push historical backtest #5 (Nov 28) failed with `NameError: Counter is not defined`. Current `backtest_real_btc_snapshot.py` explicitly imports `Counter` from `collections`; current capture/daily gates pass. The historical failure is not currently reproduced.
+- Push historical backtest #2 (Nov 21) failed because the command received a literal trailing backslash as an unrecognized argument. Current `.github/workflows/btc-backtest-forward.yml` has valid shell line continuations and the command is properly separated. The historical failure is not currently reproduced.
+
+These failures were push/pull_request only, not scheduled production capture or daily-audit failures. No additional source edit was warranted. The new documentation-only PR commits passed exact-head `offline-tests` check #48185592521 on commit `61053dce4a6a46c13ee0af9ae118298908dcff59`; PR #203 remains open and unmerged.
