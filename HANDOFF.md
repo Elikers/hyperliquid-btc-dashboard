@@ -1,3 +1,17 @@
+# December 9, 2026 — 09:44 Manila autonomous audit
+
+Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation-only refresh on PR #203. Full report: [research/DEC9_0944_CAPTURE388_DAILY28_ACTIONS_AUDIT.md](research/DEC9_0944_CAPTURE388_DAILY28_ACTIONS_AUDIT.md).
+
+Verified all ten Actions API pages: 1,146 total, 1,000 newest unique inspected; 435 schedule / 362 PR / 203 push; 998 success / 2 failures, both non-scheduled. There are 366 successful main/event=schedule captures (#20–#388); all 365 intervals exceed 15m (median 59.88m, P90 100.32m, P95 125.72m, max 164.67m). Latest #388 / 48197617095 at 08:37:03 Manila was 67m44s old at cutoff; no #389 observed. First scheduled capture #44897289838 is distinguished from push smoke #44898036259.
+
+Capture #388's four capture artifacts and historical-only archive passed ZIP CRC, JSON and SHA-256 metadata checks. Candle counts 2,600/1,300/650; ordered, unique, no interval gaps/invalid OHLCV; cross-timeframe reconstruction had zero mismatches.
+
+Downloaded and checked all 17 actual scheduled `btc-paper-audit-*` archives (#8–#28). All CRC, JSON and SHA-256 checks passed. Latest #28: 22 read records, no duplicates; 24h coverage 22/96, 22/48, 22/24 with missing 74/26/2; one unresolved 15m LONG DATA_GAP and one 1h SHORT stop (-1R gross, -1.0732R illustrative net). 7 bps one-way per-side fee assumption. Across overlapping snapshots, repeated trade appearances are not independent samples. All profitability/source-parity/Discord/automation flags remain false.
+
+No source repair needed: current main imports `Counter`, and current scheduled compile/test gates pass. Macro-Off remains EMA9/21, seven factors, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R; Macro-On eight-factor and BTC-only Lab remain separate. Pine parity and profitability unverified.
+
+---
+
 # December 9, 2026 — 08:59 Manila audit (capture #388 / daily #28)
 
 Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation-only update on PR #203 branch; no production code, workflow, Pages or strategy settings changed. Full evidence: [research/DEC9_0859_CAPTURE388_DAILY28_AUDIT.md](research/DEC9_0859_CAPTURE388_DAILY28_AUDIT.md).
