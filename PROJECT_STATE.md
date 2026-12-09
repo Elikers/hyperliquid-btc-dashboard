@@ -4569,3 +4569,12 @@ Macro-Off remains EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5 and 1R/2R/3R.
 Main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Full 12-page Actions inventory: 1,180/1,180 runs; 1,165 success, 15 failures (7 PR, 8 push; zero scheduled failures); 459 schedule, 412 pull_request, 307 push, 2 dispatch. There are 388 successful main/event=schedule captures #2–#394; all 387 adjacent intervals exceed 15m (median 59.75m, max 164.67m). Latest #393→#394 is 107m24s. Full artifact and daily audit details: [19:59 audit](research/DEC9_1959_CAPTURE394_FULL_AUDIT.md).
 
 Capture #394 actual four ZIPs passed CRC, JSON and SHA-256 checks. 2,600/1,300/650 candles have unique ordered timestamps, no interval gaps or invalid OHLCV; embedded higher-timeframe reconstruction has zero mismatches. Daily #28 actual JSON ZIP passed CRC and SHA-256; 22 records, zero duplicates, coverage 22.92%/45.83%/91.67%, one unresolved 15m DATA_GAP and one 1h SHORT SL after two bars. 7 bps/side is illustrative. No profitability inference. Production main/source/Pages and permissions unchanged; PR #203 remains unmerged. See full report for evidence and hashes.
+
+
+# December 9, 2026 — 20:59 Manila audit addendum
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Latest successful main/event=schedule capture is #395 (run 48297426402); its four actual ZIP artifacts passed CRC, JSON and SHA-256 verification. Raw 15m/30m/1h candles: 2,600/1,300/650, zero duplicates, interval gaps or invalid OHLCV. Across 389 successful scheduled captures #2–#395, all 388 adjacent intervals exceed 15 minutes (median 59.78m, maximum 164.67m); target remains unmet.
+
+All 18 successful scheduled daily-audit archives (#7–#13, #15, #17, #20–#28) were downloaded and verified (18/18 CRC, JSON, SHA-256). Their overlapping snapshots contain 385 read-record appearances, 25 duplicate appearances and 12 trade appearances (9 DATA_GAP, 2 SL, 1 OPEN); missing-bar appearances total 1,234/435/54 for 15m/30m/1h. Daily #28 coverage remains 22.92%/45.83%/91.67%; 7 bps one-way-per-side fee is illustrative. All performance and profitability flags remain false.
+
+Full details: `research/DEC9_2059_CAPTURE395_DAILY18_AUDIT.md`. Main source, schedule, Pages and trading permissions unchanged. Macro-Off EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5, 1R/2R/3R remains separate from Macro-On eight-factor and experimental Lab. Original Pine parity and profitability remain unverified.
