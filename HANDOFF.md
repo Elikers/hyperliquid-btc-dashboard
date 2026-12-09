@@ -1,3 +1,13 @@
+# December 9, 2026 — 21:59 Manila: latest verified checkpoint
+
+Production main: 759bf4d563b9e8b079cff65b416ad4d3a75213e1, unchanged. Full report: [research/DEC9_2159_CAPTURE396_DAILY18_AUDIT.md](research/DEC9_2159_CAPTURE396_DAILY18_AUDIT.md).
+
+Capture #396 is a genuine successful main/schedule run; all four actual archives verified. 15m/30m/1h raw bars are 2,600/1,300/650, unique and gap-free; 30m rebuild 1,300/1,300, 1h 649 exact complete groups plus leading/trailing partial buckets. All 390 scheduled captures since #2 succeeded, but all 389 intervals exceed 15m (median 59.80m). All 18 genuine scheduled daily archives #7–#28 verified. Latest #28: 22 reads, zero duplicates, coverage 22.92%/45.83%/91.67%; one DATA_GAP and one two-forward-bar SL. 7 bps/side is illustrative only. No profitability conclusion.
+
+Classic Macro-Off remains EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor and experimental BTC Lab remain separate. Original Pine parity unverified. Main, Pages, source settings and permissions unchanged. Next: exact-head CI for documentation PR #203, capture #397, daily #29, 15m reliability and Pine parity.
+
+---
+
 # December 9, 2026 — 18:59 Manila archive completion
 
 All 18 successful scheduled daily JSON archives (#7–#13, #15, #17, #20–#28) are now downloaded and integrity-checked against GitHub digests; 18/18 CRC, JSON and SHA-256 passed. Rolling-report totals: 385 read appearances, 25 duplicate appearances, 12 trade appearances (9 DATA_GAP, 2 SL, 1 OPEN); missing-bar appearances 1,234/435/54 for 15m/30m/1h. These are overlapping 24h snapshots, not independent samples. See [research/DEC9_1859_CAPTURE394_DAILY28_AUDIT.md](research/DEC9_1859_CAPTURE394_DAILY28_AUDIT.md) for per-run data. All profitability flags false.
