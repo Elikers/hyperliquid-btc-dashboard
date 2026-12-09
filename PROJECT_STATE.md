@@ -1,3 +1,17 @@
+# December 9, 2026 — 08:59 Manila audit (capture #388 / daily #28)
+
+Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation-only update on PR #203 branch; no production code, workflow, Pages or strategy settings changed. Full evidence: [research/DEC9_0859_CAPTURE388_DAILY28_AUDIT.md](research/DEC9_0859_CAPTURE388_DAILY28_AUDIT.md).
+
+Actions API: 1,143 total; 1,000 newest unique inspected, 143 outside window. Events: 436 schedule / 359 pull_request / 205 push. Outcomes: 998 success / 2 failure; both observed failures are non-scheduled (PR safety #46536798032; push historical backtest #46147683092). No scheduled failures in inspected window. There are 366 successful main/event=schedule captures (#20–#388); 365 intervals: min 38.05m, median 59.90m, P90 100.32m, P95 125.72m, max 164.67m; all 365 exceed 15m. Latest #388 / 48197617095 is genuine schedule, created 08:37:03 Manila, 58m53s after #387. First scheduled reference #44897289838 is schedule; #44898036259 is a push smoke and excluded.
+
+Capture #388 actual four capture archives plus historical-only archive passed ZIP CRC, JSON parsing and SHA-256 metadata checks. Raw bars 2,600/1,300/650 (15m/30m/1h), ordered, unique, no interval gaps or invalid OHLCV. Reconstruction: 1,300 complete 30m groups, 649 complete + 1 partial 1h groups, zero mismatches. Classic Macro-Off had no new EMA crossover on any timeframe; no new candidate or ladder.
+
+Daily #28 / 48195253198 is genuine main/event=schedule success. Actual 3,350-byte JSON ZIP passed CRC/JSON/SHA-256. It contains 22 records, zero duplicates; 24h unique bars 22/22/22, missing 74/26/2 (coverage 22.92%/45.83%/91.67%); ledger missing 69/24/1. Two hypothetical trades: 15m LONG unresolved DATA_GAP (1 forward bar), 1h SHORT resolved SL after 2 forward bars, gross -1R and illustrative net -1.0732R. One closed, one open. Fees 7 bps one-way per side, illustrative. All sufficiency, profitability, source-parity, Discord and automatic-trading flags false. Audit records 22 scheduled captures, zero failures, 192 configured opportunities, largest run-creation gap 86.58m; exact missed cron slots unverified and cron changes make that denominator imperfect.
+
+Current source confirms best-effort capture cron, separate daily audit, 7-factor Macro-Off, 8-factor Macro-On provenance gating and isolated Lab. Original Pine parity remains unverified. No production defect established; no production repair justified. All user safety boundaries preserved.
+
+---
+
 Historical failure triage: the three returned-window failures were non-scheduled and are not currently reproduced. Current code contains the stale-capture timestamp exclusion and its regression test; current backtest source imports Counter; current backtest workflow has valid shell continuations. Capture #386 and daily #27 passed their compile/unit-test gates. Exact-head PR #203 offline-tests check #48185592521 passed for commit `61053dce4a6a46c13ee0af9ae118298908dcff59`; PR remains open/unmerged.
 
 # December 9, 2026 — 07:18 Manila audit (capture #386 / daily #27)
