@@ -1,3 +1,9 @@
+# December 9, 2026 — 21:59 Manila: current Actions and artifact verification
+
+Full report: [DEC9_2159_CAPTURE396_DAILY18_AUDIT.md](DEC9_2159_CAPTURE396_DAILY18_AUDIT.md). All 1,186 Actions runs inspected; 15 failures are non-scheduled only. Capture #396 main/schedule succeeded; 390 scheduled captures total, 389/389 intervals >15m. Four #396 actual archives and all 18 actual scheduled daily audit archives #7–#28 passed ZIP CRC, JSON, size and GitHub SHA-256 checks. Daily #28 has 22 reads, zero duplicate observations, substantial missing 15m/30m bars, one unresolved DATA_GAP and one two-forward-bar SL. Illustrative 7 bps/side; no performance sufficiency or profitability. Macro-Off settings preserved; Macro-On and Lab separate. No production repair justified.
+
+---
+
 # December 9, 2026 — 18:59 Manila daily archive verification addendum
 
 All 18 genuine scheduled daily artifacts (#7–#13, #15, #17, #20–#28) downloaded; 18/18 passed ZIP CRC, JSON, size and GitHub SHA-256 checks. Overlapping snapshots total 385 read appearances, 25 duplicate appearances, 12 trade appearances (9 DATA_GAP, 2 SL, 1 OPEN); missing-bar appearances 1,234/435/54. 7 bps/side illustrative fee assumption; all profitability flags false. See full per-run report. Not independent samples.
