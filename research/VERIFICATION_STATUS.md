@@ -1,3 +1,11 @@
+# December 9, 2026 — 17:59 Manila verification refresh
+
+Main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. This documentation-only refresh records complete Actions inventory and latest actual artifact checks; no production source/workflow/settings changed. Detailed evidence: [research/DEC9_1759_FULL_ACTIONS_CAPTURE393_DAILY28.md](research/DEC9_1759_FULL_ACTIONS_CAPTURE393_DAILY28.md).
+
+1,175/1,175 Actions runs inspected; zero scheduled failures. 387 successful main/schedule captures, all 386 intervals >15m. Latest #393 is 81m41s old at cutoff. 18 scheduled daily audits correctly exclude push-triggered run-number gaps. #393 four archives and #27/#28 daily archives: 6/6 ZIP CRC, JSON and SHA-256 verified. Candle integrity and cross-timeframe reconstruction passed; daily prospective coverage remains incomplete and trades are DATA_GAP/one SL only. All performance, source-parity, Discord and auto-trading flags remain false.
+
+Classic Macro-Off settings preserved: EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and experimental Lab remain separate. No source repair justified.
+
 # December 9, 2026 — 15:59 Manila autonomous audit
 
 Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation-only refresh on PR #203; production main unchanged. Full evidence: [research/DEC9_1559_CAPTURE392_DAILY28_AUDIT.md](research/DEC9_1559_CAPTURE392_DAILY28_AUDIT.md).
