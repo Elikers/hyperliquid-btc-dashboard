@@ -1,3 +1,15 @@
+# December 9, 2026 — 15:59 Manila autonomous audit
+
+Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation-only refresh on PR #203; production main unchanged. Full evidence: [research/DEC9_1559_CAPTURE392_DAILY28_AUDIT.md](research/DEC9_1559_CAPTURE392_DAILY28_AUDIT.md).
+
+Actions API: all 12 pages, 1,167/1,167 runs inspected; 457 schedule, 401 pull_request, 307 push, 2 workflow_dispatch; 1,152 success, 15 failure (7 PR, 8 push), zero scheduled failures. There are 386 successful main/event=schedule captures #2–#392; 385/385 intervals exceed 15m (median 59.75m, max 164.67m). Latest #392 [48244354520](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48244354520) was created 14:31:02 Manila and was 88m48s old at 15:59:50; no #393 appeared. #44897289838 is the first scheduled capture; #44898036259 is a push smoke, not scheduled evidence.
+
+All four actual #392 capture ZIPs passed CRC, JSON and SHA-256 metadata checks; raw candle counts 2,600/1,300/650 (15m/30m/1h), no gaps, duplicates or invalid OHLCV. Embedded cross-timeframe reconstruction passed (1,300 30m groups; 649 complete + one partial 1h; zero mismatches). Historical recovery remains excluded from forward evidence.
+
+There are 18 successful scheduled daily audits #7–#28 excluding push-triggered #14/#16/#18/#19, zero scheduled failures. Actual daily #28 archive passed CRC/JSON/SHA-256. It contains 22 read records, zero duplicate observations; 24h coverage 22.92%/45.83%/91.67%, missing 74/26/2. One 15m LONG remains unresolved DATA_GAP; one 1h SHORT resolved SL (-1R gross, illustrative -1.0732R net). Fee assumption 7 bps one-way per side. Performance sufficiency, original Viprasol verification, Discord, automatic trading and profitability flags remain false.
+
+Capture cron remains best-effort; actual intervals fail the 15-minute objective. Classic Macro-Off, Macro-On eight-factor and experimental Lab remain separate. No production code/settings, Pages, credentials, alerts or wallet permissions changed. PR #203 exact-head CI #48249091262 passed; PR remains open/unmerged.
+
 # December 9, 2026 — 13:59 Manila autonomous audit
 
 Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation-only refresh on PR #203. Full evidence: [research/DEC9_1359_CAPTURE391_DAILY28_AUDIT.md](research/DEC9_1359_CAPTURE391_DAILY28_AUDIT.md).
