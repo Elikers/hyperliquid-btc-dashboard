@@ -1,3 +1,9 @@
+## Additional verification — all 18 scheduled daily JSON archives
+
+After the initial #28 review, all **18** genuine scheduled daily-audit artifacts were fetched from GitHub, downloaded as ZIPs and independently validated. Run set: **#7–#13, #15, #17, #20–#28**. Every archive had exactly one `daily_forward_audit.json`; all **18/18** passed ZIP CRC, JSON parsing, GitHub byte-size comparison and SHA-256 digest comparison. No scheduled audit archive was missing, expired or corrupt.
+
+Across the 18 overlapping 24-hour reports (counts are appearances, not independent observations): **385 read records**, **25 duplicate observations**, missing-bar appearances **1,234 / 435 / 54** for 15m/30m/1h. Aggregated JSON records **12 hypothetical candidates**, **10 unresolved** (9 `DATA_GAP` and 1 `OPEN`) and **2 resolved**, both `SL`; no TP outcome. Each report uses the same illustrative **7 bps one-way per side** fee assumption. Every report keeps `profitableStrategyVerified=false` and `profitabilityClaimAllowed=false`. The aggregate must not be interpreted as 18 independent samples or as a profitability estimate.
+
 # December 10, 2026 — 02:59 Manila autonomous audit
 
 Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. This entry supersedes the older December 9 22:59 commit-scoped inventory note below; historical entries are retained.
