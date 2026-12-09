@@ -1,3 +1,11 @@
+# December 10, 2026 — 06:59 Manila audit refresh
+
+Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Full 1,209-run Actions inventory: 468 schedule, 432 pull_request, 307 push, 2 dispatch; 1,194 success and 15 failure (7 pull_request, 8 push, zero scheduled failures). Latest genuine scheduled capture #403 [48425127156](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48425127156): four actual archives CRC/JSON/SHA-256 verified; raw 15m/30m/1h bars 2,600/1,300/650, no duplicates, interval gaps or invalid OHLCV. Across 396 scheduled intervals, median 59.90m and all 396 exceed the 15m objective. All 18 genuine scheduled daily archives (#7–#13, #15, #17, #20–#28) were downloaded and verified; aggregate 385 read records, 25 duplicate observations, 1,234/435/54 missing-bar appearances (15m/30m/1h), 12 hypothetical outcomes (9 DATA_GAP, 1 OPEN, 2 SL), 7 bps one-way fee hypothesis, all performance/profitability flags false. Latest daily #28 remains low-coverage (22/96, 22/48, 22/24); daily #29 is not due until 07:28 Manila. Full evidence: [research/DEC10_0659_CAPTURE403_DAILY18_AUDIT.md](research/DEC10_0659_CAPTURE403_DAILY18_AUDIT.md).
+
+Historical references: #44897289838 is the first genuine scheduled capture; #44898036259 is a November 21 push smoke and excluded from scheduled evidence. Classic Macro-Off remains independent seven-factor/5-of-7 EMA9/21 + ADR14 + ATR14×1.5, 1R/2R/3R; Macro-On eight-factor/NQ1! gate and BTC-only Lab remain separate. Original Pine parity and profitability remain unverified. No production settings, Pages, cron, alerts, credentials or trading permissions changed.
+
+---
+
 ## Follow-up verification — all 18 scheduled daily archives
 
 At the same 05:59 Manila cutoff, all 18 genuine scheduled daily-audit artifacts (#7–#13, #15, #17, #20–#28) were downloaded from GitHub and independently checked. **18/18** passed ZIP CRC, one-JSON parse, exact artifact byte-size and SHA-256 digest comparison against GitHub metadata; none was expired or missing. Four intervening run numbers (#14, #16, #18, #19) were push-triggered and were not counted as scheduled.
