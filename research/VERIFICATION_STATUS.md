@@ -4355,3 +4355,8 @@ Capture #393 [48262710666](https://github.com/Elikers/hyperliquid-btc-dashboard/
 Daily #27 [47951893541](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47951893541) and #28 [48195253198](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48195253198) were actual scheduled successes. Both downloaded JSON archives passed CRC and SHA-256. #27: 20 reads, 1 duplicate, 20/20/19 unique bars, missing 71/26/5; two unresolved DATA_GAP candidates. #28: 22 reads, zero duplicates, 22/22/22 unique bars, missing 69/24/1; one unresolved 15m DATA_GAP and one 1h SHORT SL (-1R gross, illustrative -1.0732R net). Both use hypothetical 7 bps one-way fees; performance-sufficiency and profitability flags remain false.
 
 Macro-Off remains EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor and BTC-only Lab remain separate. No reproducible current-main code/test failure; no production changes. Original Pine parity and profitability remain unverified.
+
+
+# December 9, 2026 — 19:59 Manila verification addendum
+
+Capture #394 four actual ZIPs passed CRC, JSON and SHA-256 checks; 15m/30m/1h counts 2,600/1,300/650, zero duplicates, interval gaps or invalid OHLCV, and zero embedded reconstruction mismatches. Daily #28 actual JSON ZIP passed CRC and SHA-256; 22 read records, zero duplicates, coverage 22.92%/45.83%/91.67%, 15m LONG DATA_GAP and 1h SHORT SL (two bars). 7 bps/side is illustrative; all profitability/parity/authorization flags false. Full 1,180-run Actions inventory shows zero scheduled failures, but 387/387 capture intervals exceed 15m. Full evidence: [audit](DEC9_1959_CAPTURE394_FULL_AUDIT.md).
