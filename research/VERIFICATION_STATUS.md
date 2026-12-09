@@ -1,3 +1,13 @@
+# December 9, 2026 — 13:59 Manila autonomous audit
+
+Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation-only refresh on PR #203. Full evidence: [research/DEC9_1359_CAPTURE391_DAILY28_AUDIT.md](research/DEC9_1359_CAPTURE391_DAILY28_AUDIT.md).
+
+# December 9, 2026 — 13:59 Manila autonomous audit
+
+Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation-only refresh on PR #203. Full evidence: [research/DEC9_1359_CAPTURE391_DAILY28_AUDIT.md](research/DEC9_1359_CAPTURE391_DAILY28_AUDIT.md).
+
+Fresh ten-page Actions inventory: 1,160 total, 1,000 unique newest inspected; 438 schedule / 369 pull_request / 193 push; 998 success / 2 non-scheduled failures. 369 successful main/event=schedule captures through #391; all 368 intervals exceeded 15 minutes (median 60.10m, max 164.67m). Latest #391 actual archives passed ZIP CRC, JSON parsing and GitHub SHA-256 digest comparison. Daily audit #28 is the latest successful scheduled daily run; its actual JSON archive passed integrity checks. Coverage 22/96, 22/48, 22/24; two hypothetical candidates (one unresolved data gap, one stopped-out SHORT). No profitability evidence.
+
 # December 9, 2026 — 11:26 Manila verification refresh
 
 Main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Full evidence: [DEC9_1126_CAPTURE390_DAILY28_ACTIONS_AUDIT.md](DEC9_1126_CAPTURE390_DAILY28_ACTIONS_AUDIT.md). All ten Actions API pages fetched: 1,150 total; 1,000 newest unique inspected; 150 outside window; 437 schedule / 363 PR / 200 push; 998 success / 2 non-scheduled failures. 368 successful main/event=schedule captures; all 367 intervals >15m (median 59.92m, max 164.67m).
