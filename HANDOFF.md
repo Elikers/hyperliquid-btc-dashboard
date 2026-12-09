@@ -4280,3 +4280,12 @@ These are historical non-scheduled failures. No current scheduled run failed in 
 
 
 Daily-artifact batch verification (2026-12-09 11:31 Manila): all 17 actual `btc-paper-audit-*` ZIPs from genuine main/event=schedule runs #8–#13, #15, #17 and #20–#28 were downloaded; all passed ZIP CRC, JSON parsing and SHA-256 comparison with GitHub artifact metadata. Across overlapping 24h snapshots: 366 read-record appearances, 19 duplicate-observation appearances, 12 trade-record appearances (9 DATA_GAP, 2 SL, 1 OPEN). Repeated candidates across snapshots are not unique independent trades. All keep the 7 bps one-way-per-side illustrative fee and false profitability/source-verification flags. Details: [daily artifact verification supplement](research/DEC9_1126_CAPTURE390_DAILY28_ACTIONS_AUDIT.md).
+
+
+## December 9, 2026 — 11:59:52 Manila handoff refresh
+
+Read all four required docs from main before inspecting current source/workflows. Main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Fresh Actions inventory: 1,153 total / 1,000 unique, 437 schedule / 365 PR / 198 push, 998 success / 2 failures (both non-scheduled). 368 successful main/event=schedule captures #20–#390; 367/367 intervals >15m (median 59.92m, max 164.67m); #390 was 47m45s old at cutoff, no #391 visible. No scheduled failure in the returned window.
+
+All four #390 capture ZIPs were downloaded and passed CRC, JSON and GitHub SHA-256 metadata checks. Candle validation: 2,600/1,300/650 bars, zero duplicate timestamps, gaps or invalid OHLCV; 15m aggregation exactly reconstructs every 30m and 1h bar. Daily scheduled audit #28 ZIP passed the same checks: 22 read records, zero duplicates, coverage 22/96, 22/48, 22/24; missing 74/26/2. One 15m LONG remains DATA_GAP; one 1h SHORT resolved SL at -1R gross/-1.0732R illustrative net. Fee assumption 7 bps/side; all performance flags false. Seventeen genuine scheduled daily audits #8–#28 found, no scheduled failures.
+
+Prior PR #203 head `165e100317b253f303160e3763ba3310987909f9` exact-head offline-tests passed in #48221240908; the new documentation commit needs its own CI. Next: verify that CI, inspect capture #391 and the next scheduled daily audit, continue investigating cadence and Pine parity. Preserve production main, Pages, Macro-Off/Macro-On/Lab separation and research-only limits. See [11:59 audit report](research/DEC9_1159_CAPTURE390_DAILY28_AUDIT.md).
