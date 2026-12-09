@@ -4428,3 +4428,12 @@ These are historical non-scheduled failures. No current scheduled run failed in 
 
 
 Daily-artifact batch verification (2026-12-09 11:31 Manila): all 17 actual `btc-paper-audit-*` ZIPs from genuine main/event=schedule runs #8–#13, #15, #17 and #20–#28 were downloaded; all passed ZIP CRC, JSON parsing and SHA-256 comparison with GitHub artifact metadata. Across overlapping 24h snapshots: 366 read-record appearances, 19 duplicate-observation appearances, 12 trade-record appearances (9 DATA_GAP, 2 SL, 1 OPEN). Repeated candidates across snapshots are not unique independent trades. All keep the 7 bps one-way-per-side illustrative fee and false profitability/source-verification flags. Details: [daily artifact verification supplement](research/DEC9_1126_CAPTURE390_DAILY28_ACTIONS_AUDIT.md).
+
+
+## December 9, 2026 — 11:59:52 Manila verification refresh
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Fresh ten-page Actions inventory: 1,153 reported / 1,000 unique; 437 schedule, 365 pull_request, 198 push; 998 success and 2 non-scheduled failures. There are 368 successful main/event=schedule captures #20–#390; all 367 observed intervals exceed 15m (median 59.92m, max 164.67m). Latest #390 is 47m45s old at cutoff and #391 is absent. No scheduled failure appears in the returned inventory.
+
+Downloaded and verified all four actual #390 capture ZIPs (CRC, JSON and SHA-256 against artifact metadata); raw candles contain 2,600/1,300/650 15m/30m/1h bars, no duplicates/gaps/invalid OHLCV, and exact 15m aggregation matches all 1,300 30m and 650 1h bars. Daily #28 actual ZIP also passed CRC/JSON/SHA-256. It has 22 reads, zero duplicate observations, 22 unique bars per timeframe; 24h coverage 22/96, 22/48, 22/24, missing 74/26/2. Two hypothetical candidates: one 15m LONG DATA_GAP unresolved and one 1h SHORT SL (-1R gross, -1.0732R illustrative net). 7 bps/side remains an assumption; all performance/profitability flags false. Seventeen genuine scheduled daily audits #8–#28 were found in the inventory. Exact details and hashes: [11:59 audit report](research/DEC9_1159_CAPTURE390_DAILY28_AUDIT.md).
+
+PR #203 prior exact-head offline-tests check passed (#48221240908); this documentation refresh triggers a new check. Classic Macro-Off remains EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R; Macro-On eight-factor and experimental Lab remain separate. Original Pine parity and profitability remain unverified. No production changes or trading permissions.
