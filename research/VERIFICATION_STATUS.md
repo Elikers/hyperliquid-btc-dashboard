@@ -3463,3 +3463,8 @@ Reviewed current-main `research/classic_macro_off.py`, `classic_decision.py`, `f
 PR #204 remains open and unmerged. Its current head `5cb17001245ab0ace24684ecd92f1dc6bc1fb6d9` passed the exact-head `Verify research safety` run [#48331207762](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48331207762) with event=pull_request. This audit update is being added to the same documentation-only PR; its new head requires a fresh CI result before merge.
 
 No paid feeds, secrets, live Discord trading alerts, wallet orders or automatic trading.
+
+
+## December 10, 2026 — 01:00 Manila verification update
+
+Verified all 12 pages of the Actions API (1,192 unique runs). The 15 failures are all push/pull_request; no scheduled failures. Capture #398 is schedule/main/success and its four downloaded artifacts passed CRC, JSON, size and GitHub digest checks. Its 15m/30m/1h closed-bar arrays contain 2,600/1,300/650 unique ordered bars with zero interval gaps; cross-timeframe reconstruction has zero mismatches. 392 successful scheduled captures are present (#2–#398); all 391 inter-run intervals exceed 15 minutes (median 59.87m). Daily #7–#28 includes 18 successful scheduled audits; all 18 actual JSON archives passed integrity checks. Their overlapping evidence totals 385 reads, 25 duplicate appearances, missing bars 1,234/435/54, and trade outcomes 9 DATA_GAP, 2 SL, 1 OPEN. Every report uses illustrative 7 bps per side and leaves performance sufficiency false. Current #28 remains sparse (22 observed per timeframe). Classic Macro-Off is still unverified for Pine parity; Macro-On and Lab remain separate. No profitability claim.
