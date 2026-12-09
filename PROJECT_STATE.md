@@ -1,3 +1,11 @@
+# December 9, 2026 — 21:59 Manila: capture #396 and daily archive verification
+
+Production main remains 759bf4d563b9e8b079cff65b416ad4d3a75213e1. Full current audit: [research/DEC9_2159_CAPTURE396_DAILY18_AUDIT.md](research/DEC9_2159_CAPTURE396_DAILY18_AUDIT.md).
+
+All 1,186 Actions runs inspected (461 schedule, 416 pull_request, 307 push, 2 dispatch; 1,171 success, 15 failures, all non-scheduled). 390/390 successful main/schedule captures #2–#396; all 389 intervals exceed 15m (median 59.80m, maximum 164.67m). Latest #396 four actual archives passed CRC/JSON/size/SHA-256. Eighteen genuine scheduled daily audits #7–#28 were downloaded and verified 18/18; push-triggered run-number gaps excluded. Daily snapshots show 385 read appearances, 25 duplicate appearances, 12 trade-record appearances (9 DATA_GAP, 2 SL, 1 OPEN); all performance/profitability flags false. See detailed report for coverage, per-artifact digests and limitations.
+
+---
+
 # December 9, 2026 — 18:59 Manila daily archive batch addendum
 
 Completed full download and independent integrity validation of all 18 actual scheduled daily audit archives (#7–#13, #15, #17, #20–#28). All 18 passed ZIP CRC, JSON, size and SHA-256 digest checks. Across overlapping snapshots: 385 read appearances, 25 duplicate-observation appearances, 12 trade-record appearances (9 DATA_GAP, 2 SL, 1 OPEN), and missing-bar appearances 1,234/435/54 (15m/30m/1h). All reports use illustrative 7 bps one-way-per-side costs and keep profitability flags false. Detailed per-run table in the linked audit report. These are overlapping appearances, not independent samples.
