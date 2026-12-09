@@ -1,3 +1,11 @@
+## Follow-up verification — all 18 scheduled daily archives
+
+At the same 05:59 Manila cutoff, all 18 genuine scheduled daily-audit artifacts (#7–#13, #15, #17, #20–#28) were downloaded from GitHub and independently checked. **18/18** passed ZIP CRC, one-JSON parse, exact artifact byte-size and SHA-256 digest comparison against GitHub metadata; none was expired or missing. Four intervening run numbers (#14, #16, #18, #19) were push-triggered and were not counted as scheduled.
+
+Across these overlapping 24-hour reports (not independent samples): 385 read-record appearances, 25 duplicate-observation appearances, 1,234/435/54 missing-bar appearances for 15m/30m/1h, 12 hypothetical candidates, nine DATA_GAP, one OPEN, and two resolved SL. All 18 use the 7 bps one-way-per-side illustrative cost assumption. Every report keeps originalViprasolVerified, discordEligible, automaticTrading, profitableStrategyVerified and profitabilityClaimAllowed false. Sparse observations and no-trade reports are not profitability evidence.
+
+The first two reports had no candidate; later reports contain the candidate outcomes above. The latest #28 report is detailed in the main audit section. No scheduled daily failure was found; the only failed daily-audit workflow in the complete inventory is the historical **push** smoke #44897739711. Its failing step was artifact collection. Root-cause logs could not be retrieved through the connected GitHub fetch endpoint, so no root cause is asserted.
+
 ## December 10, 2026 — 05:59 Manila audit (capture #402)
 
 Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. This is a documentation-only update on PR #204; no production source, workflow, Pages, strategy, permission, alert, or wallet changes.
