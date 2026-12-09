@@ -1,3 +1,17 @@
+# December 9, 2026 — 11:26 Manila autonomous audit
+
+Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation-only refresh on PR #203. Full report: [research/DEC9_1126_CAPTURE390_DAILY28_ACTIONS_AUDIT.md](research/DEC9_1126_CAPTURE390_DAILY28_ACTIONS_AUDIT.md).
+
+Ten-page Actions API inventory: 1,150 total; 1,000 newest unique inspected, 150 outside window. Events 437 schedule / 363 pull_request / 200 push; 998 success / 2 failures, both non-scheduled. 368 successful main/event=schedule captures (#20–#390); all 367 intervals exceed 15m (median 59.92m, P90 100.32m, P95 125.72m, max 164.67m); 183 exceed 60m. Latest #390 / 48219057339 at 03:12:07 UTC (11:12:07 Manila); #389→#390 gap 72m54s. First genuine scheduled capture #44897289838 is distinguished from November 21 push smoke #44898036259.
+
+Capture #390's four capture artifacts plus historical-only archive passed actual ZIP CRC, JSON parsing and SHA-256 checks against GitHub artifact metadata. Raw candle counts 2,600/1,300/650; ordered, unique, no interval gaps or invalid OHLCV. Daily #28 / 48195253198 is genuine main/event=schedule; its actual JSON archive passed the same integrity checks. Full findings and hashes are in the linked report.
+
+Daily #28: 22 reads, zero duplicates; 24h coverage 22/96, 22/48, 22/24; missing 74/26/2; ledger missing 69/24/1. One unresolved 15m LONG DATA_GAP (one forward bar), one resolved 1h SHORT SL (two forward bars, -1R gross, -1.0732R illustrative net), no 30m candidate. 7 bps one-way-per-side illustrative fee assumption. All performance/profitability/source-parity/Discord/automatic-trading flags false. Seventeen genuine scheduled daily audits (#8–#13, #15, #17, #20–#28) succeeded; run-number gaps are not automatically missed schedules.
+
+No scheduled failure appears in the inspected Actions window. The two failures are PR safety #46536798032 and push backtest #46147683092. Current #390 and #28 safety/test gates passed. No current-main repair was justified. Original Viprasol parity and profitability remain unverified. No production source, workflow, Pages, strategy settings or trading permissions changed.
+
+---
+
 # December 9, 2026 — 09:44 Manila autonomous audit
 
 Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation-only refresh on PR #203. Full report: [research/DEC9_0944_CAPTURE388_DAILY28_ACTIONS_AUDIT.md](research/DEC9_0944_CAPTURE388_DAILY28_ACTIONS_AUDIT.md).
