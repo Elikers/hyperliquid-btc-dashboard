@@ -1,3 +1,15 @@
+# December 9, 2026 — 18:59 Manila autonomous audit
+
+Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation-only evidence refresh on PR #203; production main and source unchanged. Full report: [research/DEC9_1859_CAPTURE394_DAILY28_AUDIT.md](research/DEC9_1859_CAPTURE394_DAILY28_AUDIT.md).
+
+Actions API: 1,177/1,177 unique runs; 459 schedule, 409 pull_request, 307 push, 2 workflow_dispatch; 1,162 success and 15 failures, all non-scheduled (7 PR, 8 push). 388 successful main/event=schedule captures #2–#394; all 387 intervals exceed 15m (median 59.75m, max 164.67m). Latest #394 was created 18:25:33 Manila; #393→#394 107.40m. Eighteen successful scheduled daily audits: #7–#13, #15, #17, #20–#28; push gaps excluded.
+
+All four actual #394 capture ZIPs and #28 daily JSON ZIP passed CRC/JSON/SHA-256 metadata checks (5/5). Raw candles 2,600/1,300/650; no duplicates, interval gaps or invalid OHLCV; independent higher-timeframe reconstruction matched all 1,299 complete 30m and 649 complete 1h groups. Daily #28: 22 reads, zero duplicates; coverage 22.92%/45.83%/91.67%, missing 74/26/2; one 15m DATA_GAP and one 1h SHORT SL after two bars. 7 bps/side fee is illustrative. No profitability or Pine parity claim.
+
+See detailed report for artifact hashes, full failure inventory, trade ledger and next steps.
+
+---
+
 # December 9, 2026 — 17:59 Manila autonomous audit
 
 Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation-only refresh on PR #203; production main and source remain unchanged. Full evidence: [research/DEC9_1759_FULL_ACTIONS_CAPTURE393_DAILY28.md](research/DEC9_1759_FULL_ACTIONS_CAPTURE393_DAILY28.md).
