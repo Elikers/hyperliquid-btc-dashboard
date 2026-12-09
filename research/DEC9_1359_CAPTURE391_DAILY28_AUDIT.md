@@ -23,7 +23,7 @@ Historical provenance remains explicit: [#44897289838](https://github.com/Eliker
 - Liquidity Lab artifact **16250915077**, 731 B, SHA-256 `03f31567dfaf55a3f5b2d945010b6d350ef14ffbf3374d15882342c4bf0d4f7e`.
 - Classic evidence artifact **16248719806**, 935 B, SHA-256 `e2bf4f17d9e96d70a0a599a5d8a38bd10b22547e03bf5572a9d79a1ce2c2458d`.
 
-Raw closed candles: 15m/30m/1h **2,600/1,300/650**, unique, strictly ordered, zero interval gaps and zero invalid OHLCV/negative volume. Historical-only candles are not prospective evidence.
+Raw closed candles: 15m/30m/1h **2,600/1,300/650**, unique, strictly ordered, zero interval gaps and zero invalid OHLCV/negative volume. Independent aggregation from 15m reconstructed **1,299 complete 30m groups** and **649 complete 1h groups**, with one partial boundary at each higher timeframe and **zero OHLCV mismatches**. Historical-only candles are not prospective evidence.
 
 Classic Macro-Off #391: 15m bull/bear **4/1**, 30m **3/2**, 1h **4/1**; no new EMA crossover. ADR14 **3,916.14 USDC**; utilization **25.9694%**. No hypothetical entry or risk ladder. Macro-On eight-factor remains separately provenance-gated; BTC-only Lab remains experimental.
 
