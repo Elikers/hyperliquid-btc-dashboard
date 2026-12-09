@@ -1,3 +1,9 @@
+# December 9, 2026 — 18:59 Manila daily archive verification addendum
+
+All 18 genuine scheduled daily artifacts (#7–#13, #15, #17, #20–#28) downloaded; 18/18 passed ZIP CRC, JSON, size and GitHub SHA-256 checks. Overlapping snapshots total 385 read appearances, 25 duplicate appearances, 12 trade appearances (9 DATA_GAP, 2 SL, 1 OPEN); missing-bar appearances 1,234/435/54. 7 bps/side illustrative fee assumption; all profitability flags false. See full per-run report. Not independent samples.
+
+---
+
 # December 9, 2026 — 18:59 Manila verification refresh
 
 Main `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; documentation-only update on PR #203. Full report: [research/DEC9_1859_CAPTURE394_DAILY28_AUDIT.md](DEC9_1859_CAPTURE394_DAILY28_AUDIT.md). All 1,177 Actions inspected; no scheduled failures; 388 successful main/schedule captures, all 387 intervals >15m. Capture #394 four actual ZIPs and daily #28 actual ZIP passed CRC, JSON and GitHub SHA-256 checks. Candle history integrity and higher-timeframe reconstruction passed. Prospective daily coverage remains incomplete; DATA_GAP and one two-bar SL only. All performance, source-parity, Discord and auto-trading flags false. Classic Macro-Off settings preserved; Macro-On eight-factor and BTC Lab remain separate. No source repair justified.
