@@ -1,3 +1,9 @@
+# December 9, 2026 — 18:59 Manila daily archive batch addendum
+
+Completed full download and independent integrity validation of all 18 actual scheduled daily audit archives (#7–#13, #15, #17, #20–#28). All 18 passed ZIP CRC, JSON, size and SHA-256 digest checks. Across overlapping snapshots: 385 read appearances, 25 duplicate-observation appearances, 12 trade-record appearances (9 DATA_GAP, 2 SL, 1 OPEN), and missing-bar appearances 1,234/435/54 (15m/30m/1h). All reports use illustrative 7 bps one-way-per-side costs and keep profitability flags false. Detailed per-run table in the linked audit report. These are overlapping appearances, not independent samples.
+
+---
+
 # December 9, 2026 — 18:59 Manila autonomous audit
 
 Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation-only evidence refresh on PR #203; production main and source unchanged. Full report: [research/DEC9_1859_CAPTURE394_DAILY28_AUDIT.md](research/DEC9_1859_CAPTURE394_DAILY28_AUDIT.md).
