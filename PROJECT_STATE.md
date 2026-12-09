@@ -1,3 +1,17 @@
+# December 9, 2026 — 09:44 Manila autonomous audit
+
+Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation-only refresh on PR #203; no production source, workflow, Pages or strategy settings changed. Full report: [research/DEC9_0944_CAPTURE388_DAILY28_ACTIONS_AUDIT.md](research/DEC9_0944_CAPTURE388_DAILY28_ACTIONS_AUDIT.md).
+
+Actions API ten-page inventory: 1,146 total; 1,000 newest unique inspected, 146 outside window. Events 435 schedule / 362 pull_request / 203 push; 998 success / 2 failures. Both failures are non-scheduled: PR safety #46536798032 (one stale-window regression test failure) and push backtest #46147683092 (Counter import NameError; current main import is fixed). No scheduled failures in the returned window. 366 successful main/event=schedule captures (#20–#388); 365 intervals, all over 15m, median 59.88m, P90 100.32m, P95 125.72m, maximum 164.67m; 181 exceed 60m. Latest #388 / 48197617095 was created 08:37:03 Manila and was 67m44s old at 09:44:47; no #389 observed. #44897289838 is first schedule capture; #44898036259 is a push smoke and excluded.
+
+Capture #388's four actual capture ZIPs plus historical-only ZIP passed CRC, JSON and SHA-256 metadata checks. Raw bars 2,600/1,300/650 (15m/30m/1h), ordered/unique, zero interval gaps or invalid OHLCV; cross-timeframe reconstruction had 1,300 complete 30m and 649 complete plus one partial 1h groups, zero mismatches. Classic Macro-Off scores 4/1, 5/0, 4/1 (bull/bear), no new crossover/candidate/ladder.
+
+All **17** actual main/event=schedule daily audit archives (#8–#28) were downloaded and integrity-checked. Across overlapping snapshots: 366 read-record appearances, 19 duplicate observations; mean unique bars 21.5/21.5/20.5 and mean missing 70.6/25.1/3.2 for 15m/30m/1h. The 12 trade-record appearances across snapshots (9 DATA_GAP, 2 SL, 1 OPEN) are not unique trade counts because windows overlap. Latest #28: 22 records, 0 duplicates; 24h coverage 22/96, 22/48, 22/24; missing 74/26/2; ledger-specific missing 69/24/1. One 15m LONG remains DATA_GAP; one 1h SHORT stopped out after two forward bars (-1R gross, -1.0732R illustrative net). Fees 7 bps per side are assumptions. All profitability/source-parity/Discord/automation flags false.
+
+Classic Macro-Off remains EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and BTC-only Lab remain separate. Original Pine parity and profitability unverified. No production repair justified; all safety boundaries preserved.
+
+---
+
 # December 9, 2026 — 08:59 Manila audit (capture #388 / daily #28)
 
 Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation-only update on PR #203 branch; no production code, workflow, Pages or strategy settings changed. Full evidence: [research/DEC9_0859_CAPTURE388_DAILY28_AUDIT.md](research/DEC9_0859_CAPTURE388_DAILY28_AUDIT.md).
