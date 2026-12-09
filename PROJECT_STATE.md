@@ -4562,3 +4562,10 @@ Capture #393 [48262710666](https://github.com/Elikers/hyperliquid-btc-dashboard/
 Daily #27 [47951893541](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47951893541) and #28 [48195253198](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48195253198) were actual scheduled successes. Both downloaded JSON archives passed CRC and SHA-256. #27: 20 reads, 1 duplicate, 20/20/19 unique bars, missing 71/26/5; two unresolved DATA_GAP candidates. #28: 22 reads, zero duplicates, 22/22/22 unique bars, missing 69/24/1; one unresolved 15m DATA_GAP and one 1h SHORT SL (-1R gross, illustrative -1.0732R net). Both use hypothetical 7 bps one-way fees; performance-sufficiency and profitability flags remain false.
 
 Macro-Off remains EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor and BTC-only Lab remain separate. No reproducible current-main code/test failure; no production changes. Original Pine parity and profitability remain unverified.
+
+
+# December 9, 2026 — 19:59 Manila full Actions and artifact audit
+
+Main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Full 12-page Actions inventory: 1,180/1,180 runs; 1,165 success, 15 failures (7 PR, 8 push; zero scheduled failures); 459 schedule, 412 pull_request, 307 push, 2 dispatch. There are 388 successful main/event=schedule captures #2–#394; all 387 adjacent intervals exceed 15m (median 59.75m, max 164.67m). Latest #393→#394 is 107m24s. Full artifact and daily audit details: [19:59 audit](research/DEC9_1959_CAPTURE394_FULL_AUDIT.md).
+
+Capture #394 actual four ZIPs passed CRC, JSON and SHA-256 checks. 2,600/1,300/650 candles have unique ordered timestamps, no interval gaps or invalid OHLCV; embedded higher-timeframe reconstruction has zero mismatches. Daily #28 actual JSON ZIP passed CRC and SHA-256; 22 records, zero duplicates, coverage 22.92%/45.83%/91.67%, one unresolved 15m DATA_GAP and one 1h SHORT SL after two bars. 7 bps/side is illustrative. No profitability inference. Production main/source/Pages and permissions unchanged; PR #203 remains unmerged. See full report for evidence and hashes.
