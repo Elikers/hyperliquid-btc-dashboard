@@ -1,3 +1,9 @@
+# December 9, 2026 — 18:59 Manila verification refresh
+
+Main `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; documentation-only update on PR #203. Full report: [research/DEC9_1859_CAPTURE394_DAILY28_AUDIT.md](DEC9_1859_CAPTURE394_DAILY28_AUDIT.md). All 1,177 Actions inspected; no scheduled failures; 388 successful main/schedule captures, all 387 intervals >15m. Capture #394 four actual ZIPs and daily #28 actual ZIP passed CRC, JSON and GitHub SHA-256 checks. Candle history integrity and higher-timeframe reconstruction passed. Prospective daily coverage remains incomplete; DATA_GAP and one two-bar SL only. All performance, source-parity, Discord and auto-trading flags false. Classic Macro-Off settings preserved; Macro-On eight-factor and BTC Lab remain separate. No source repair justified.
+
+---
+
 # December 9, 2026 — 17:59 Manila verification refresh
 
 Main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. This documentation-only refresh records complete Actions inventory and latest actual artifact checks; no production source/workflow/settings changed. Detailed evidence: [research/DEC9_1759_FULL_ACTIONS_CAPTURE393_DAILY28.md](research/DEC9_1759_FULL_ACTIONS_CAPTURE393_DAILY28.md).
