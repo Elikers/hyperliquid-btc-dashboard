@@ -1,3 +1,13 @@
+# December 9, 2026 — 22:59 Manila supplementary verification
+
+The current-main commit-scoped Actions query returned 44 scheduled runs: 36 successful `Capture BTC research candles`, 2 successful `BTC paper research daily audit`, and 6 other successful scheduled research runs. No failed or incomplete run appeared in this 44-run result. This is not the repository-wide paginated Actions inventory; the connected GitHub tool does not expose the requested generic all-pages endpoint.
+
+Both daily audit artifacts were downloaded and rechecked:
+- [#27 / 47951893541](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/47951893541): artifact `btc-paper-audit-47951893541`, 3,237 bytes, ZIP CRC passed, JSON parsed, SHA-256 matched GitHub digest `3d0745525b8a191250fb5bd0fe7b0f8afafb66bb37f4c6b1d4b26048ca21a8d0`. 20 read records, 1 duplicate, unique bars 20/20/19; missing replay bars 71/26/5 (15m/30m/1h). Two unresolved LONG candidates (15m and 30m), both DATA_GAP after 1 and 2 forward bars; no closed trades. Coverage 20/96, 20/48, 19/24. Fee assumption 7 bps one-way per side; performanceSufficient false.
+- [#28 / 48195253198](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48195253198): artifact `btc-paper-audit-48195253198`, 3,350 bytes, ZIP CRC passed, JSON parsed, SHA-256 matched GitHub digest `c1480afa51f6f5b5c7180dce6a3f96ba6c8f0b2895ae644290cb0789236cc59f`. 22 read records, 0 duplicates, unique bars 22/22/22; missing replay bars 69/24/1 (15m/30m/1h). One unresolved 15m LONG DATA_GAP after 1 forward bar; one 1h SHORT SL after 2 forward bars (-1R gross, -1.0732236R illustrative net); no 30m candidate. Coverage 22/96, 22/48, 22/24. Fee assumption 7 bps one-way per side; performanceSufficient false.
+
+Both are genuine schedule events on main SHA `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Push smoke #44898036259 remains excluded; first scheduled capture #44897289838 remains the provenance anchor.
+
 # December 9, 2026 — 22:59 Manila verification update
 
 Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1` (unchanged). This update records a fresh connected-GitHub audit. It does not claim a repository-wide Actions inventory: the available GitHub connector exposes up to 100 runs per commit/event, and the current-main scheduled query returned 44 runs, including 36 successful `Capture BTC research candles` runs and 2 `BTC paper research daily audit` runs. The requested all-pages repository Actions endpoint was not exposed by the connector in this run.
