@@ -4277,3 +4277,6 @@ The three failures in the newest 1,000-run inventory were inspected at job-log l
 - Push #44963599180, historical backtest: tests passed and the first replay completed, but the following CLI received a literal trailing backslash and rejected it. Current main `.github/workflows/btc-backtest-forward.yml` has the corrected multiline command; capture #386's current-main test gate passed.
 
 These are historical non-scheduled failures. No current scheduled run failed in the inspected window. No speculative code change was needed.
+
+
+Daily-artifact batch verification (2026-12-09 11:31 Manila): all 17 actual `btc-paper-audit-*` ZIPs from genuine main/event=schedule runs #8–#13, #15, #17 and #20–#28 were downloaded; all passed ZIP CRC, JSON parsing and SHA-256 comparison with GitHub artifact metadata. Across overlapping 24h snapshots: 366 read-record appearances, 19 duplicate-observation appearances, 12 trade-record appearances (9 DATA_GAP, 2 SL, 1 OPEN). Repeated candidates across snapshots are not unique independent trades. All keep the 7 bps one-way-per-side illustrative fee and false profitability/source-verification flags. Details: [daily artifact verification supplement](research/DEC9_1126_CAPTURE390_DAILY28_ACTIONS_AUDIT.md).
