@@ -43,3 +43,33 @@ Preserved Classic Macro-Off EMA9/21, seven factors with 5/7 threshold, ADR14, AT
 PR #203 remains open/unmerged, head `366c424995ecae5be9597e715d4c8c67db3f64c0`, base main `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Exact-head research-safety CI [#48276965204](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48276965204) passed. This refresh is documentation-only on that branch; production main is untouched.
 
 Next: inspect capture #395 and its real artifacts; inspect daily #29 when its schedule runs; investigate dependable 15-minute collection; continue original Classic Macro-Off Pine parity. Do not infer profitability from two bars or zero trades. Research-only remains mandatory.
+
+## Full 18-archive daily batch verification (completed 18:59 Manila)
+
+Downloaded all 18 actual successful scheduled `btc-paper-audit-*` ZIP archives for runs #7–#13, #15, #17, #20–#28. Each passed ZIP CRC, JSON parsing, archive-size check and locally computed SHA-256 comparison against the GitHub artifact digest. Run-number gaps #14/#16/#18/#19 are push-triggered and excluded.
+
+Across overlapping rolling 24h reports (appearances, not unique samples): **385 read-record appearances**, **25 duplicate-observation appearances**, **12 trade-record appearances** = 9 DATA_GAP, 2 SL, 1 OPEN. Missing-bar appearances sum to 1,234 (15m), 435 (30m), 54 (1h). Every archive carries the illustrative 7 bps one-way-per-side fee assumption; all 18 report `profitableStrategyVerified=false` and `profitabilityClaimAllowed=false`. Rolling windows overlap, so these aggregates are not unique trades or independent statistical observations.
+
+Individual archive summary:
+
+| Daily run | Read records | Duplicate observations | Missing 15m/30m/1h | Trade outcomes |
+|---:|---:|---:|---:|---|
+| 7 | 19 | 6 | 33/9/0 | none |
+| 8 | 29 | 7 | 66/20/0 | none |
+| 9 | 22 | 0 | 70/24/2 | 1 DATA_GAP |
+| 10 | 23 | 0 | 71/24/1 | 2 DATA_GAP |
+| 11 | 23 | 1 | 71/24/2 | 2 DATA_GAP, 1 OPEN |
+| 12 | 23 | 0 | 70/24/1 | none |
+| 13 | 23 | 0 | 70/24/1 | 1 SL |
+| 15 | 27 | 3 | 67/21/0 | none |
+| 17 | 27 | 3 | 66/20/0 | none |
+| 20 | 21 | 0 | 74/27/3 | 1 DATA_GAP |
+| 21 | 12 | 0 | 79/34/12 | none |
+| 22 | 11 | 0 | 75/33/11 | none |
+| 23 | 11 | 0 | 76/33/11 | none |
+| 24 | 21 | 0 | 72/26/3 | none |
+| 25 | 25 | 2 | 67/21/1 | none |
+| 26 | 26 | 2 | 67/21/0 | none |
+| 27 | 20 | 1 | 71/26/5 | 2 DATA_GAP |
+| 28 | 22 | 0 | 69/24/1 | 1 DATA_GAP, 1 SL |
+
