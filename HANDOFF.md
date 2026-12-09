@@ -4415,3 +4415,12 @@ Macro-Off remains EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5 and 1R/2R/3R.
 # December 9, 2026 — 19:59 Manila handoff
 
 Fresh full Actions inventory: 1,180 unique runs; 15 failures, all PR/push; zero scheduled failures. 388 successful main/event=schedule captures #2–#394; every adjacent interval exceeds 15 minutes; #393→#394 107m24s. Capture #394 four ZIPs and daily #28 JSON ZIP independently CRC/JSON/SHA-256 verified. Daily #28: 22 reads, zero duplicates, 15m/30m/1h coverage 22.92%/45.83%/91.67%; 15m LONG DATA_GAP (one forward bar), 1h SHORT SL (two bars, -1R gross, -1.0732R illustrative net); 7 bps/side assumption. No performance inference. PR #203 exact head has successful offline-tests CI and remains unmerged. Full detail: [audit](research/DEC9_1959_CAPTURE394_FULL_AUDIT.md). Next: verify #395 and daily #29 when present, investigate dependable 15m collector, continue Pine parity. No production or trading permissions changed.
+
+
+# December 9, 2026 — 20:59 Manila handoff
+
+Current production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Latest scheduled capture #395 passed all 16 job steps and its four actual ZIP archives passed CRC/JSON/SHA-256 checks. Capture cadence is still not 15-minute: 389 successful scheduled captures (#2–#395), 388/388 intervals above 15 minutes, median 59.78 minutes, maximum 164.67 minutes. No #396 was present at the 20:59 Manila cutoff.
+
+All 18 actual scheduled daily-audit archives (#7–#13, #15, #17, #20–#28) now verified 18/18. Latest #28 has 22 records, zero duplicates, missing bars 69/24/1 and coverage 22.92%/45.83%/91.67%. Its one 15m LONG is unresolved DATA_GAP; one 1h SHORT resolved SL after two forward bars (-1R gross, illustrative -1.0732R net). Fee assumption is 7 bps one-way per side, not measured. Rolling-window totals are appearances, not independent observations. All profitability and performance-sufficiency flags remain false.
+
+See `research/DEC9_2059_CAPTURE395_DAILY18_AUDIT.md`. Continue by inspecting capture #396 and daily #29 after schedule, investigating reliable 15-minute collection, and pursuing independent Pine parity for VWAP/session, HTF RSI merge, DMI/ADX, ATR warmup and risk ladder. Preserve separate Macro-On eight-factor and experimental Lab. Research-only: no paid feeds, secrets, Discord trading alerts, wallet orders or automatic trading.
