@@ -42,3 +42,10 @@ No deterministic current-main source/test defect was established; no production 
 ## CI and follow-up
 
 PR #203 exact head `be13d3653470a6ba9cffe6ab8e2e3d844e422624` passed [Verify research safety #48249091262](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48249091262). PR remains open/unmerged. Next: inspect capture #393 and daily #29 when present; continue independent original Pine parity and investigate a dependable 15-minute collector. Original Viprasol parity and profitability remain unverified.
+
+
+## Full 18-archive daily batch verification (15:59 follow-through)
+
+Retrieved the artifact metadata and downloaded the actual `btc-paper-audit-*` ZIP for every one of the 18 successful scheduled daily runs (#7–#13, #15, #17, #20–#28; push-triggered #14/#16/#18/#19 excluded). All 18 archives passed ZIP CRC, JSON parsing and locally computed SHA-256 comparison against the respective GitHub artifact digest. All 18 JSONs use 7.0 bps one-way-per-side illustrative costs; all 18 set originalViprasolVerified, discordEligible, automaticTrading and profitableStrategyVerified false, and all timeframe performanceSufficient flags false.
+
+Across these overlapping 24-hour snapshots: 385 read-record appearances, 25 duplicate-observation appearances, and 12 hypothetical trade-record appearances (not 12 independent trades). Rolling missing-bar appearances sum to 1,234 (15m), 435 (30m), and 53 (1h); these are repeated overlapping-window counts, not unique missing bars. The trade records include DATA_GAP unresolved cases, two SL outcomes and one OPEN case across the snapshots. The latest #28 details are stated above. The 18 archives are retained as separate snapshots; do not aggregate them into an independent performance sample.
