@@ -4474,3 +4474,12 @@ Daily #28 schedule-health record: 22 observed scheduled runs and successes, zero
 
 Inspected current `.github/workflows/btc-forward-capture.yml`, `.github/workflows/btc-paper-audit.yml`, `research/classic_macro_off.py`, `research/classic_decision.py`, ADR14 and Pine parity modules. Capture cron remains best-effort `7,12,22,27,37,42,52,57 * * * *` UTC. Macro-Off remains EMA9/21, 7 factors, 5/7 threshold, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On remains separate eight-factor with NQ1! provenance gate; BTC-only Lab remains experimental. No deterministic current-main source/test defect established; capture #391's compile and full research test gate passed. No production code, scheduler, Pages chart, strategy settings, credentials, Discord or trading permissions changed. No paid feeds, secrets, live alerts, wallet orders or automatic trading.
 
+
+
+## December 9, 2026 — 13:04 Manila daily artifact batch supplement
+
+Extended the daily paper-audit integrity check from latest #28 to **all 17 genuine scheduled daily runs** in the 1,000-run inventory: #8–#13, #15, #17 and #20–#28. Runs #14, #16, #18 and #19 in the run-number sequence are push-triggered and excluded. Downloaded each actual `btc-paper-audit-*` ZIP, verified ZIP CRC and JSON parsing, and compared SHA-256 to the corresponding GitHub artifact digest: **17/17 passed**. All 17 used the same illustrative **7 bps one-way per side** cost assumption.
+
+Across overlapping rolling snapshots there are **366 read-record appearances**, **19 duplicate-observation appearances**, and **12 trade-record appearances**: 9 DATA_GAP, 2 SL and 1 OPEN. These are repeated snapshots, not independent bars/trades. Timeframe-aggregated rolling appearances: 15m **365 observed / 1,201 missing / 6 candidates (0 resolved, 6 unresolved)**; 30m **365 / 426 / 2 (0 resolved, 2 unresolved)**; 1h **349 / 54 / 4 (2 resolved, 2 unresolved)**. Latest #28 specifics remain as above: 22 read records, 0 duplicates, missing 74/26/2, one unresolved 15m LONG DATA_GAP and one resolved 1h SHORT SL (-1R gross, illustrative net -1.0732R). Rolling sums must not be treated as independent sample size or strategy performance.
+
+Correctly verified historical references: first scheduled capture [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) is `event=schedule`; November 21 daily smoke [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) is `event=push`.
