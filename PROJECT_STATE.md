@@ -10,7 +10,7 @@ There are **18 successful genuine scheduled daily audits**, #7–#13, #15, #17, 
 
 Current-main source review: capture cron remains `7,12,22,27,37,42,52,57 * * * *` UTC; daily cron `28 23 * * *` UTC. Classic Macro-Off remains EMA9/21, 7 factors, 5/7 threshold, ADR14, ATR14×1.5, 1R/2R/3R. Latest #400 ADR14 3,916.14 USDC, utilization 107.9889%; no new crossover, ADR_EXHAUSTED blocks all candidates. Macro-On eight-factor/NQ1! and experimental Lab remain separate. Pine parity and profitability remain unverified.
 
-PR #204 remains open/unmerged; current head `0bc33607fb6263594ff68b71a029a3a968a3deb0`, exact-head combined status has no reported status checks. The previously reported #a9ac head is not the current PR head. No production code, Pages, schedule, settings or permissions changed. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
+PR #204 remains open/unmerged. This audit adds documentation-only commits to its branch; no exact-head CI result was available at the audit cutoff, so a fresh check is required before merge. No production code, Pages, schedule, settings or permissions changed. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
 
 ---
 
