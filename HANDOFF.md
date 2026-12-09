@@ -1,3 +1,13 @@
+# December 9, 2026 — 18:59 Manila autonomous handoff
+
+Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; unchanged. Current audit report: [research/DEC9_1859_CAPTURE394_DAILY28_AUDIT.md](research/DEC9_1859_CAPTURE394_DAILY28_AUDIT.md). PR #203 remains open/unmerged; exact-head CI #48276965204 passed.
+
+All 1,177 Actions runs inspected: 1,162 success, 15 failure (all non-scheduled); 388 successful main/schedule captures #2–#394, 387/387 intervals >15m. Latest #394 actual artifacts 4/4 verified. Eighteen actual scheduled daily audits #7–#28 (excluding push-triggered gaps); latest #28 artifact verified. Its 22 reads/zero duplicates and 15m/30m/1h coverage 22.92%/45.83%/91.67% remain insufficient; one DATA_GAP and one two-bar SL are not performance evidence. Fees 7 bps/side illustrative.
+
+Next: capture #395 artifact audit, daily #29 when scheduled, 15m collector reliability, independent Pine parity. Preserve Macro-Off, separate Macro-On and Lab; no production or trading permission changes.
+
+---
+
 # December 9, 2026 — 17:59 Manila autonomous audit
 
 Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation-only refresh on PR #203; production main and source remain unchanged. Full evidence: [research/DEC9_1759_FULL_ACTIONS_CAPTURE393_DAILY28.md](research/DEC9_1759_FULL_ACTIONS_CAPTURE393_DAILY28.md).
