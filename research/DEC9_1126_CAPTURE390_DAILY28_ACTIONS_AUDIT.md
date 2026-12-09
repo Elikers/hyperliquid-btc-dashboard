@@ -60,3 +60,10 @@ Current #390 capture's full compile/unit-test gate passed, and #28 daily audit's
 Classic Macro-Off remains EMA9/21, 7 factors, 5/7 threshold, ADR14, ATR14×1.5, 1R/2R/3R. Independent parity tasks remain VWAP/session anchoring, higher-timeframe RSI/security merge, DMI/ADX initialization, ATR14 warmup and exact ladder validation against independently authenticated Pine reference outputs. Macro-On eight-factor and experimental BTC-only Lab remain separate.
 
 No paid feeds, secrets, live Discord alerts, wallet orders, automatic trading, Pages changes or source-setting changes. Research-only boundaries preserved.
+
+
+## All 17 scheduled daily-audit archive integrity checks (completed 11:26–11:31 Manila)
+
+Expanded the artifact review beyond the latest daily JSON. Retrieved the actual `btc-paper-audit-*` ZIP for each of the 17 genuine main/event=schedule daily runs in the inspected window (#8–#13, #15, #17, #20–#28). All **17/17** downloaded archives passed ZIP CRC, JSON parsing and computed ZIP SHA-256 equality with the GitHub artifact metadata digest.
+
+Across the 17 rolling 24-hour snapshots (overlapping windows; appearances are not independent observations): **366 read-record appearances**, **19 duplicate-observation appearances**, and **12 trade-record appearances**. Trade outcome appearances: **9 DATA_GAP, 2 SL, 1 OPEN**. The same hypothetical candidate can recur in multiple snapshots, so these are not 12 unique trades. Every daily JSON uses the **7 bps one-way-per-side illustrative fee** hypothesis and keeps original Viprasol verification, profitable-strategy verification and profitability-claim permission false. Three capture-related ZIPs are not included in these daily-audit aggregate counts.
