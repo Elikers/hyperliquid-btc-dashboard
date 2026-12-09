@@ -1,3 +1,9 @@
+# December 9, 2026 — 18:59 Manila archive completion
+
+All 18 successful scheduled daily JSON archives (#7–#13, #15, #17, #20–#28) are now downloaded and integrity-checked against GitHub digests; 18/18 CRC, JSON and SHA-256 passed. Rolling-report totals: 385 read appearances, 25 duplicate appearances, 12 trade appearances (9 DATA_GAP, 2 SL, 1 OPEN); missing-bar appearances 1,234/435/54 for 15m/30m/1h. These are overlapping 24h snapshots, not independent samples. See [research/DEC9_1859_CAPTURE394_DAILY28_AUDIT.md](research/DEC9_1859_CAPTURE394_DAILY28_AUDIT.md) for per-run data. All profitability flags false.
+
+---
+
 # December 9, 2026 — 18:59 Manila autonomous handoff
 
 Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; unchanged. Current audit report: [research/DEC9_1859_CAPTURE394_DAILY28_AUDIT.md](research/DEC9_1859_CAPTURE394_DAILY28_AUDIT.md). PR #203 remains open/unmerged; exact-head CI #48276965204 passed.
