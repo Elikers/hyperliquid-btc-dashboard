@@ -4,9 +4,7 @@ Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation-only 
 
 # December 9, 2026 — 13:59 Manila autonomous audit
 
-Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation-only refresh on PR #203. Full evidence: [research/DEC9_1359_CAPTURE391_DAILY28_AUDIT.md](research/DEC9_1359_CAPTURE391_DAILY28_AUDIT.md).
-
-Ten-page Actions inventory: 1,160 total; 1,000 newest unique inspected; 160 older outside window. Events 438 schedule / 369 pull_request / 193 push; outcomes 998 success / 2 non-scheduled failures. 369 successful main/event=schedule capture runs through #391; all 368 intervals exceeded 15 minutes. Latest interval #390→#391 was 102m36s. Daily #28 remains latest scheduled daily audit. Its JSON has 22 reads, zero duplicate observations, missing bars 74/26/2 by timeframe, one unresolved 15m DATA_GAP candidate and one 1h SHORT SL (-1R gross, -1.0732R illustrative net). No profitability evidence.
+Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation-only refresh on PR #203. Ten-page Actions inventory: 1,160 total; 1,000 newest unique inspected; 160 older outside window. Events 438 schedule / 369 pull_request / 193 push; outcomes 998 success / 2 non-scheduled failures. 369 successful main/event=schedule capture runs through #391; all 368 intervals exceeded 15 minutes. Latest interval #390→#391 was 102m36s. Daily #28 remains latest scheduled daily audit. Its JSON has 22 reads, zero duplicate observations, missing bars 74/26/2 by timeframe, one unresolved 15m DATA_GAP candidate and one 1h SHORT SL (-1R gross, -1.0732R illustrative net). No profitability evidence.
 
 # December 9, 2026 — 11:26 Manila autonomous audit
 
