@@ -1,3 +1,15 @@
+# December 9, 2026 — 08:59 Manila audit (capture #388 / daily #28)
+
+Main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Full audit report: [DEC9_0859_CAPTURE388_DAILY28_AUDIT.md](DEC9_0859_CAPTURE388_DAILY28_AUDIT.md). Ten-page Actions inventory: 1,143 total, 1,000 inspected, 143 outside window; 436 schedule, 359 PR, 205 push; 998 success, 2 failures (both non-scheduled). 366 successful main/event=schedule captures; 365 intervals, all >15m, median 59.90m, max 164.67m. Capture #388 is genuine scheduled success; all 16 steps passed.
+
+Capture #388's four capture ZIPs and historical-only ZIP passed CRC, JSON and SHA-256 metadata checks. 15m/30m/1h candle counts 2,600/1,300/650; ordered, unique, no gaps/invalid OHLCV; 1,300 complete 30m and 649 complete + one partial 1h reconstructions, zero mismatches.
+
+Daily #28 is genuine schedule success. Actual JSON ZIP CRC/JSON/SHA-256 passed. 22 read records, 0 duplicates; unique 24h bars 22/22/22; missing 74/26/2; coverage 22.92%/45.83%/91.67%; ledger missing 69/24/1. Two hypothetical trades: one open 15m LONG DATA_GAP (1 forward bar), one closed 1h SHORT SL (-1R gross, -1.0732R illustrative net). 7 bps one-way fee assumption. All performance/profitability/source-parity/Discord/automation flags false.
+
+No production repair was justified. Classic Macro-Off remains EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R; Macro-On 8-factor and BTC-only Lab remain separate. Original Pine parity and profitability remain unverified. No paid feeds, secrets, live alerts, wallet orders or automatic trading.
+
+---
+
 # December 9, 2026 — 05:50 Manila autonomous audit (capture #385 / daily #27)
 
 Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Current cutoff: 2026-12-09 05:50:12 Manila (2026-12-08 21:50:12 UTC). This update is documentation-only on PR #203; production source, workflow schedules, Pages and strategy settings are unchanged.
