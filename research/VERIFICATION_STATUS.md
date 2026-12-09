@@ -1,3 +1,12 @@
+# December 9, 2026 — 11:26 Manila verification refresh
+
+Main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Full evidence: [DEC9_1126_CAPTURE390_DAILY28_ACTIONS_AUDIT.md](DEC9_1126_CAPTURE390_DAILY28_ACTIONS_AUDIT.md). All ten Actions API pages fetched: 1,150 total; 1,000 newest unique inspected; 150 outside window; 437 schedule / 363 PR / 200 push; 998 success / 2 non-scheduled failures. 368 successful main/event=schedule captures; all 367 intervals >15m (median 59.92m, max 164.67m).
+
+Capture #390 actual four capture archives and historical-only archive passed ZIP CRC, JSON and SHA-256 metadata checks. Candle counts 2,600/1,300/650, ordered/unique, no gaps or invalid OHLCV. Daily #28 actual `btc-paper-audit-48195253198` archive passed integrity checks: 22 read records, zero duplicates; 24h coverage 22/96, 22/48, 22/24; missing 74/26/2; one unresolved 15m LONG DATA_GAP and one 1h SHORT SL (-1R gross, -1.0732R illustrative net). 7 bps one-way-per-side fee hypothesis. All sufficiency/profitability/source-parity flags false. Seventeen genuine scheduled daily audits in inspected window succeeded.
+
+See [full audit](DEC9_1126_CAPTURE390_DAILY28_ACTIONS_AUDIT.md) for artifact hashes, schedule gaps, failure triage and source review. First scheduled capture #44897289838 and push smoke #44898036259 remain distinctly classified. Original Viprasol Pine parity remains unverified; Macro-On eight-factor and experimental Lab remain separate. No production changes or trading permissions.
+---
+
 # December 9, 2026 — 09:44 Manila verification refresh
 
 Main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Full evidence: [DEC9_0944_CAPTURE388_DAILY28_ACTIONS_AUDIT.md](DEC9_0944_CAPTURE388_DAILY28_ACTIONS_AUDIT.md). Ten-page Actions inventory: 1,146 total; 1,000 inspected; 146 outside window; 435 schedule / 362 PR / 203 push; 998 success / 2 non-scheduled failures. 366 successful main/event=schedule captures; all 365 intervals >15m (median 59.88m, max 164.67m). Capture #388 archive integrity passed; 2,600/1,300/650 raw bars, no duplicates, gaps or invalid OHLCV.
