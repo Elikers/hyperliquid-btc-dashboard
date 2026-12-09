@@ -4233,3 +4233,12 @@ The three failures in the newest 1,000-run inventory were inspected at job-log l
 - Push #44963599180, historical backtest: tests passed and the first replay completed, but the following CLI received a literal trailing backslash and rejected it. Current main `.github/workflows/btc-backtest-forward.yml` has the corrected multiline command; capture #386's current-main test gate passed.
 
 These are historical non-scheduled failures. No current scheduled run failed in the inspected window. No speculative code change was needed.
+
+
+## December 9, 2026 — 11:59:52 Manila refresh
+
+Fresh 10-page Actions API inventory: 1,153 total, 1,000 unique; 437 schedule / 365 pull_request / 198 push; 998 success / 2 failures, both non-scheduled. No scheduled failure in the returned window. 368 successful main/event=schedule captures #20–#390; all 367 consecutive intervals >15m (median 59.92m, max 164.67m). Latest #390 was 47m45s old at cutoff; #391 not present. The first actual scheduled capture remains #44897289838; #44898036259 is a push smoke, excluded from schedule evidence.
+
+Actual #390 capture archives (four) passed ZIP CRC, JSON and SHA-256 metadata checks. Candle counts 2,600/1,300/650; no duplicates, gaps or invalid OHLCV; independent 15m aggregation reconstructed all 30m/1h bars with zero mismatches. Actual daily #28 archive passed the same checks: 22 reads, zero duplicate observations, coverage 22/96, 22/48, 22/24, missing 74/26/2. Two hypothetical candidates: 15m LONG DATA_GAP unresolved; 1h SHORT SL at -1R gross/-1.0732R illustrative net. 7 bps per-side fee is illustrative; all performance/profitability flags false. Seventeen genuine scheduled daily audits #8–#28 found; no scheduled daily failure in the returned window.
+
+Prior PR #203 head exact-head offline-tests passed in #48221240908. New documentation head requires fresh CI. Full artifact IDs, SHA-256 and limitations: [11:59 audit report](DEC9_1159_CAPTURE390_DAILY28_AUDIT.md). Original Pine parity and profitability remain unverified.
