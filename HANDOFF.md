@@ -1,3 +1,15 @@
+# December 9, 2026 — 17:59 Manila autonomous audit
+
+Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation-only refresh on PR #203; production main and source remain unchanged. Full evidence: [research/DEC9_1759_FULL_ACTIONS_CAPTURE393_DAILY28.md](research/DEC9_1759_FULL_ACTIONS_CAPTURE393_DAILY28.md).
+
+Complete Actions inventory: 1,175/1,175; 458 schedule, 408 pull_request, 307 push, 2 workflow_dispatch; 1,160 success, 15 failures, all non-scheduled. Capture #393 is the latest genuine schedule, and 386/386 observed consecutive capture intervals exceed 15m. The 18 scheduled daily audits are #7–#13, #15, #17 and #20–#28. #44898036259 remains a push smoke; #44897289838 remains first scheduled capture.
+
+#393 four actual ZIPs and #27/#28 daily JSON ZIPs independently passed CRC, JSON and GitHub SHA-256 checks. Daily coverage remains 20.83–22.92% on 15m and 41.67–45.83% on 30m for #27/#28; no continuous coverage. The 7 bps/side fee is illustrative. No profitability or Pine-parity claim.
+
+See detailed report for hashes, full findings and next work.
+
+---
+
 # December 9, 2026 — 15:59 Manila autonomous audit
 
 Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation-only refresh on PR #203; production main unchanged. Full evidence: [research/DEC9_1559_CAPTURE392_DAILY28_AUDIT.md](research/DEC9_1559_CAPTURE392_DAILY28_AUDIT.md).
