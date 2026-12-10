@@ -19,7 +19,7 @@ Downloaded all four actual capture ZIPs and checked CRC, JSON parsing, exact byt
 - Liquidity Lab artifact **16464788118**, **735 B**, SHA-256 `25d788ee48874fa3df2e01dc454206bd7dbf8ee14ce29e321935fe6a39a44b1b`.
 - Compact forward evidence artifact **16465985536**, **956 B**, SHA-256 `2fe2d470084242d2dcfcbf72617008adee1ac9ebfd9fe1b8772ea28baf100335`.
 
-Raw closed candles: 15m/30m/1h **2,600/1,300/650**; each timeframe has unique ordered timestamps, zero interval gaps and zero invalid OHLCV/negative volume. The timestamp origins differ between timeframe series, so no independent cross-timeframe reconstruction claim is made in this checkpoint. Historical-only recovery is explicitly excluded from forward observations.
+Raw closed candles: 15m/30m/1h **2,600/1,300/650**; each timeframe has unique ordered timestamps, zero interval gaps and zero invalid OHLCV/negative volume. Cross-timeframe reconstruction was independently aligned by candle-open timestamps: 1,299 complete 30m groups and 649 complete 1h groups, with two partial boundary groups per timeframe and zero OHLCV mismatches. Partial boundaries reflect the finite capture window, not internal gaps. Historical-only recovery is explicitly excluded from forward observations.
 
 Classic Macro-Off #418: 15m bull/bear **0/7**, 30m **1/5**, 1h **0/6**; no new EMA9/21 crossover on any timeframe. ADR14 **3,982.50 USDC**; utilization 15m **88.26%**, 30m/1h **81.73%**. No hypothetical direction or risk ladder. The baseline remains EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R. Original Pine parity remains unverified; Macro-On eight-factor and BTC-only Lab remain separate.
 
