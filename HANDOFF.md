@@ -1,3 +1,8 @@
+
+
+# December 10, 2026 — 21:59 Manila audit checkpoint
+
+See [`research/DEC10_2159_CAPTURE411_DAILY29_AUDIT.md`](research/DEC10_2159_CAPTURE411_DAILY29_AUDIT.md) for the complete evidence. Main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; this is documentation-only on PR #204. All 1,243 Actions runs were fetched across 13 pages: 481 schedule, 453 pull_request, 307 push, 2 dispatch; 1,227 success, 15 failure and 1 in progress. All 15 failures are non-scheduled. There are 405 successful main/schedule captures (#2–#411), and all 404 consecutive intervals exceed 15 minutes (median 60.13m; maximum 164.67m). Capture #411 and its four actual ZIPs passed CRC, JSON, size and SHA-256 checks; raw candle reconstruction passed. Actual scheduled daily JSONs #27–#29 were downloaded and verified; #27 has two DATA_GAP candidates, #28 has one DATA_GAP and one hypothetical -1R stop-loss (-1.0732R after illustrative costs), #29 has zero candidates. Fee assumption 7 bps per side; all profitability flags false. Classic Macro-Off remains 7-factor/5-of-7, EMA9/21, ADR14, ATR14×1.5, 1R/2R/3R; Macro-On and Lab remain separate. No production source defect was established; no production source/workflow/Pages/settings changed. Original Pine parity and profitability remain unverified.
 # December 10, 2026 — 19:59 Manila autonomous audit
 
 Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Cutoff: 2026-12-10 19:59:51 Manila (11:59:51 UTC). This is a documentation-only checkpoint on existing PR #204. Main, Pages, production workflows and strategy settings remain unchanged.
