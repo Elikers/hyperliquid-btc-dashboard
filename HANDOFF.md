@@ -1,3 +1,15 @@
+# December 10, 2026 — 16:59 Manila handoff
+
+Production main is `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Fresh capture #409 [48508199954](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48508199954) is a genuine successful main/event=schedule run at 16:48:51 Manila; all job steps passed. Four actual archives were downloaded and verified (CRC, JSON, exact size, SHA-256). See [capture #409 audit](research/DEC10_1659_CAPTURE409_DAILY29_AUDIT.md).
+
+Actions inventory: 1,234/1,234 unique; 478 schedule, 447 pull_request, 307 push, 2 dispatch; 1,219 success, 15 failures, all non-scheduled. 403 successful scheduled captures #2–#409; 402/402 intervals >15m, median 60.10m, max 164.67m. Latest #408→#409 141m. 15m target unmet. First genuine scheduled capture #44897289838; #44898036259 is push smoke only.
+
+Daily #29 remains latest: genuine scheduled success, actual JSON verified; 17 read records, 0 duplicates, missing ledger 77/30/7, 24h coverage 17.71%/35.42%/66.67%, zero candidates/trades, illustrative 7 bps/side, all performance flags false. Verify #30 only after real scheduled run.
+
+Classic Macro-Off remains EMA9/21, seven factors/5-of-7, ADR14, ATR14×1.5, 1R/2R/3R. Latest #409 no crossover; no candidate. Macro-On 8-factor/NQ1! provenance gate and experimental BTC Lab remain distinct. Production source, Pages, settings and permissions unchanged. No paid feeds, secrets, live Discord, wallet orders or automation. Continue Pine parity and a reliable no-cost 15m collector; never claim profitability.
+
+---
+
 # December 10, 2026 — 15:59 Manila handoff
 
 Start from production main `759bf4d563b9e8b079cff65b416ad4d3a75213e1` and open documentation PR #204. Latest PR head before this checkpoint was `af0df9e54295a589661a146fb2eb8e715f2d025f`; exact-head research-safety CI [#48492355416](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48492355416) passed. This checkpoint is committed to the same PR branch, not main.
