@@ -1,3 +1,21 @@
+# December 10, 2026 — 16:59 Manila verification refresh
+
+Capture #409 [48508199954](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48508199954), main/event=schedule, successful. Four actual ZIPs passed CRC, JSON, exact size and SHA-256 against artifact metadata:
+- Raw candles artifact 16385242286, 154,296 B, `821c5ee365d00d21441169ecc776437bd9fb5b6350e40543e5a937bc43054d7c`.
+- Historical-only 16384442427, 4,820 B, `75369dd62d14b77450677d533d63ee861d820b9331f176fcbd2d670a61748078`.
+- Liquidity Lab 16384933505, 735 B, `76806e213fef0503f70928f918cf2e8eebadb4f74a8936ec6ac8f6a01171aa80`.
+- Classic evidence 16385408289, 958 B, `d4dc80b4726c03ce7c148523de5b62aa096494f896318d82782b9bf09113b09a`.
+
+Raw 15m/30m/1h: 2,600/1,300/650 ordered unique closed bars, zero interval gaps, invalid OHLCV or negative volume. Cross-timeframe 30m/1h: 1,299/649 complete groups, one partial boundary each, zero mismatches. Historical archive marks historicalOnly=true and recoveredCandlesAreForwardObservations=false.
+
+Macro-Off #409: bull/bear 0/7, 0/7, 0/5; no raw crossover or candidate. ADR14 3,982.50 USDC; utilization 62.9253%/59.4601%/51.5003%. 1h also session-blocked. No risk ladder; original Viprasol parity false.
+
+Daily #29 [48440157938](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48440157938): actual 2,801 B ZIP passed CRC/JSON; SHA-256 `29f860b73dc98a538117e16b64ed441d647f9727ceb2ab1d4925df4a581b0924`. JSON 17 read records, 0 duplicate observations; ledger missing 77/30/7; 24h unique 17/17/16, unobserved 79/31/8; candidates/open/closed/resolved 0/0/0/0; illustrative 7 bps/side. Performance/profitability/authorization flags false.
+
+Actions total 1,234: 478 schedule, 447 PR, 307 push, 2 dispatch; 1,219 success, 15 non-scheduled failures. 403 scheduled captures #2–#409; all 402 intervals exceed 15m (median 60.10m, max 164.67m); latest gap 141m. Daily scheduled successes 19 (#7–#13, #15, #17, #20–#29). #44898036259 is push smoke, not schedule; #44897289838 is first scheduled capture. Zero trades/incomplete coverage do not prove profitability. See full checkpoint report. No production source or permission changes.
+
+---
+
 # December 10, 2026 — 15:59 Manila verification refresh
 
 Latest capture #408 [48487547131](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48487547131) is successful main/event=schedule. Downloaded ZIP integrity: raw 154,203 B, SHA-256 `f0ff48d15bd69bf19e2fdd503c00a095df8881bb4a703c8bf4679532488a7a64`; historical-only 4,802 B, `f7fc2d12798d0a5770ebadb49ea88573eeec7d75a77ed625999f00423def7cec`; liquidity Lab 722 B, `f93eba053776b6f4fb27bc3b45ddb419aa9048e0e9e651a025bc101851013ddd`; Classic Macro-Off evidence 933 B, `d827d5a74480e9319e55e6466efd3e46dedccddacb86217059d4b9b31fb7f38`. All four actual ZIP CRCs and JSON parsing passed; each exact size and SHA matches artifact metadata. Raw 15m/30m/1h arrays contain 2,600/1,300/650 ordered unique bars, zero interval gaps, invalid OHLCV or negative volume. Historical-only data is not forward evidence.
