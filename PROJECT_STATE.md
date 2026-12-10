@@ -1,5 +1,30 @@
 # ELIKERS Hyperliquid BTC Dashboard — current project state
 
+Last verified checkpoint: **December 11, 2026, 04:59 Manila**. Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Latest evidence: [capture #416 / daily audit #29](research/DEC11_0459_CAPTURE416_DAILY29_AUDIT.md).
+
+## Current verified status
+
+- Full Actions inventory: **1,253 unique runs**; 1,238 success, 15 failures. Events: 485 schedule, 459 pull_request, 307 push, 2 dispatch. Failures: 7 pull_request and 8 push; zero scheduled failures.
+- Latest capture: [#416](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48637407970), successful main/event=schedule. Four actual ZIP archives independently passed CRC, JSON, exact-size and SHA-256 metadata checks.
+- 410 successful scheduled captures (#2–#416); all 409 intervals exceed 15 minutes (median 60.25m, maximum 164.67m). Latest #415→#416: 87.67m. At 04:59 Manila, #416 was ~46m old and #417 absent. **15-minute objective unmet.**
+- Capture #416 raw closed bars: 15m/30m/1h = 2,600/1,300/650; unique/ordered, zero interval gaps and invalid OHLCV.
+- Latest scheduled daily audit remains [#29](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48440157938). Actual JSON: 17 read records, zero duplicates; 24h coverage 17/96, 17/48, 16/24; zero candidates/open/closed/resolved; illustrative 7 bps per-side fees; performance flags false.
+- Daily #30 is not present; next configured run is 07:28 Manila Dec 11. Never count push smoke as schedule evidence.
+- Classic Macro-Off remains EMA9/21, 7 factors / 5-of-7, ADR14, ATR14×1.5, 1R/2R/3R. #416 had no new crossover; ADR14 3,982.50 USDC, utilization 81.7326%.
+- Macro-On eight-factor and experimental Lab remain separate. Original Viprasol parity and profitability remain unverified.
+
+## Production and safety
+
+Production source, GitHub Pages, workflows, cron, source settings and permissions remain unchanged. No paid feeds, secrets, live Discord trading alerts, wallet orders or automatic trading. See [DECISIONS.md](DECISIONS.md) for stable constraints and [HANDOFF.md](HANDOFF.md) for next steps.
+
+## Detailed evidence
+
+[December 11 04:59 audit — capture #416 and daily #29](research/DEC11_0459_CAPTURE416_DAILY29_AUDIT.md).
+
+---
+
+# ELIKERS Hyperliquid BTC Dashboard — current project state
+
 Last verified checkpoint: **December 11, 2026, 02:59 Manila**. Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Latest detailed evidence: [capture #415 and daily audits #28–#29](research/DEC11_0259_CAPTURE415_DAILY29_AUDIT.md).
 
 ## Current status
