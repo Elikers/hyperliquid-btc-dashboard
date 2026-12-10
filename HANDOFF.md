@@ -1,3 +1,9 @@
+# December 10, 2026 — 14:59 Manila audit refresh
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Latest genuine scheduled capture #408 [run 48487547131](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48487547131) completed at 14:27:52 Manila. Its four actual ZIP archives passed CRC, JSON parsing, exact size and SHA-256 verification. Latest genuine scheduled daily audit remains #29 [run 48440157938](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48440157938); its actual JSON archive passed CRC, parsing and SHA-256. Full audit: `research/DEC10_1459_CAPTURE408_DAILY29_AUDIT.md`. Inventory: 1,231 unique runs; 477 schedule, 445 pull_request, 307 push, 2 dispatch; 1,216 success, 15 failures (7 PR, 8 push, zero schedule). There are 402 successful main/event=schedule captures through #408. All 401 consecutive intervals exceeded 15 minutes; #407→#408 was 110.25 minutes. The 15-minute collection objective remains unmet. No production changes; research-only safeguards preserved.
+
+---
+
 # December 10, 2026 — 12:59:50 Manila audit refresh
 
 Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Cutoff: 2026-12-10 12:59:50 Manila (04:59:50 UTC). All 13 pages of `GET /repos/Elikers/hyperliquid-btc-dashboard/actions/runs?per_page=100&page=N` were fetched: **1,227/1,227 unique runs**. Event counts: **475 schedule, 443 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **1,212 success, 15 failure**. All 15 failures are non-scheduled: **7 pull_request and 8 push; zero scheduled failures**.
