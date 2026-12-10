@@ -1,3 +1,7 @@
+# December 11, 2026 — 00:59 Manila audit checkpoint
+
+See [`research/DEC11_0059_CAPTURE413_DAILY29_AUDIT.md`](research/DEC11_0059_CAPTURE413_DAILY29_AUDIT.md) for full verified evidence. Main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; this is documentation-only on PR #204. Full Actions API inventory: **1,247/1,247** unique runs; 482 schedule, 456 pull_request, 307 push, 2 dispatch; 1,232 success and 15 failures (7 PR, 8 push, zero scheduled). **407** successful main/schedule captures #2–#413; all **406/406** intervals exceed 15 minutes (median 60.13m, P90 104.30m, max 164.67m). Capture #413's four actual ZIPs passed CRC/JSON/size/SHA-256 checks; raw candle counts 2,600/1,300/650 passed ordered timestamp, gap, OHLCV and reconstruction checks. Daily #29 actual JSON re-downloaded and verified: 17 read records, zero duplicates, 17/96 15m, 17/48 30m, 16/24 1h coverage; zero candidates/open/closed trades, 7 bps per-side illustrative fee, all profitability flags false. Daily #30 not yet due (07:28 Manila). The 15-minute cadence objective remains unmet; original Viprasol parity and profitability remain unverified. Production source, workflows, Pages and settings unchanged.
+
 
 
 # December 10, 2026 — 21:59 Manila audit checkpoint
