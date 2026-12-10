@@ -1,3 +1,15 @@
+# December 10, 2026 — 16:59 Manila audit refresh
+
+Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Fresh verified capture #409 [run 48508199954](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48508199954), genuine successful main/`event=schedule`, created 16:48:51 Manila. All 16 job steps succeeded. Four actual ZIPs downloaded and passed CRC, JSON, exact-size and SHA-256 checks. Details: [DEC10_1659_CAPTURE409_DAILY29_AUDIT.md](research/DEC10_1659_CAPTURE409_DAILY29_AUDIT.md).
+
+All Actions pages: **1,234 unique** (478 schedule, 447 pull_request, 307 push, 2 dispatch); 1,219 success, 15 failure. All 15 failures non-scheduled (7 PR, 8 push). **403 successful main/event=schedule captures**, #2–#409; 402 intervals: min 38.05m, median 60.10m, P90 102.60m, P95 125.72m, max 164.67m; 402/402 exceed 15m, 202 exceed 60m. Latest #408→#409 = **141m**. This is an observed cadence gap, not a workflow failure or proof all cron events were delivered. 15m objective unmet. November 21 #44898036259 is push smoke and excluded; first scheduled capture #44897289838.
+
+Daily audit: **19 successful main/event=schedule** (#7–#13, #15, #17, #20–#29), latest #29. Its actual JSON has 17 read records, 0 duplicates; missing ledger bars 77/30/7; 24h unique 17/17/16 of 96/48/24, coverage 17.71%/35.42%/66.67%; candidates/open/closed/resolved 0/0/0/0; 7 bps/side illustrative only. All performance/profitability/authorization flags false. Sparse observations and zero trades are not profitability evidence.
+
+Capture #409 raw arrays: 2,600/1,300/650 15m/30m/1h ordered unique bars, no gaps or invalid OHLCV; cross-timeframe reconstruction zero mismatches. Classic Macro-Off: bull/bear 0/7, 0/7, 0/5; no EMA cross; ADR14 3,982.50 USDC; no candidate/risk ladder. Macro-On eight-factor and BTC Lab remain separate. No production code/settings/Pages/permissions changed; no deterministic defect found. Next: inspect #410, verify daily #30, continue Pine parity and investigate dependable no-cost 15m capture. Profitability and original Pine parity remain unverified.
+
+---
+
 # December 10, 2026 — 15:59 Manila audit refresh
 
 Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Latest verified capture is #408 [run 48487547131](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48487547131), a successful main/`event=schedule` execution at 14:27:52 Manila. All four actual ZIPs were downloaded and passed CRC, JSON parse, exact-size and SHA-256 checks. Latest scheduled daily audit remains #29 [run 48440157938](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48440157938); its actual JSON ZIP was downloaded and passed the same checks.
