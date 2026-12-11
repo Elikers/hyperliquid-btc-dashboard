@@ -1,3 +1,40 @@
+# December 11, 2026 — 19:59 Manila verified capture #426 checkpoint
+
+Production `main` remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. This documentation-only refresh is on PR #205's existing audit branch; production source, Pages, cron and permissions are unchanged.
+
+## Complete Actions inventory and provenance
+
+Fetched all 13 pages of `GET /repos/Elikers/hyperliquid-btc-dashboard/actions/runs?per_page=100&page=N`: **1,297/1,297 unique runs**. Events: **499 schedule, 489 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **1,282 success, 15 failure**. All 15 failures are non-scheduled (**7 pull_request, 8 push**); zero scheduled failures in this inventory. The November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) is a push smoke, not scheduled evidence. The first genuine scheduled capture remains [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838).
+
+There are **420 successful main/event=schedule** `Capture BTC research candles` runs through #426. Successful capture run numbers absent from the sequence: **#16, #18, #21, #196, #280**; these are not automatically classified as failures. Across **419** consecutive intervals: minimum **38.05m**, median **60.75m**, P90 **104.02m**, P95 **125.15m**, maximum **164.67m**; **419/419** exceed 15 minutes and **219** exceed 60 minutes. Latest #425→#426 gap is **91.92m**. The 15-minute objective remains unmet; the current eight-opportunity UTC cron is best-effort, not a guaranteed collector.
+
+## Capture #426 actual artifact verification
+
+[Capture #426 / run 48777119997](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48777119997) is completed **main/event=schedule/success**, created 2026-12-11 11:52:35 UTC / 19:52:35 Manila, on production SHA above. All substantive job steps passed, including checkout, Python setup, compile/unit-test safety gate, closed-candle collection, seven-factor evaluation, compact evidence, isolated Lab evidence, historical archive and four uploads.
+
+Downloaded all four actual ZIPs. ZIP CRC passed, JSON parsed, and local SHA-256 matched GitHub artifact metadata:
+
+- Raw candles artifact **16518437695**, **154,172 B**, SHA-256 `8b7954bc445f9f2aa1226c8b386cd47cb9e9bcd94da7eaf6f0526b04a78722ad`.
+- Historical-only artifact **16518497460**, **4,724 B**, SHA-256 `21d59adb0e80034c86c0304d03030963df55b3720dd28fc2f027a08c19c0a28b`.
+- Liquidity Lab artifact **16518342860**, **732 B**, SHA-256 `c46b22bd5531b10351e0147300acca1ebcf3a8560329bf1928fde25bf575a9ec`.
+- Compact Classic evidence artifact **16518217846**, **923 B**, SHA-256 `5dd0b80aec9e28a519fb1179b56e4ed2b98a4c169f64acd65b1d641225118d16`.
+
+Raw closed candles: 15m/30m/1h **2,600/1,300/650**; all timestamps unique and ordered, zero interval gaps, zero invalid OHLCV or negative volume. Cross-timeframe reconstruction: **1,299** complete 30m groups and **649** complete 1h groups, one partial/non-overlap boundary each, zero mismatches. Historical archive explicitly sets `historicalOnly=true`, `recoveredCandlesAreForwardObservations=false`, and `profitabilityClaimAllowed=false`.
+
+Classic Macro-Off #426: 15m bull/bear **5/0**, 30m **6/1**, 1h **4/2**, denominator **7**, threshold **5**. No new EMA9/21 crossover on any timeframe; no hypothetical direction or risk ladder. ADR14 **4,124.3571 USDC**, utilization **31.1564%**. The 8-factor Macro-On path remains separately blocked by unverified NQ1! provenance and Pine parity; BTC-only Lab remains experimental and isolated. Original Viprasol parity remains false.
+
+## Scheduled daily paper audit #30
+
+The complete inventory contains **20 successful genuine main/event=schedule** daily audits (#7–#30, with run-number gaps); push-triggered daily runs are excluded. Latest is [daily #30 / 48682079731](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48682079731). Its actual `btc-paper-audit-48682079731` ZIP (artifact **16473215272**, **2,717 B**) was downloaded again; ZIP CRC passed, JSON parsed, and SHA-256 `6c789692491693b8e8fa502e18e7492559c23761acafe05a1fa731c0d269fac1` matched GitHub metadata.
+
+JSON reports **15 read records**, **0 duplicate observations**. 24-hour closed-bar coverage: 15m **15/96** (81 unobserved; **15.625%**), 30m **15/48** (33 unobserved; **31.25%**), 1h **15/24** (9 unobserved; **62.5%**). Ledger-specific missing counters are **78/32/9**; they differ from coverage counters because their inclusion boundaries differ. Hypothetical candidates/open/closed/resolved **0/0/0/0**. Illustrative cost assumption **7 bps per side**, not measured execution. All `performanceSufficient`, `profitableStrategyVerified`, `profitabilityClaimAllowed`, original-parity, Discord and automatic-trading flags remain false. Schedule-health JSON records 15 observed scheduled runs against 192 opportunities under the current cron, a **7.8125%** run/opportunity ratio and maximum run-creation gap **140.98m**; exact missed cron slots are not verified, and the artifact warns the current cron is projected across the whole window despite historical schedule changes. Sparse coverage and zero trades are not profitability evidence. Daily #31 is not yet due (23:28 UTC / 07:28 Manila on December 12).
+
+## Source, parity and safeguards
+
+Re-read all four required main documents and inspected current capture/daily workflow definitions plus `classic_macro_off.py`, `classic_decision.py`, `forward_paper_ledger.py`, `pine_parity_gate.py`, `adr_gate.py` and `atr_reference_alignment.py`. Macro-Off remains EMA9/21, seven factors with 5/7 threshold, ADR14, ATR14×1.5 and 1R/2R/3R. Remaining original Pine parity work includes VWAP/session anchoring, higher-timeframe RSI/security merge, DMI/ADX initialization, ATR warmup and authenticated original reference exports. No deterministic production source/test defect was established; no speculative production repair was made. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
+
+---
+
 # December 11, 2026 — 18:59 Manila verified capture #425 checkpoint
 
 Production `main` remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. This checkpoint is documentation-only on the existing PR #205 branch; production source, Pages and cron are unchanged.
