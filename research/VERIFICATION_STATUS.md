@@ -1,3 +1,9 @@
+# December 11, 2026 — 10:59 Manila live QA checkpoint
+
+Verified production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. The complete 1,277-run Actions inventory confirms 414 successful main/event=schedule captures through #420 and 20 genuine scheduled daily audits through #30. All 15 historical failures are non-scheduled (7 pull_request, 8 push). Capture cadence remains inadequate: 413/413 intervals exceed 15 minutes (median 60.43m; latest interval 95.97m). Capture #420's four actual ZIPs and daily #29/#30 actual JSON ZIPs passed CRC, JSON and GitHub SHA-256 checks. Daily #29/#30 remain sparse (17 and 15 read records), with zero duplicates and zero hypothetical trades; fees are illustrative 7 bps/side and all performance/profitability flags remain false. Classic Macro-Off remains separate 7-factor 5/7; Macro-On remains 8-factor and NQ1!-gated; BTC Lab remains experimental. Full evidence and hashes: [Dec 11 #420 / daily #29–30 audit](research/DEC11_1059_CAPTURE420_DAILY29_30_AUDIT.md). Documentation-only PR #205; main, Pages and source settings unchanged. Original Pine parity and profitability remain unverified.
+
+---
+
 # December 11, 2026 — 08:00 Manila live QA checkpoint
 
 Verified production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1` (last main commit 2026-12-07 19:32:02 UTC). The four required project documents were read from main before this audit. This update is on the existing documentation-only PR #205 branch; production main and GitHub Pages remain unchanged.
