@@ -1,3 +1,19 @@
+# December 11, 2026 — 23:59:51 Manila Actions inventory correction
+
+This addendum corrects the 23:00 checkpoint's pagination accounting. The requested Actions endpoint reports **1,303 total runs**. Pages 1–13 returned 1,300 records; page 14 returned the remaining **3** records. After deduplication, all **1,303** runs are accounted for. Correct event totals: **501 schedule, 493 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **1,288 success, 15 failure**. All 15 failures are non-scheduled: **7 pull_request and 8 push**. The earlier 23:00 note's 1,302/1,300/13-failure totals were incomplete because it stopped at page 13.
+
+Scheduled capture evidence is unchanged: **422** successful Capture BTC research candles runs on main with event=schedule, #2–#428; missing successful run numbers remain #16, #18, #21, #196, #280. Across 421 intervals: minimum **38.05m**, median **60.87m**, P90 **104.30m**, P95 **125.15m**, maximum **164.67m**; **421/421** exceed 15 minutes and **221** exceed 60 minutes. Latest #427→#428 is **106.50m**. Capture #428 [run 48807305142](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48807305142) remains latest; no #429 was present at this cutoff.
+
+Daily audit provenance: **20** successful BTC paper research daily audit executions with event=schedule, #7–#30. Push-triggered #14, #16, #18, #19 are excluded. Latest remains #30 [run 48682079731](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48682079731); #31 was not yet due (daily cron 28 23 UTC, next local execution 2026-12-12 07:28 Manila).
+
+Re-downloaded and rechecked all four actual capture #428 archives and daily audit #30. All five ZIP CRC checks and JSON parses passed; computed SHA-256 matched GitHub artifact digests. Capture #428 candle counts remain 2,600/1,300/650 (15m/30m/1h), with unique ordered timestamps, no interval gaps and no invalid OHLCV. Daily #30 remains 15 read records, 0 duplicates, coverage 15/96, 15/48, 15/24, ledger missing counts 78/32/9, zero hypothetical candidates/open/closed/resolved trades, illustrative fees 7 bps per side, and all performance/profitability flags false.
+
+The historical failed pull-request run #46536798032 is tied to old head 903800e7f16912cb023a88830246e6bf6fa919b9; its sole failure was test_excludes_capture_timestamp_outside_24h_window (expected artifactCount 0, got 1). Current main capture #428 passed the complete compile/unit-test gate. This old branch failure is not reproduced on current main; no speculative code change was made.
+
+Production main remains 759bf4d563b9e8b079cff65b416ad4d3a75213e1. PR #205 remains open/unmerged. No source, cron, Pages, settings or permissions changed. Classic Macro-Off remains EMA9/21, seven factors with 5/7, ADR14, ATR14×1.5 and 1R/2R/3R; Macro-On eight-factor and experimental Lab remain separate. Original Pine parity and profitability remain unverified. Research-only boundaries remain intact.
+
+---
+
 # December 11, 2026 — 23:00 Manila verified capture #428 checkpoint
 
 Production `main` remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. This documentation-only refresh is being added to PR #205's existing audit branch; production source, Pages, cron and permissions are unchanged.
