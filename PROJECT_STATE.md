@@ -1,3 +1,38 @@
+# December 12, 2026 — 02:59 Manila audit refresh
+
+Latest verified production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. All four required main documents were read before this refresh: PROJECT_STATE.md, DECISIONS.md, HANDOFF.md and research/VERIFICATION_STATUS.md. The three operational documents on main still carry the Dec 8 checkpoint; this update is on existing documentation PR #205, not production main.
+
+## Complete Actions inventory
+
+Fetched all 14 pages of `GET /repos/Elikers/hyperliquid-btc-dashboard/actions/runs?per_page=100&page=N`; GitHub reports **1,307** and all **1,307 unique** runs were retrieved. Events: **503 schedule, 495 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **1,292 success, 15 failure**. All 15 failures are non-scheduled: 7 pull_request and 8 push; zero scheduled failures in the complete inventory. The failures include seven historical research-safety PR checks, five push research-safety/backtest/daily-audit failures, and two push Pages deployment failures (exact run IDs are retained in the Actions history). The November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) remains a **push** smoke, not scheduled evidence. First genuine scheduled capture remains [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838).
+
+## Scheduled capture cadence
+
+There are **424** successful main/event=schedule `Capture BTC research candles` runs, #2–#430. Missing successful run numbers: **#16, #18, #21, #196, #280** (not automatically proof of failed executions). Across **423** intervals: minimum **38.05m**, median **60.98m**, P90 **104.30m**, P95 **125.15m**, maximum **164.67m**; **423/423** exceed 15 minutes and 223 exceed 60 minutes. Latest #429→#430 interval is approximately **92.90m**. Capture #430 was created 2026-12-11 17:55:12 UTC / 2026-12-12 01:55:12 Manila; no #431 was present by the 02:59 Manila cutoff. Current cron remains best-effort, not a reliable 15-minute collector.
+
+## Capture #430 actual artifacts
+
+[Run #430 / 48841558267](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48841558267) is completed success, **event=schedule**, branch main, production SHA above. All 16 job steps passed, including compilation, research unit tests, closed public candle collection, Classic evidence, separate Lab evidence, historical-only archive and four artifact uploads.
+
+Downloaded all four actual ZIPs. ZIP CRC and JSON parsing passed; calculated archive SHA-256 matches GitHub artifact metadata:
+
+- Raw candles artifact **16553912204**, **154,176 B**, SHA-256 `307793fb4e562b35b65182f2db824c984b792dd37e8dd31c6e6522c5270409e3`.
+- Historical-only artifact **16554081975**, **4,755 B**, SHA-256 `7cf5ce611520fdba2cdb5a5c2d7c5cf14d6f4df4290adfda21c3fb8ac465b78f`.
+- Liquidity Lab artifact **16553982186**, **728 B**, SHA-256 `9c2cfd53a73cbc12ef95166d0d022cd46d552d67385f9464e71955f2f3d4e403`.
+- Classic evidence artifact **16553149786**, **913 B**, SHA-256 `9bb3f6bed58d02786162982c5a7d06241e7903a9725faef257ece480ee9c487a`.
+
+Raw candle JSON contains **2,600/1,300/650** 15m/30m/1h bars. Timestamps are unique, ordered and interval-continuous; OHLCV is valid and volume nonnegative. Cross-timeframe reconstruction reports **1,299** complete 30m groups and **649** complete 1h groups, one partial boundary per higher timeframe and zero OHLCV mismatches. Historical-only archive remains explicitly excluded from prospective evidence.
+
+## Daily paper audit #30
+
+There are **20 successful genuine main/event=schedule** daily audits (#7–#30); push-triggered daily executions are excluded. Latest [daily #30 / 48682079731](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48682079731) is a real scheduled success. Downloaded actual `btc-paper-audit-48682079731` ZIP, artifact **16473215272**, **2,717 B**; ZIP CRC passed, JSON parsed, SHA-256 `6c789692491693b8e8fa502e18e7492559c23761acafe05a1fa731c0d269fac1` matches GitHub metadata. Daily #31 was not yet present; configured UTC cron is 23:28 (07:28 Manila).
+
+JSON: **15 read records**, **0 duplicate observations**. 24h coverage 15m/30m/1h = **15/96, 15/48, 15/24** (15.63%, 31.25%, 62.50%); coverage missing **81/33/9**. Ledger-specific missing bars **78/32/9** due different inclusion boundaries. Hypothetical candidates/open/closed/resolved **0/0/0/0**; trades array empty. Illustrative cost assumption **7 bps per side**, not measured execution. Causal later-candle-open entry, duplicate suppression, stop-first same-bar, adverse stop-gap, later-bar TP1-to-breakeven and data-gap quarantine assumptions remain. Every performanceSufficient flag is false; profitableStrategyVerified, profitabilityClaimAllowed, originalViprasolVerified, discordEligible and automaticTrading are false. Zero trades and sparse observations do not establish profitability. Schedule-health sample has 15 successes/192 opportunities, largest creation gap 140.98m; exact missed cron slots are not verified and the current cron is projected over the whole window.
+
+## Classic Macro-Off and source safeguards
+
+Capture #430 Macro-Off evidence: 15m bull/bear **5/0**, 30m **3/3**, 1h **5/2**; no new EMA9/21 crossover in any timeframe, so no hypothetical direction or risk ladder. ADR14 **4,124.3571 USDC**, utilization **43.2552%**. Source inspection confirms the Macro-Off 7-factor path and 5/7 threshold, ADR14 gate, ATR14×1.5 risk and 1R/2R/3R ladder. Macro-On eight-factor provenance gating and experimental BTC-only Lab remain separate. VWAP/session alignment, HTF RSI merge, DMI/ADX initialization, ATR warmup and independent Pine reference comparison remain unverified. No deterministic production code/test defect was reproduced; no production source, schedule, Pages, settings, secrets, Discord, wallet or trading permissions changed.
+
 # December 12, 2026 — 01:59 Manila capture #430 and full Actions audit
 
 Fresh audit retrieved all 14 non-empty pages of the requested Actions API: 1,306/1,306 unique runs. Event totals: 503 schedule, 494 pull_request, 307 push, 2 workflow_dispatch. Outcomes: 1,291 success, 15 failure. All 15 failures are non-scheduled (7 pull_request, 8 push; zero scheduled failures).
