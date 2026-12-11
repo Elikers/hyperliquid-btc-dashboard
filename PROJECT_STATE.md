@@ -1,3 +1,40 @@
+# December 11, 2026 — 21:59 Manila verified capture #427 checkpoint
+
+Production `main` remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. This documentation-only checkpoint is being added to PR #205's existing audit branch; production source, Pages, cron and permissions are unchanged.
+
+## Complete Actions inventory and provenance
+
+Retrieved and deduplicated all 13 pages of `GET /repos/Elikers/hyperliquid-btc-dashboard/actions/runs?per_page=100&page=N`: **1,300/1,300 unique runs**. Events: **500 schedule, 491 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **1,285 success, 15 failure**. All 15 failures are non-scheduled: **7 pull_request and 8 push**; no scheduled failures appear in the complete inventory. November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) remains a **push** smoke, not scheduled evidence. First genuine scheduled capture remains [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838).
+
+There are **421 successful main/event=schedule** `Capture BTC research candles` runs through #427. Successful run numbers absent from the sequence: **#16, #18, #21, #196, #280**; these are missing successful run numbers, not automatically confirmed failures. Across **420** consecutive intervals: minimum **38.05m**, median **60.75m**, P90 **104.02m**, P95 **125.15m**, maximum **164.67m**; **420/420** exceed 15 minutes and **220** exceed 60 minutes. Latest #426→#427 gap is **74.52m**. The 15-minute collection objective remains unmet; GitHub cron is best-effort.
+
+## Capture #427 actual artifact verification
+
+[Capture #427 / run 48788843957](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48788843957) is completed **main/event=schedule/success**, created 2026-12-11 13:07:06 UTC / 21:07:06 Manila, on production SHA above. All 13 substantive job steps passed, including compileall/unit-test safety gate, public candle collection, seven-factor evaluation, compact evidence, separate Lab evidence, historical archive and four uploads.
+
+Downloaded all four actual ZIPs. ZIP CRC passed, JSON parsed, and locally computed SHA-256 matched GitHub artifact metadata:
+
+- Raw candles artifact **16524662493**, **154,090 B**, SHA-256 `9360ead6ddba50416bf06f6065d8959f285e4becab94589ce58de360e8a4b5a1`.
+- Historical-only artifact **16524543112**, **4,737 B**, SHA-256 `a443ec8c026feca45c64175c88af5ecdf6f2cc759f86a620da799b42b4aea6a0`.
+- Liquidity Lab artifact **16523513942**, **705 B**, SHA-256 `63f721401c373454d3558662411ace8cc3f05c7a9c9c77f5001283dc7c4ae5cd`.
+- Classic evidence artifact **16523314212**, **889 B**, SHA-256 `9a4e45d410b1c25e06ea217888cfe8fe5014ed20e65e078ccfa40be125b2f8f5`.
+
+Raw closed candles: 15m/30m/1h **2,600/1,300/650**; independent checks found zero duplicate timestamps, interval gaps, out-of-order timestamps or invalid OHLCV/negative volume. Cross-timeframe reconstruction reports **1,300 complete 30m groups and 650 complete 1h groups**, zero mismatches. Historical-only archive remains explicitly excluded from forward observations.
+
+Classic Macro-Off #427: bull/bear scores 15m **2/3**, 30m **1/4**, 1h **1/5**, denominator **7**, threshold **5**. No new EMA9/21 crossover on any timeframe; no hypothetical direction or risk ladder. ADR14 **4,124.3571 USDC**, utilization **31.1564%**. Macro-On eight-factor remains separately blocked by unverified NQ1! provenance; BTC-only Lab remains isolated and experimental. Original Viprasol parity remains false.
+
+## Scheduled daily paper audit #30
+
+There are **20 successful genuine main/event=schedule** daily audits (#7–#30 with run-number gaps); push-triggered executions are excluded. Latest remains [daily #30 / 48682079731](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48682079731). Downloaded the actual `btc-paper-audit-48682079731` ZIP (artifact **16473215272**, **2,717 B**); ZIP CRC passed, JSON parsed, and SHA-256 `6c789692491693b8e8fa502e18e7492559c23761acafe05a1fa731c0d269fac1` matched GitHub metadata.
+
+JSON reports **15 read records**, **0 duplicate observations**. 24-hour closed-bar coverage: 15m **15/96** (81 unobserved; **15.625%**), 30m **15/48** (33 unobserved; **31.25%**), 1h **15/24** (9 unobserved; **62.5%**). Ledger-specific missing counters are **78/32/9**; they differ from coverage counters because their inclusion boundaries differ. Hypothetical candidates/open/closed/resolved **0/0/0/0**. Illustrative cost assumption **7 bps per side**, not measured execution. All `performanceSufficient`, `profitableStrategyVerified`, `profitabilityClaimAllowed`, original-parity, Discord and automatic-trading flags remain false. Schedule-health JSON reports 15 scheduled observations against 192 opportunities under the current cron (7.8125% ratio), maximum run-creation gap **140.98m**; exact missed cron slots are not verified and the artifact cautions that the current cron is projected across a window containing historical schedule changes. Sparse coverage and zero trades are not profitability evidence.
+
+## Source, parity and safeguards
+
+Re-read all four required documents from production main and inspected current capture/daily workflow definitions plus `classic_macro_off.py`, `classic_decision.py` and `pine_parity_gate.py`. Capture cron remains `7,12,22,27,37,42,52,57 * * * *` UTC; daily audit cron remains `28 23 * * *` UTC. Macro-Off remains EMA9/21, seven factors with 5/7 threshold, ADR14, ATR14×1.5 and 1R/2R/3R. Original Pine parity remains unverified pending independent original reference exports and VWAP/session, HTF RSI/security merge, DMI/ADX and ATR warmup comparisons. No deterministic production source/test failure was established. No production source, cron, Pages, strategy settings or permissions changed. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
+
+---
+
 # December 11, 2026 — 19:59 Manila verified capture #426 checkpoint
 
 Production `main` remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. This documentation-only refresh is on PR #205's existing audit branch; production source, Pages, cron and permissions are unchanged.
