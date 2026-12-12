@@ -4787,3 +4787,16 @@ JSON evidence: 16 read records, zero duplicate observations. Coverage 15m 16/96 
 ## Strategy and safety
 
 Preserve independent Classic Macro-Off EMA9/21, seven factors with 5/7 threshold, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor/NQ1! provenance remains separate; experimental BTC-only Lab remains separate. Pine parity remains unverified (VWAP/session anchoring, HTF RSI/security merge, DMI/ADX and ATR initialization/warmup). No source fix was justified by this run. Production Pages, source settings, schedules and permissions unchanged. Research-only: no paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
+
+
+---
+
+# December 13, 2026 — 04:59 Manila verified handoff
+
+Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Full repository Actions API fetched across 14 pages: 1,360 unique runs; 528 schedule, 523 pull_request, 307 push, 2 dispatch; 1,345 success, 15 failure (7 PR, 8 push, zero scheduled failures).
+
+Latest scheduled capture #451 / [run 49019970472](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49019970472) passed all 16 steps. Four actual ZIPs independently downloaded, CRC checked and SHA-256 matched to GitHub metadata. Raw candle coverage 2,600/1,300/650 (15m/30m/1h), ordered/unique, no interval gaps or invalid OHLCV. Historical-only 96/48/24 is not forward evidence. 445 successful main/schedule captures #2–#451; missing run numbers #16/#18/#21/#196/#280; 444 intervals all >15m (median 61.38m, max 164.67m); latest gap 80.80m.
+
+Latest genuine scheduled daily audit #31 / [run 48905202660](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48905202660). Its actual JSON artifact 16585956383 (3,059 B) passed CRC, JSON and SHA-256 verification: `85f1e0e34d38032c5a6eef456082b4053229e1f8d1678ab9a37b21378ba84563`. 16 read records, zero duplicates; coverage 16/96, 16/48, 16/24; unobserved 80/32/8, internal gaps 74/29/7. One unresolved 15m SHORT DATA_GAP after one forward bar, causal entry 46,735, signal reference 46,493, risk 325.0726, no exit/realized R. Zero resolved trades is not profitability evidence. Illustrative fee 7 bps per side; causal entry, dedup, stop-first, adverse gap pricing, later-bar breakeven and gap quarantine. All performance, parity, Discord and trading flags false. 16/192 observed schedule opportunities, max gap 118.75m; exact missed cron slots unverified.
+
+Original Viprasol Classic Macro-Off remains EMA9/21, 7 factors/5-of-7, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor/NQ1! and experimental BTC-only Lab remain isolated. Pine parity and profitability unverified. Main workflows/source/Pages/settings unchanged. No paid data, secrets, live Discord alerts, wallet orders or automatic trading.
