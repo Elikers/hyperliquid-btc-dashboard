@@ -4957,7 +4957,7 @@ Production main verified at `759bf4d563b9e8b079cff65b416ad4d3a75213e1` (commit 2
 
 ## Complete Actions inventory
 
-Events: 528 schedule, 523 pull_request, 307 push, 2 workflow_dispatch. Conclusions: 1,345 success, 15 failure. All 15 failures are non-scheduled: 7 pull_request and 8 push; zero scheduled failures. Failed runs include one daily-audit push failure (#1, 44897739711), two historical backtest push failures, six research-safety push/PR failures? (see enumerated run inventory in this audit), and two Pages push failures. Do not conflate run counts with capture-workflow counts.
+Events: 528 schedule, 523 pull_request, 307 push, 2 workflow_dispatch. Conclusions: 1,345 success, 15 failure. All 15 failures are non-scheduled: 7 pull_request and 8 push; zero scheduled failures. Failed runs include one daily-audit push failure (#1, 44897739711), two historical-backtest push failures, seven research-safety pull_request failures, three research-safety push failures, and two Pages push failures. Do not conflate run counts with capture-workflow counts.
 
 There are 445 successful `Capture BTC research candles` main/event=schedule runs, #2–#451, including first true scheduled capture [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838). Missing run numbers: #16, #18, #21, #196, #280. Across 444 intervals: min 38.05m, median 61.38m, P90 104.30m, P95 122.05m, max 164.67m; 444/444 exceed 15m and 241 exceed 60m. Latest #450→#451 gap is 80.80m. The 15-minute objective is unmet. November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) is a push smoke, not scheduled evidence.
 
