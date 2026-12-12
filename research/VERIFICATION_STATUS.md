@@ -1,3 +1,16 @@
+# December 12, 2026 — 22:59 Manila capture #446 verification
+
+Production main `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; documentation/evidence update on PR #205 branch `audit/2026-12-11-capture-417`.
+
+- Genuine scheduled capture #446: [run 48987970283](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48987970283), main/event=schedule/success, 2026-12-12 14:52:40 UTC. All 16 steps passed.
+- Four actual archives downloaded; ZIP CRC, JSON parsing and GitHub digest comparison passed. Raw candles: 2,600/1,300/650 bars (15m/30m/1h), unique, ordered, no interval gaps, no invalid OHLCV.
+- Classic Macro-Off #446 scores: 15m 6/1, 30m 7/0, 1h 6/0; no new EMA crossover, weekend gate blocks all; ADR14 4,005.2143 USDC. Original Pine parity false.
+- Scheduled daily audit #31 [run 48905202660](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48905202660), actual JSON archive 16585956383 independently verified. 16 observations/timeframe; coverage 16/96, 16/48, 16/24; missing 80/32/8; internal gaps 74/29/7. One 15m SHORT remains unresolved DATA_GAP after one forward bar; no exit/realized R; no resolved trades. Illustrative fee 7 bps per side.
+- Daily schedule-health report: 192 configured opportunities, 16 observed scheduled runs, 16 successes, 0 completed failures, 0 incomplete; maximum run-creation gap 118.75m. Exact missed cron slots unverified; this is not candle coverage.
+- Recent commit-scoped schedule query confirms #446 and preceding captures successful. The GitHub connector in this run exposes up to 100 runs per commit but not the requested paginated repository-wide Actions listing, so no new repository-wide totals are asserted.
+- Capture #445→#446: 67m17s; 15-minute collection objective remains unmet.
+- Preserve Macro-Off EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5, 1R/2R/3R; Macro-On eight-factor and BTC-only experimental Lab remain separate. No production source, cron, Pages, settings, secrets, alerts, wallet orders or trading permissions changed. Profitability, Discord eligibility, automatic trading and original Viprasol parity remain false.
+
 # December 11, 2026 — 19:59 Manila verified capture #426 checkpoint
 
 Production `main` remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. This documentation-only refresh is on PR #205's existing audit branch; production source, Pages, cron and permissions are unchanged.
