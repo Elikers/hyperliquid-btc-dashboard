@@ -4746,3 +4746,14 @@ JSON has **16 read records**, **0 duplicates**. 24h unique coverage: 15m **16/96
 5. Preserve Macro-On eight-factor/NQ1! provenance gate, separate BTC-only Lab, public Pages chart and source settings.
 
 Prior PR #205 exact-head CI [#783 / 48955510552](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48955510552) passed for old head `731d018...`; this new documentation commit requires fresh exact-head CI. PR #205 remains open/unmerged. No paid data, secrets, live Discord, wallet orders or automatic trading. Profitability and original Viprasol parity are not established.
+
+
+# December 13, 2026 — 00:59 Manila handoff
+
+Latest verified capture is #448 / [run 48999841903](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48999841903), genuine main/event=schedule, successful with all 16 steps passed. Four actual archives were downloaded and ZIP CRC, JSON parse and SHA-256/GitHub digest checks passed. Raw 15m/30m/1h candles: 2,600/1,300/650, ordered and unique, no internal interval gaps or invalid OHLCV. Cross-timeframe reconstruction: 1,299 complete 30m groups, 649 complete 1h plus one partial boundary, zero mismatches.
+
+Repository Actions API was fully paginated: 1,354 runs; 525 schedule, 520 pull_request, 307 push, 2 dispatch; 1,339 successes and 15 failures (7 PR, 8 push, zero scheduled). 442 successful main/schedule captures (#2–#448); absent successful run numbers #16, #18, #21, #196, #280. 441/441 intervals exceed 15m; latest #447→#448 61m01s. 15-minute cadence remains unmet.
+
+Latest genuine scheduled daily audit remains #31 / [run 48905202660](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48905202660). Actual JSON archive passed ZIP CRC, parse and SHA-256 verification. 16 observations per timeframe, zero duplicates; coverage 16/96, 16/48, 16/24; missing 80/32/8, internal gaps 74/29/7. One 15m SHORT unresolved DATA_GAP after one forward bar; zero resolved trades, no performance conclusion. Illustrative fees 7 bps per side. Schedule-health: 16 observed of 192 configured opportunities, 118.75m maximum run gap; exact missed slots unverified. Daily #32 not yet present; scheduled 23:28 UTC / 07:28 Manila.
+
+Continue: verify next capture archives; inspect daily #32 only after real schedule event; investigate reliable no-cost 15m collection; continue independent Classic Macro-Off Pine parity (EMA9/21, 5/7, ADR14, ATR14×1.5, 1R/2R/3R). Preserve separate Macro-On eight-factor/NQ1! and experimental BTC Lab, Pages chart, source settings and research-only permissions. VWAP/session, HTF RSI merge, DMI/ADX and ATR warmup parity remain unverified. No source defect was established, so no production code repair. No paid data, secrets, live Discord, wallet orders or automatic trading. Profitability and original Viprasol parity remain unverified.
