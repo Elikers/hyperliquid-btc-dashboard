@@ -26,7 +26,7 @@ The JSON records 16 unique observations per timeframe: 15m/30m/1h expected 96/48
 
 Illustrative fee assumption remains **7 bps per side**, not measured execution. Replay safeguards include causal later-candle-open entry, duplicate suppression, stop-first same-bar handling, adverse stop-gap pricing, TP1-to-breakeven only on later bars and DATA_GAP quarantine. `performanceSufficient`, `profitableStrategyVerified`, `originalViprasolVerified`, `discordEligible`, `automaticTrading` and `profitabilityClaimAllowed` remain false.
 
-Daily #32 is not due yet; configured time is 2026-12-13 23:28 UTC / **December 14, 07:28 Manila** (verify actual event/run before counting it).
+Daily #32 is not due yet; configured time is 2026-12-12 23:28 UTC / **December 13, 07:28 Manila** (verify actual event/run before counting it).
 
 ## Source, parity and safety
 
