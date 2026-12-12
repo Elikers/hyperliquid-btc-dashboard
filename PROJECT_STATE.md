@@ -1,3 +1,46 @@
+# December 12, 2026 — 21:59 Manila autonomous QA refresh
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. This documentation-only checkpoint is on PR #205 branch `audit/2026-12-11-capture-417`; no production source, Pages, cron, strategy settings, secrets or permissions changed.
+
+## Full Actions inventory and provenance
+
+Fetched all 15 pages of the requested Actions API: **1,345 unique runs**. Event counts: **522 schedule, 514 pull_request, 307 push, 2 workflow_dispatch**; conclusions: **1,330 success, 15 failure**. All 15 failures are non-scheduled. The inventory contains **439 successful main/event=schedule** `Capture BTC research candles` runs, #2–#445, and **21 successful main/event=schedule** `BTC paper research daily audit` runs, #7–#31. Push and pull_request runs are excluded from prospective evidence.
+
+First genuine scheduled capture remains [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838). November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) is explicitly a **push** smoke, not a scheduled audit. Five absent capture run numbers remain #16, #18, #21, #196, #280; absence alone is not proof of failure.
+
+Across 438 consecutive scheduled capture intervals: min **38.05m**, median **61.38m**, P90 **104.30m**, P95 **122.05m**, max **164.67m**; **438/438 exceed 15m**, and **238 exceed 60m**. Latest #444→#445 gap **90m12s**. The 15-minute objective remains unmet; GitHub cron is best-effort.
+
+## Capture #445 actual artifact verification
+
+[Run #445 / 48981453033](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48981453033) completed **main/event=schedule** on production SHA at 2026-12-12 13:45:23 UTC / **21:45:23 Manila**. All **16 job steps** succeeded, including compile/unit tests, closed public candle collection, seven-factor evaluation, Classic evidence, separate Lab observation and artifact uploads.
+
+Downloaded all four actual artifact ZIPs; ZIP CRC checks passed, JSON parsed, and computed SHA-256 matched GitHub artifact metadata:
+
+- Raw candles `btc-research-candles-48981453033`, artifact **16618719669**, **154,032 B**, SHA-256 `f41dfa8970623377267f27c1c6a316e486abbb7d584d4167b5a915b574408cd5`.
+- Historical-only `btc-historical-candles-48981453033`, artifact **16618579862**, **4,650 B**, SHA-256 `d2b619b862bcc2675f6c621ca7ee54db8366af97e6068c79eb1ef1639452c101`.
+- Liquidity Lab `btc-liquidity-forward-48981453033`, artifact **16618749587**, **726 B**, SHA-256 `25239786e0abfe4474e81671a62f944d40be21fc19a30475e48d1e088f98a4f2`.
+- Classic evidence `btc-paper-evidence-48981453033`, artifact **16619880421**, **949 B**, SHA-256 `f69a72c015718bae31013c9da6ae62f4c55d72d4e6ee1f720eb83e919d401e93`.
+
+Raw closed candles: 15m/30m/1h **2,600/1,300/650**, each with unique ordered timestamps, zero interval gaps, and zero invalid OHLCV/negative volume (numeric-string values normalized for validation). Cross-timeframe reconstruction: **1,299 complete 30m groups** and **649 complete 1h groups**, one partial/non-overlap boundary each, zero OHLCV mismatches. Historical-only recovery remains excluded from prospective evidence.
+
+Classic Macro-Off #445: 15m **6/7 bull, 1/7 bear**; 30m **5/7 bull, 1/7 bear**; 1h **6/7 bull, 0/7 bear**. ADR14 **4,005.2143 USDC**. No new EMA crossover; weekend/no-crossover gates blocked directions and risk ladders. Source parity remains false.
+
+## Scheduled daily audit #31 — actual JSON
+
+Latest genuine scheduled audit remains [#31 / 48905202660](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48905202660); #32 has not yet run (configured 23:28 UTC / 07:28 Manila next day). Downloaded actual `btc-paper-audit-48905202660` ZIP, artifact **16585956383**, **3,059 B**. ZIP CRC and JSON parsing passed; SHA-256 `85f1e0e34d38032c5a6eef456082b4053229e1f8d1678ab9a37b21378ba84563` matches GitHub metadata.
+
+JSON reports **16 read records**, **0 duplicate observations**. 24h coverage 15m/30m/1h: **16/96 (16.67%)**, **16/48 (33.33%)**, **16/24 (66.67%)**; unobserved **80/32/8**, including internal gaps **74/29/7**. All three continuous-coverage flags are false.
+
+Hypothetical ledger: one 15m SHORT, causal entry **46,735** versus signal reference **46,493**, risk distance **325.0726**, one forward bar, then `DATA_GAP`; no exit or realized R. 30m/1h candidates **0**; resolved trades **0**. These are not win/loss or profitability evidence. Illustrative fee assumption **7 bps one-way per side**, not measured execution. Stop-first same-bar, adverse stop-gap, deduplication, causal later-bar entry, and TP1-to-breakeven on subsequent bars remain documented replay assumptions.
+
+Schedule-health JSON: **192** configured cron opportunities in its rolling 24h window, **16** observed scheduled runs, **16** successes, **0** completed failures, **0** incomplete; observed/opportunity ratio **8.33%**, maximum run-creation gap **118.75m**. Exact missed cron slots are not verified; the ratio is not candle coverage.
+
+All `performanceSufficient`, profitability, original Viprasol, Discord and automatic-trading flags remain false. No inference of profitability is permitted from zero resolved trades or incomplete samples.
+
+## Source and safeguards
+
+Re-read main capture and daily-audit workflows and `research/classic_macro_off.py`. Capture cron remains `7,12,22,27,37,42,52,57 * * * *` UTC; daily audit remains `28 23 * * *` UTC. Classic Macro-Off remains EMA9/21, seven factors, 5/7 threshold, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor/NQ1! provenance gating and experimental BTC-only Lab remain separate. Pine parity (VWAP/session, HTF RSI merge, DMI/ADX, ATR warmup) remains unverified. No deterministic source/test defect was established; no production changes made.
+
 # December 12, 2026 — 20:59 Manila autonomous QA refresh
 
 Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. This is a documentation-only update on PR #205 branch `audit/2026-12-11-capture-417`; production source, Pages, cron schedules, strategy settings and permissions are unchanged.
