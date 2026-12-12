@@ -4,7 +4,7 @@ Production main is `759bf4d563b9e8b079cff65b416ad4d3a75213e1` (commit authored D
 
 ## Actions inventory and provenance
 
-Repository Actions inventory: **1,351 runs**; events: **524 schedule, 518 pull_request, 307 push, 2 workflow_dispatch**; outcomes: **1,336 success, 15 failure**. Failures: **9 pull_request, 6 push, 0 schedule**. No scheduled failure in the complete returned inventory.
+Repository Actions inventory: **1,351 runs**; events: **524 schedule, 518 pull_request, 307 push, 2 workflow_dispatch**; outcomes: **1,336 success, 15 failure**. Failures: **7 pull_request, 8 push, 0 schedule**. No scheduled failure in the complete returned inventory.
 
 The November 21 [daily audit #2 / 44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) is **event=push**, not scheduled. The first genuine scheduled capture remains [capture #2 / 44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838).
 
