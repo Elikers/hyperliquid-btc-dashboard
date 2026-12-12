@@ -1,3 +1,44 @@
+# December 12, 2026 — 20:59 Manila autonomous QA refresh
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. This is a documentation-only update on PR #205 branch `audit/2026-12-11-capture-417`; production source, Pages, cron schedules, strategy settings and permissions are unchanged.
+
+## Fresh Actions inventory and provenance
+
+The Actions API reports **1,343 total executions**. The prior 1,341-run checkpoint plus two newly observed runs (#444 scheduled capture and #786 pull-request research-safety CI) gives **521 schedule, 513 pull_request, 307 push, 2 workflow_dispatch**, **1,328 success and 15 failures**. All 15 failures remain non-scheduled (7 pull_request, 8 push); no scheduled failure is identified. The November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) remains a push smoke and is excluded; [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) remains the first genuine scheduled capture.
+
+There are **438 successful main/event=schedule** capture runs, #2–#444. Missing successful run numbers remain #16, #18, #21, #196, #280; absence is not itself proof of a failed execution. The previous complete interval summary through #443 was min 38.05m, median 61.38m, P90 104.37m, P95 125.15m, max 164.67m; the latest #443→#444 interval is **66m58s**. The 15-minute objective remains unmet. Latest #444 was created 2026-12-12 12:15:11 UTC / 20:15:11 Manila; at the 20:59:51 cutoff it was 44m40s old and #445 was not present.
+
+## Capture #444 actual artifact verification
+
+[Run #444 / 48973004505](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48973004505) is a completed **main/event=schedule** success on production SHA. All 16 job steps passed, including compilation/unit tests, candle collection, Classic evaluation, separate Lab observation and artifact uploads.
+
+Downloaded all four actual ZIP archives. ZIP CRC tests passed, JSON parsed, and computed SHA-256 matched GitHub artifact metadata:
+
+- Raw candles, artifact 16616158298, 153,999 B, SHA-256 `9fc941ecd20021165a3b3adb372f746f5d8fde9f2c25218b8dc3bbaa7337b3f3`.
+- Historical-only, ID 16616610450, 4,688 B, SHA-256 `2c46d037715874aa91e9f6d71d715eeeac0b2dcee1d20e5573c9839bbf3640b9`.
+- Liquidity Lab, ID 16615988915, 720 B, SHA-256 `591c848a6d015437d83f3661684c950d63f4ebd94bffb0e4a45c4ff25c110f87`.
+- Classic evidence, ID 16616018859, 915 B, SHA-256 `ee5b64c1e48be1acecee9fb76b70d408b1261bf84ad4c07b9fe6d2970b94d6a1`.
+
+Raw closed candles: 15m/30m/1h **2,600/1,300/650**, unique and ordered, zero interval gaps and zero invalid OHLCV/negative volume after numeric parsing. Cross-timeframe reconstruction in `research_candidates.json`: 1,299 complete 30m groups and 649 complete 1h groups, one partial/non-overlap boundary each, zero mismatches. Historical-only recovery remains excluded from prospective evidence.
+
+Classic Macro-Off #444: bull/bear scores 15m **5/1**, 30m **5/1**, 1h **6/0**; ADR14 **4,005.2143 USDC**, utilization **22.9950%**. No new EMA crossover; weekend/no-crossover gates blocked hypothetical direction and risk ladder. Macro-On eight-factor/NQ1! provenance gating and experimental BTC-only Lab remain separate.
+
+## Latest scheduled daily paper audit #31
+
+[Run #31 / 48905202660](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48905202660) is a genuine main/event=schedule success. There are **21 successful scheduled daily audits** through #31. The actual `btc-paper-audit-48905202660` ZIP (artifact 16585956383, 3,059 B) was downloaded again; CRC and JSON parsing passed, and SHA-256 `85f1e0e34d38032c5a6eef456082b4053229e1f8d1678ab9a37b21378ba84563` matches GitHub metadata.
+
+JSON reports **16 read records**, **0 duplicate observations**. Twenty-four-hour coverage 15m/30m/1h is **16/96 (16.67%)**, **16/48 (33.33%)**, **16/24 (66.67%)**; unobserved bars **80/32/8**. Ledger-specific missing bars **74/29/7**. One causal 15m SHORT remains unresolved **DATA_GAP** after one forward bar; exit and realized R are null. No 30m/1h candidates; zero resolved trades is not profitability evidence. Illustrative fee hypothesis is **7 bps per side**, not measured execution. Assumptions retain causal later-candle-open entry, duplicate suppression, stop-first same-bar handling, adverse stop-gap pricing and TP1-to-breakeven only on later bars.
+
+Schedule health in the same JSON records 16 observed scheduled runs versus 192 configured cron opportunities in its rolling 24h window (8.33% ratio), maximum run-creation gap **118.75 minutes**; exact missed cron slots are not verified. `performanceSufficient`, `profitableStrategyVerified`, `originalViprasolVerified`, `discordEligible` and `automaticTrading` remain false. Daily #32 is scheduled for 2026-12-13 07:28 Manila and had not yet run at this cutoff.
+
+## Source, parity and safety
+
+Re-read the four required main documents and inspected both workflow definitions plus the Classic Macro-Off and decision modules. Capture cron remains `7,12,22,27,37,42,52,57 * * * *` UTC and is explicitly best-effort; daily audit cron remains `28 23 * * *` UTC. Classic Macro-Off remains EMA9/21, seven factors with 5/7 threshold, ADR14, ATR14×1.5 and 1R/2R/3R. Original Pine parity remains unverified, including VWAP/session anchoring, HTF RSI merging, DMI/ADX initialization and ATR warmup. No deterministic source/test failure was found; no production code or settings were changed.
+
+PR #205 remains open/unmerged. Exact-head research-safety CI [#786](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/48971741603) passed on prior PR head `b0200117271578049a300109e49c5b2ce1e8ed64`; this documentation refresh requires a new exact-head check. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
+
+---
+
 # December 12, 2026 — 19:59 Manila autonomous QA refresh
 
 Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. This is a documentation-only checkpoint on PR #205 branch `audit/2026-12-11-capture-417`; production source, Pages, schedules, strategy settings and permissions remain unchanged.
