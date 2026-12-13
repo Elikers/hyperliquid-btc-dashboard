@@ -1,0 +1,70 @@
+name: Capture BTC research candles
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/btc-forward-capture.yml'
+  # Research-only redundancy pilot: two chances 7 and 12 minutes after
+  # each 15-minute candle boundary. GitHub cron is best-effort; duplicate
+  # bar closes are de-duplicated by the downstream forward ledger.
+  schedule:
+    - cron: '7,12,22,27,37,42,52,57 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: btc-public-research-capture
+  cancel-in-progress: false
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify research code before sampling
+        run: |
+          python -m compileall -q research
+          python -m unittest discover -s research -p 'test_*.py' -q
+      - name: Collect closed public candles
+        run: python -m research.capture_public_btc
+      - name: Evaluate seven-factor research only
+        run: python -m research.evaluate_public_snapshot
+      - name: Build compact paper evidence
+        run: python -m research.forward_observation
+      - name: Capture prospectively observed liquidity Lab candidates separately
+        run: python -m research.liquidity_forward_observation
+      - name: Archive already-fetched historical candles (never forward signals)
+        run: python -m research.historical_candle_archive
+      - name: Upload historical-only candle recovery archive
+        uses: actions/upload-artifact@v7
+        with:
+          name: btc-historical-candles-${{ github.run_id }}
+          path: capture-output/historical_candles_only.json
+          retention-days: 30
+          if-no-files-found: error
+      - name: Upload isolated 30-day liquidity Lab forward observations
+        uses: actions/upload-artifact@v7
+        with:
+          name: btc-liquidity-forward-${{ github.run_id }}
+          path: capture-output/liquidity_lab_forward_observation.json
+          retention-days: 30
+          if-no-files-found: error
+      - name: Upload compact 30-day forward observations
+        uses: actions/upload-artifact@v7
+        with:
+          name: btc-paper-evidence-${{ github.run_id }}
+          path: capture-output/forward_observation.json
+          retention-days: 30
+          if-no-files-found: error
+      - name: Upload research-only snapshots
+        uses: actions/upload-artifact@v7
+        with:
+          name: btc-research-candles-${{ github.run_id }}
+          path: capture-output/
+          retention-days: 2
+          if-no-files-found: error
