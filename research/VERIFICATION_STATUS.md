@@ -3574,3 +3574,27 @@ Its 24h window expected 96/48/24 closed bars (15m/30m/1h) and observed **19/19/1
 Inspected main capture/daily workflows and `research/classic_macro_off.py`, `classic_decision.py`, `factors.py`, `adr_gate.py`, and `risk_ladder.py`. Capture cron remains `7,12,22,27,37,42,52,57 * * * *` UTC; daily audit cron remains `28 23 * * *` UTC. Classic Macro-Off remains EMA9/21, seven factors with 5/7 minimum, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor/NQ1! remains separate and provenance-gated; BTC-only experimental Lab remains separate. Pine parity remains unverified, including VWAP/session anchoring, HTF RSI/security merging, DMI/ADX initialization, ATR warmup and independent TradingView comparisons.
 
 The latest existing PR-head research-safety check [#814](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49095911848) passed for prior PR head `25c99441d8ed68e577efd74e72373c22f0529623`. This audit update requires a new exact-head check. PR #206 remains open and unmerged. No production source, main, Pages, schedules, settings, secrets, paid feeds, Discord alerts, wallet orders or trading permissions changed. No live/automatic trading; profitability remains unverified.
+
+
+---
+
+# December 13, 2026 — late refresh: scheduled capture #461
+
+A subsequent full 14-page Actions fetch supersedes the earlier 1,391-run snapshot in this same audit. GitHub reports **1,394 total and 1,394 unique runs**: **542 schedule, 543 pull_request, 307 push, 2 workflow_dispatch**; **1,379 success and 15 failure**. The three-run increase after the first snapshot consists of PR validation executions. All 15 failures remain non-scheduled (**7 pull_request, 8 push**); **zero scheduled failures**. The full inventory now contains **455 successful main/event=schedule Capture BTC research candles runs**, #2–#461, and **22 successful main/event=schedule BTC paper research daily audit runs**, #7–#32. Push and pull_request runs remain excluded from prospective counts.
+
+## Capture #461
+
+[Run #461 / 49101291106](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49101291106) completed successfully on main, event=schedule, at 2026-12-13 11:00:19 UTC / 19:00:19 Manila. Downloaded all four actual ZIPs; all passed ZIP CRC and JSON parsing, with computed SHA-256 matching GitHub artifact metadata:
+
+- Raw candles artifact **16670529533**, **153,939 B**, SHA-256 `5a5ed475d5342e452781a066523ffdbae39531a909b8173981cbd8804e618f5c`.
+- Historical-only artifact **16670079430**, **4,636 B**, SHA-256 `aa499a462e89a5af44ac810541ad7d30856dd6b1b30a0f0ce0701eedbb8b1f66`.
+- Compact Classic evidence artifact **16669964876**, **917 B**, SHA-256 `419841fc739d04747c03939c7b6b2e8784e1b00f93e6e502699cdd7fc14a427b`.
+- Liquidity Lab artifact **16669894994**, **712 B**, SHA-256 `4cd86e6c2afa81797c505138e6db2aa70a2245e2ca992935365e2c367c33115c`.
+
+Raw closed candles again contain 15m/30m/1h **2,600/1,300/650** bars; each timeframe has unique ordered timestamps, zero interval gaps and zero invalid OHLCV/negative volume. The compact Classic evidence shows 15m bull/bear **1/6**, 30m **0/7**, 1h **1/5**. The 30m raw EMA crossover is SHORT, but its direction and risk ladder remain null because the **WEEKEND** gate blocks it; other frames report no new crossover. This is not an executable signal and not Pine-parity certification.
+
+Latest #460→#461 scheduled-capture interval: **73.63 minutes**. Across the 455 successful scheduled captures there are 454 intervals; the previously observed 15-minute objective remains unmet (all measured intervals exceed 15 minutes). No change to the best-effort GitHub cron or production source was made.
+
+## PR validation after documentation update
+
+The first PR-head check [#814](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49095911848) passed for the prior head. Sequential documentation commits have triggered checks #815 and #816; the exact final head is `e963aa9a6bd731b445b51400353172c588b792cf`, so #816 is the required final-head result. At the latest status fetch, #815 was running and #816 queued; neither is claimed passed. PR #206 remains open and unmerged.
