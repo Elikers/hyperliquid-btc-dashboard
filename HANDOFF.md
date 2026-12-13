@@ -4,7 +4,7 @@ Audit cutoff: **2026-12-14 00:59 Manila / 2026-12-13 16:59 UTC**. Production mai
 
 ## Complete Actions inventory
 
-Fetched all 15 pages of `GET /repos/Elikers/hyperliquid-btc-dashboard/actions/runs?per_page=100&page=N`; all **1,408/1,408 unique runs** reconciled. Events: **547 schedule, 552 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **1,393 success, 15 failure**. All 15 failures are non-scheduled (8 pull_request, 7 push); zero scheduled failures in the returned inventory.
+Fetched all 15 pages of `GET /repos/Elikers/hyperliquid-btc-dashboard/actions/runs?per_page=100&page=N`; all **1,408/1,408 unique runs** reconciled. Events: **547 schedule, 552 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **1,393 success, 15 failure**. All 15 failures are non-scheduled (7 pull_request, 8 push); zero scheduled failures in the returned inventory.
 
 Capture workflow: latest successful scheduled main run is **#466 / 49136525743**. There are **460 successful main/event=schedule captures** (#2–#466 with five run-number transitions absent: #16, #18, #21, #196, #280). The latest #465→#466 interval is **60m08s**; the 15-minute target remains unmet. Run-number gaps are not asserted to be missed cron slots. The November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) remains a push smoke, not scheduled evidence; [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) remains the first genuine scheduled capture.
 
