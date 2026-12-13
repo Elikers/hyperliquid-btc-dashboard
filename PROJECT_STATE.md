@@ -3904,4 +3904,4 @@ Latest #460→#461 scheduled-capture interval: **73.63 minutes**. Across the 455
 
 ## PR validation after documentation update
 
-The first PR-head check [#814](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49095911848) passed for the prior head. Sequential documentation commits have triggered checks #815 and #816; the exact final head is `e963aa9a6bd731b445b51400353172c588b792cf`, so #816 is the required final-head result. At the latest status fetch, #815 was running and #816 queued; neither is claimed passed. PR #206 remains open and unmerged.
+Earlier exact-head checks #814–#816 passed for their respective prior commits. Per-file documentation updates also triggered #817 on an intermediate commit; because the final multi-file tree is newer, its own exact-head research-safety result must be checked before merge. PR #206 remains open and unmerged.
