@@ -3409,3 +3409,21 @@ Downloaded the actual `btc-paper-audit-47720147425` archive (artifact **16017022
 ## Source and safety
 
 Inspected main capture workflow and `research/classic_macro_off.py`, plus the #359 generated evidence. Capture cron remains `7,12,22,27,37,42,52,57 * * * *` UTC and is not a reliable 15-minute collector. Classic Macro-Off remains EMA9/21, seven factors with 5/7 threshold, ADR14, ATR14×1.5 and 1R/2R/3R. No deterministic production source/test failure was established; no source, cron, Pages, strategy settings, permissions or secrets changed. No paid feeds, live Discord alerts, wallet orders or automatic trading.
+
+
+---
+
+# December 13, 2026 — 10:59 Manila handoff
+
+Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Audit evidence is recorded in the matching PROJECT_STATE.md refresh on branch `qa/2026-12-13-capture-456-audit`.
+
+- Required baseline docs read first; stable DECISIONS unchanged.
+- Latest bounded main-SHA/event=schedule query returned 100 runs: 81 capture, 5 daily audit, 5 historical archive audit, 5 prospective liquidity Lab, 4 single-liquidity historical Lab; all 100 returned runs completed successfully. This is not the full repository-wide paginated Actions inventory; lifetime totals/failure count are not refreshed by this connector method.
+- Capture #456 (run 49055763833) passed all 16 job steps. Four actual archives downloaded; ZIP CRC, JSON parsing and SHA-256 vs GitHub metadata passed. Candle arrays: 2,600/1,300/650 closed 15m/30m/1h bars, ordered/unique, no interval gaps or invalid OHLCV.
+- #456 raw 15m LONG crossover at 5/7 remains blocked by weekend/out-of-session gates; no risk ladder. 30m/1h no new cross. Macro-Off parity not certified.
+- Capture #455→#456 artifact upload interval was about 110m57s, not 15 minutes. GitHub cron is best-effort.
+- Scheduled daily #32 JSON artifact verified. 19 read records, zero duplicate observations; coverage 19/96 15m, 19/48 30m, 18/24 1h; missing 77/29/6. Ledger missing counts 72/27/5. No hypothetical candidates or trades. 7 bps per side is an illustrative fee assumption. All performance, parity, Discord and automatic-trading flags false.
+- Main capture/daily workflows and Classic Macro-Off/decision source inspected. Settings preserved: EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and BTC-only Lab remain separate. No source defect justified a code change.
+- No production main, Pages, schedule, source settings, secret, Discord, wallet or trading-permission changes.
+
+Next: inspect the next scheduled capture and daily audit at their due times; pursue a reliable read-only 15-minute collector only with a separately tested design; continue original Pine parity evidence. Profitability and original Viprasol parity remain unverified.
