@@ -1,3 +1,42 @@
+# December 14, 2026 — 22:59 Manila autonomous QA reconciliation
+
+Audit cutoff: **2026-12-14 22:59:52 Manila / 14:59:52 UTC**. Production `main` remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Re-read `PROJECT_STATE.md`, `DECISIONS.md`, `HANDOFF.md` and `research/VERIFICATION_STATUS.md` from production main, then inspected capture/daily workflows, Classic Macro-Off, decision and forward-ledger code. This update is documentation-only on open PR #206.
+
+## Actions inventory and provenance
+
+Fetched all 15 pages of the requested Actions API; **1,453/1,453 unique runs** reconcile. Event totals: **565 schedule, 579 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **1,438 success, 15 failure**. All failures are non-scheduled: **7 pull_request and 8 push; zero scheduled failures**. Failed push workflows are research safety (3), historical backtest (2), daily audit (1), and Pages deployment (2); seven additional failures are research-safety pull requests.
+
+There are **474 successful main/event=schedule** `Capture BTC research candles` runs through #480 and **23 successful main/event=schedule** `BTC paper research daily audit` runs through #33. Push, pull_request and workflow_dispatch executions are excluded from these counts. November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) is a **push** daily-audit smoke, not scheduled evidence; [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) remains the first genuine scheduled capture.
+
+Across **473** consecutive intervals between the 474 successful scheduled captures: minimum **38.05m**, median **61.78m**, P90 **105.98m**, P95 **124.25m**, maximum **164.67m**; **473/473** exceed 15 minutes and **267** exceed 60 minutes. Latest intervals: #477→#478 **145m58s**, #478→#479 **114m31s**, #479→#480 **105m59s**. Capture #480 was created **21:42 Manila** and was **77m52s old** at cutoff; #481 was not present. Five historical run-number transitions remain absent (#15→17, #17→19, #20→22, #195→197, #279→281); they are not verified missed cron slots. The configured UTC cron remains `7,12,22,27,37,42,52,57 * * * *`, a best-effort schedule that does not meet the 15-minute objective.
+
+## Capture #480 actual artifact integrity
+
+[Capture #480 / 49299915940](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49299915940) is a successful **main/event=schedule** run on production SHA. Downloaded all four actual ZIPs; ZIP CRC and JSON parsing passed, and independently calculated SHA-256 matched GitHub artifact metadata:
+
+- Raw candles artifact **16758151365**, **154,015 B**, SHA-256 `7f5b451a766576bba06db2acf3cce57a2b9adcdd06a6abc8e2420e46f42c8544`.
+- Historical-only artifact **16758096335**, **4,691 B**, SHA-256 `80614e967741431a796830f87384e1fbc8a5aa35f811eee940533f03e87511b5`.
+- Liquidity Lab artifact **16758296274**, **717 B**, SHA-256 `48b26f566d0d787391254c6831fa6a48a282955c4b30f77f770b8d77d0907817`.
+- Classic evidence artifact **16757651744**, **921 B**, SHA-256 `d0c938a0e6ab20c6241aa13c7ebdab6fa01fa415783f48a9be0ace917287f211`.
+
+Raw 15m/30m/1h closed bars are **2,600/1,300/650**; independent checks found ordered unique timestamps, zero duplicates, zero interval gaps and zero invalid OHLCV/negative volume. Cross-timeframe reconstruction passed with one partial hourly boundary. Historical-only recovery explicitly remains excluded from forward observations.
+
+Classic Macro-Off #480: 15m bull/bear **2/4**, 30m **0/6**, 1h **0/5**; no new EMA9/21 crossover and no hypothetical direction/risk ladder. ADR14 **3,892.57 USDC**; utilization approximately **34.35% (15m/30m)** and **34.17% (1h)**. No Pine-parity claim.
+
+## Scheduled daily paper audit #33 — actual JSON
+
+[Daily #33 / 49184285962](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49184285962) is a successful main/event=schedule execution. Downloaded actual `btc-paper-audit-49184285962`, artifact **16706060039**, **2,827 B**; ZIP CRC passed, JSON parsed, and SHA-256 `1ba668e415af72698934fdf6035ce78653528d1470a0ea921428a7d8bfe8986c` matched GitHub metadata.
+
+JSON: **19 read records, 1 duplicate observation**. Ledger unique bars 15m/30m/1h **19/19/18**; ledger missing **78/30/7**. Separate 24h coverage: 15m **18/96 (18.75%)**, 30m **18/48 (37.50%)**, 1h **17/24 (70.83%)**; missing **78/30/7**, internal gaps **71/27/6**, continuous coverage false. Hypothetical candidates/open/unresolved/closed/resolved **0/0/0/0/0**, trades array empty. Fee assumption **7 bps one-way per side**, illustrative rather than measured execution. All `performanceSufficient`, original Viprasol, Discord, automatic-trading and profitability flags remain false. Zero trades and sparse observations are not profitability evidence. Daily #34 is scheduled for **December 15, 07:28 Manila** and is not yet due.
+
+## CI and safety
+
+The previous PR #206 exact-head research-safety run [#49303748602](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49303748602) completed **successfully** (offline-tests job) for head `bb8fe09bb46e3266204c161d248e200ad945a455`. This documentation refresh will require its own exact-head CI before merge. PR #206 remains open and unmerged.
+
+Classic Macro-Off remains EMA9/21, seven factors with 5/7 threshold, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor remains separately provenance-gated for NQ1!; BTC-only Lab remains experimental and separate. Original Pine parity remains unverified, including VWAP/session anchoring, HTF RSI/security merge, DMI/ADX initialization and ATR warmup. No production source, cron, Pages, strategy settings, secrets or permissions changed. No paid feeds, live Discord alerts, wallet orders or automatic trading; profitability remains unverified.
+
+---
+
 # December 14, 2026 — 18:59 Manila autonomous QA refresh
 
 Fresh audit cutoff: 2026-12-14 18:59:50 Manila (10:59:50 UTC). Read the four required main documents before reviewing source and Actions. Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; this refresh is committed to the existing open PR #206 branch, not directly to main.
