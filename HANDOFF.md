@@ -4952,3 +4952,27 @@ JSON: **19** read records, **1** duplicate. 24h coverage: 15m **18/96** (78 miss
 All 15 failures remain non-scheduled. Inspected the Nov 30 research-safety failure [#46536798032](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/46536798032): 317/318 offline tests passed; one collector test failed, `test_excludes_capture_timestamp_outside_24h_window`, expected artifactCount 0 but got 1. This is a real scoped test defect to investigate on the documentation/repair branch; no change was made without a reproducible local checkout/test run. Current #484 capture and #33 daily audit jobs both passed their pre-sampling offline test steps.
 
 PR #206 remains open and unmerged. Its previous exact-head CI [#49367611109](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49367611109) passed for commit `deaf3caec9bdacd2ba1499905a390b1bc3f64790`; this refresh will require a new exact-head CI run. No live main, Pages, cron, strategy settings, secrets, Discord, wallet or automatic-trading changes. Profitability remains unverified.
+
+
+---
+
+# December 15, 2026 — 06:59 Manila handoff
+
+Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Audit cutoff 06:59 Manila / 22:59 UTC. Re-read PROJECT_STATE.md, DECISIONS.md, HANDOFF.md and research/VERIFICATION_STATUS.md from main; main documentation remains stale at Dec 8, so the fresh audit record is being maintained on PR #206 branch `qa/2026-12-13-capture-456-audit`.
+
+## Verified current state
+
+- Full Actions inventory: **1,465/1,465** unique runs, 571 schedule / 585 pull_request / 307 push / 2 dispatch; 1,450 success / 15 failure. Failures: 7 pull_request, 8 push, **0 scheduled**.
+- Genuine successful main/event=schedule captures: **480**, first #44897289838 through #486. #44898036259 remains a push smoke and is excluded.
+- Latest [capture #486 / 49410281242](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49410281242) succeeded on main at 06:35:32 Manila. All 16 job steps passed. Downloaded four actual artifacts; CRC/JSON/SHA-256 checks passed and each computed hash matched GitHub metadata. Raw 15m/30m/1h counts 2,600/1,300/650, unique, ordered, gap-free and valid OHLCV.
+- Capture intervals: 479 measured; min 38.05m, median 62.37m, P90 105.98m, P95 122.05m, max 164.67m. Every interval exceeds 15m; 273 exceed 60m. Latest #485→#486 80m06s. Cron remains best-effort, not a 15-minute service.
+- Latest genuine scheduled daily audit is #33 / 49184285962. Its actual 2,827-byte JSON ZIP passed CRC and SHA-256 metadata comparison. 19 records, one duplicate; coverage 18/96, 18/48, 17/24; missing 78/30/7. Trades array empty; candidates/open/closed/resolved zero. Fee assumption 7 bps per side is illustrative. Performance and profitability flags false. Daily #34 is not yet due at 06:59 Manila.
+- Macro-Off #486: scores 15m 0/5, 30m 0/6, 1h 0/6; no crossover. ADR14 3,892.57 USDC, utilization 48.19%. No candidate/risk ladder. EMA9/21, 7-factor 5/7, ADR14, ATR14×1.5 and 1R/2R/3R unchanged. Macro-On eight-factor and experimental Lab stay separate; Pine parity remains unverified.
+
+## Current failures and follow-up
+
+All 15 failed Actions runs are non-scheduled. No current production source defect was reproduced; #486 passed compileall and full offline research tests before sampling. Do not change the production collector or strategy merely to remove historical failure counts.
+
+Next: inspect daily #34 only after it actually executes; inspect capture #487 when available; continue diagnosing actual collection cadence and independent Pine parity. Do not claim 15-minute reliability, sufficient performance sample, or profitability. Do not count push/PR/dispatch runs as scheduled evidence. Keep research-only: no paid feeds, secrets, live Discord alerts, wallet orders, or automatic trading. Do not alter Pages, main, source settings or permissions without explicit authorization.
+
+PR #206 remains open/unmerged. This handoff refresh follows PROJECT_STATE update commit `03b98aa3dd84e830372d0ca88a329f5ede631ffb`; exact-head CI must run on the final commit after this file is committed.
