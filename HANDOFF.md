@@ -4325,7 +4325,7 @@ There are **23 successful main/event=schedule** daily audits (#7–#33); no sche
 - Liquidity Lab artifact **16715995293**, **730 B**, SHA-256 `fda5cc183b568189fe8eca40ce7bec2ed540fe476c3528777c89fb32f9b3ebe9`.
 - Compact Classic evidence artifact **16715725831**, **952 B**, SHA-256 `79f5f37112ccec398b470b6d9c141f21f45c518553cb5647436c01e0dce68e3d`.
 
-Raw candles: 15m/30m/1h **2,600/1,300/650**; ordered, unique timestamps, zero interval gaps, zero invalid OHLCV/negative volume. 15m aggregation yields **1,299 complete 30m groups** and **649 complete 1h groups plus 2 partial boundaries**; no candle data corruption detected. Historical-only recovered data stays excluded from forward evidence.
+Raw candles: 15m/30m/1h **2,600/1,300/650**; ordered, unique timestamps, zero interval gaps, zero invalid OHLCV/negative volume. 15m aggregation yields **1,299 complete 30m groups** and **649 complete 1h groups**; each higher timeframe has **1 unmatched boundary bar** (no OHLCV mismatch among complete groups); no candle data corruption detected. Historical-only recovered data stays excluded from forward evidence.
 
 Classic Macro-Off #475: 15m bull/bear **1/5**, 30m **0/6**, 1h **2/4**; no new EMA9/21 crossover, no direction or risk ladder. ADR14 **3,892.57 USDC**, utilization **22.92%**. Session/weekend/no-new-crossover gates blocked. This is not Pine parity certification.
 
