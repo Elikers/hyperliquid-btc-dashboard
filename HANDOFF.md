@@ -5055,4 +5055,4 @@ All 15 failed Actions runs are non-scheduled. No current production source defec
 
 Next: inspect daily #34 only after it actually executes; inspect capture #487 when available; continue diagnosing actual collection cadence and independent Pine parity. Do not claim 15-minute reliability, sufficient performance sample, or profitability. Do not count push/PR/dispatch runs as scheduled evidence. Keep research-only: no paid feeds, secrets, live Discord alerts, wallet orders, or automatic trading. Do not alter Pages, main, source settings or permissions without explicit authorization.
 
-PR #206 remains open/unmerged. This handoff refresh follows PROJECT_STATE update commit `03b98aa3dd84e830372d0ca88a329f5ede631ffb`; exact-head CI must run on the final commit after this file is committed.
+PR #206 remains open/unmerged. Exact-head CI [#49434463512](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49434463512) passed for the then-final commit `468437837b5997b5b0addd6fd84be271aa39f14e`. No new capture or daily-audit artifact appeared after #488/#34 by the 09:59 Manila cutoff; the next audit should re-check both schedules and collection staleness.
