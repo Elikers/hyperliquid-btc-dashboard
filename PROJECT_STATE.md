@@ -5900,3 +5900,20 @@ Independently downloaded and inspected all four #493 artifacts again. ZIP CRC pa
 Re-downloaded daily #34 artifact 16829151186 (2,746 B); ZIP CRC passed, JSON parsed, SHA-256 `ca6c94913311ff60552c6dd89ef590bdfe8fd94b0538f293523406d809683abe` matched. It contains 14 read records, zero duplicates, 24h coverage 14/96, 14/48, 14/24; missing 82/34/10, internal gaps 74/30/8, zero trades, illustrative 7 bps one-way per side. All performance/profitability/authorization flags false. Daily #35 is not due until Dec 16 07:28 Manila.
 
 Exact-head research-safety CI #49513991318 passed on PR #206 head `6ecb3801495698c652ce425a939a03e21d56b568`. This refresh is documentation-only on PR #206; no source, Pages, cron, strategy settings, secrets, alerts or trading permissions changed. Macro-Off remains EMA9/21, 7 factors/5-of-7, ADR14, ATR14×1.5, 1R/2R/3R; Macro-On eight-factor and BTC-only Lab remain separate. Original Pine parity and profitability remain unverified.
+
+
+---
+
+# December 16, 2026 — 04:00 Manila audit correction
+
+This correction supersedes the Actions inventory totals in the 02:59 entry above. Re-fetched all 16 pages of the exact Actions API at 2026-12-16 04:00 Manila. GitHub reports **1,502 total**, and pagination returned **1,502 unique** run IDs (15 pages of 100 plus page 16 with 2). Correct event counts: **588 schedule, 605 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **1,487 success, 15 failure**. The 15 failures are **7 pull_request and 8 push**, with **zero scheduled failures**. The prior 1,501/1,486 figures were off by one; this correction is explicit rather than silently rewriting the earlier audit.
+
+The full inventory still contains **493 successful main/event=schedule captures** (#2–#499) and **24 successful main/event=schedule daily audits** (#7–#34). Across 492 capture intervals: min **38.05m**, median **62.60m**, P90 **106.50m**, P95 **122.05m**, max **164.67m**; all 492 exceed 15 minutes and 286 exceed 60 minutes. Latest #499 was created **2026-12-15 18:58:05 UTC / 2026-12-16 02:58:05 Manila**. No #500 was present at the 04:00 Manila cutoff; elapsed since #499 was about **62 minutes**. This is evidence of poor observed cadence, not proof of the exact missed cron slots. Daily #35 is not yet due; configured schedule is 23:28 UTC / 07:28 Manila.
+
+Downloaded all five current artifacts again. The four #499 capture ZIPs and daily #34 ZIP passed CRC and JSON parsing; each computed ZIP SHA-256 matched the GitHub artifact digest. IDs/digests: raw **16918288661** 47eba8adc453c4323c196f6a4cbfa3955c77f5484552ef976bb2a465a0b19ecc; historical-only **16918393319** 64b9cbcdb5f3288b206d9429d5a03529f68cdbc87dfe7eb517d78331f453d1a5; Liquidity Lab **16918481778** 9e0c09d074bee66f178d59e5741014b8c1e54b4c14b3c988d33c0c6eba9caf21; Classic evidence **16918338634** 7452812ea39f13cd4c47f7601e45f9e3445a28a424650a773d6aeb5bd6ea043e; daily audit **16829151186** ca6c94913311ff60552c6dd89ef590bdfe8fd94b0538f293523406d809683abe.
+
+Rechecked raw candle JSON: 2,600/1,300/650 unique ordered 15m/30m/1h bars, zero duplicates, zero interval gaps and zero invalid OHLCV. Daily #34: 14 read records, zero duplicate observations; 24h observed bars 14/14/14 versus expected 96/48/24; missing 82/34/10; internal gaps 74/30/8; hypothetical candidates/open/closed/resolved 0/0/0/0. Illustrative cost remains 7 bps per side, not measured execution. All performance sufficiency, original Viprasol verification, profitability, Discord and automatic-trading flags remain false.
+
+**Exact-head CI correction:** PR head f4c0dc600eefbb3aca25082cd467fe8eaaf50277 has check offline-tests completed **success** at 2026-12-15 19:04:10 UTC. [CI run #49622549151](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49622549151). This supersedes the earlier running/pending wording. PR #206 remains open and unmerged; production main remains 759bf4d563b9e8b079cff65b416ad4d3a75213e1.
+
+No production source, Pages, cron, strategy settings, credentials, Discord permissions or wallet permissions changed. Research-only boundaries remain unchanged.
