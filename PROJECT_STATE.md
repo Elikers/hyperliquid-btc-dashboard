@@ -6156,3 +6156,39 @@ Capture #503→#504 elapsed 74m03s; 15-minute objective remains unmet. Capture #
 Daily #35 remains the latest genuine scheduled paper audit, run ID `49683935235`, artifact ID `16947632668`, 3,093 B. Its actual ZIP CRC, JSON parse and SHA-256 passed (`4eb48fd991b8d45a97292ea976be8a5a0c840d771d3e34364f3b9c0ca9328a33`). It contains 16 read records, zero duplicates; 24h observed unique bars 16/96 (15m), 15/48 (30m), 15/24 (1h); internal missing bars 77/28/7. One hypothetical 30m LONG closed at SL after one forward bar: -1.0R gross, -1.11872R illustrative net with 7 bps one-way per side. No open/unresolved trades. All performance-sufficiency, original-source verification, profitability, Discord and automatic-trading flags remain false. This single hypothetical loss is not performance evidence.
 
 Historical provenance: November 21 #44898036259 is push-only smoke and excluded; #44897289838 is first genuine scheduled capture. Push and pull_request executions are not scheduled evidence. Capture cron remains best-effort; no exact missed cron slots are inferred from run-number gaps. Macro-Off EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5 and 1R/2R/3R remain unchanged; Macro-On eight-factor and BTC-only Lab remain separate. Research-only: no paid feeds, secrets, live Discord alerts, wallet orders, automation or profitability claims.
+
+
+---
+
+# December 16, 2026 — 10:59 Manila autonomous QA refresh (scheduled capture #506)
+
+Audit cutoff: **2026-12-16 10:59:51 Manila / 02:59:51 UTC**. Production `main` remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Re-read `PROJECT_STATE.md`, `DECISIONS.md`, `HANDOFF.md` and `research/VERIFICATION_STATUS.md` from production main. Inspected capture and daily-audit workflow YAML plus `research/classic_macro_off.py`. PR #206 remains open/unmerged; documentation updates are confined to its existing branch.
+
+## Actions inventory and provenance
+
+Fetched all 16 pages of the requested Actions endpoint; **1,520/1,520 unique run IDs** reconcile. Event counts: **598 schedule, 613 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **1,505 success, 15 failure**. Failures are non-scheduled only; schedule failures **0**. The historical November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) remains a push smoke and is excluded; [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) remains the first genuine scheduled capture. Never combine push/PR events with scheduled prospective evidence.
+
+Successful main/event=schedule capture count: **500**. Across **499** intervals: min **38.05m**, median **62.65m**, P90 **105.98m**, P95 **122.05m**, max **164.67m**; **499/499** exceed 15m and **291** exceed 60m. The 15-minute collection objective remains unmet; configured GitHub cron is best-effort, not a guaranteed collector.
+
+Latest capture [#506](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49706000926) is a successful main/event=schedule execution, created **2026-12-16T02:58:18Z UTC** (Manila 2026-12-16 10:58:18). Production SHA matches main.
+
+## Capture #506 actual artifacts
+
+Downloaded the four actual artifacts for run **49706000926**. All four ZIP CRC tests and JSON parses passed; computed archive SHA-256 matches GitHub metadata:
+
+- Raw candles artifact **16956059595**, **154,308 B**, SHA-256 `38ce7775aabaafc04e261991fdcd096c1d42045ac7355bfcdd39208f9343a4d5`.
+- Historical-only artifact **16957256862**, **4,817 B**, SHA-256 `f575c1fb3334c76344cdeb4c458cff128486b48b6a1c8cccffaec69a054f58c4`.
+- Liquidity Lab artifact **16956079465**, **728 B**, SHA-256 `30d50910ee4d72993c4cef398176728aaca6ad8c5cb288fd6ad8769468910fb2`.
+- Classic evidence artifact **16957147266**, **963 B**, SHA-256 `582e8c71f970baf8d2fcfaffee7a0766963ca5bfff7f09091289d39c5b273e5a`.
+
+Raw closed bars 15m/30m/1h: **2,600/1,300/650**; ordered and unique timestamps, zero interval gaps and zero invalid OHLCV/negative volume. Cross-timeframe reconstruction: **1,299** complete 30m groups and **649** complete 1h groups, one partial boundary each, zero mismatches. Historical-only recovery is explicitly excluded from prospective observations.
+
+Classic Macro-Off #506: bull/bear scores 15m **4/1**, 30m **1/4**, 1h **1/5**; no new EMA9/21 crossover. ADR14 **3,923.2857 USDC**. Utilization 15m/30m/1h **19.96%/16.85%/16.24%**. All frames blocked by outside EU/US session and no-new-crossover; no hypothetical entry or risk ladder. Original Viprasol parity remains false. Macro-On eight-factor/NQ1! provenance gate and experimental BTC-only Lab remain separate.
+
+## Scheduled daily paper audit
+
+Successful main/event=schedule daily audits in inventory: **25**. Latest is [#35](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49683935235), created **2026-12-16T00:30:03Z UTC**. Daily workflow cron is `28 23 * * *` UTC; at this cutoff the next daily opportunity is Dec 16 23:28 UTC / Dec 17 07:28 Manila. Daily #36 is therefore **not overdue**. Previously verified daily #35 [run 49683935235](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49683935235) remains latest completed scheduled audit: 16 records, zero duplicates, 24h coverage 16/96, 15/48, 15/24; one closed 30m LONG stop (-1R gross, approximately -1.119R net under illustrative 7 bps per-side fees), no open/unresolved trades. Coverage remains sparse and insufficient. Fee is an assumption, not measured execution. No profitability/sufficiency/authorization flags are true. One trade is not evidence of profitability.
+
+## Source and safety
+
+Capture and daily workflows retain read-only permissions; daily collector uses Actions read permission. Classic Macro-Off settings remain EMA9/21, seven factors, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor and experimental Lab stay separate. Independent Pine parity remains unverified (VWAP/session, HTF RSI merge, DMI/ADX initialization, ATR warmup). No source defect established; no strategy, Pages, cron, secrets, paid feeds, Discord, wallet or live-trading changes. No profitability claim.
