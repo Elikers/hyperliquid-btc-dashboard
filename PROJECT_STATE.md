@@ -6837,3 +6837,8 @@ Daily #35 [run 49683935235](https://github.com/Elikers/hyperliquid-btc-dashboard
 ## PR/CI and strategy boundaries
 
 PR #206 remains open, unmerged; current head before this append was `24fbf55990c9a6889ed8c165163b0eaf169ea4be`. Exact-head Research Safety run [#909](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49879300478) completed successfully for that head. This audit will require CI on its new documentation commit. Classic Macro-Off remains EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and experimental BTC-only Lab remain separate. No source, cron, Pages, strategy settings, permissions or secrets changed. No paid feeds, live Discord alerts, wallet orders or automatic trading.
+
+
+## Exact-head CI follow-up — December 17, 2026 03:59 Manila audit
+
+Research Safety CI [run #49891765443](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49891765443) completed successfully for exact PR head `77c016abc0424e75b2704ad074e304d05b155020`. The offline-tests job passed syntax check, offline market-data/parity tests and the check confirming no live alert workflow exists. This verifies the documentation commit's CI; it does not certify original Viprasol parity, collection cadence or profitability. PR #206 remains open and unmerged; production main is unchanged.
