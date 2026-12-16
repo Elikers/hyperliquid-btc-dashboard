@@ -1,3 +1,48 @@
+# December 16, 2026 — 20:59 Manila autonomous QA refresh
+
+Audit cutoff: 2026-12-16 20:59:52 Manila (12:59:52 UTC). Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation-only update on PR #206 branch `qa/2026-12-13-capture-456-audit`; production source, cron, Pages, settings, secrets and permissions unchanged.
+
+## Complete Actions API inventory
+
+Fetched all 16 pages of `GET /repos/Elikers/hyperliquid-btc-dashboard/actions/runs?per_page=100&page=N`; GitHub reported **1,548** runs, all returned across 15 full pages plus 48 on page 16. Events: **611 schedule, 628 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **1,533 success, 15 failure**. All 15 failures are non-scheduled: **7 pull_request and 8 push**; no scheduled failure in the inventory. The 15 failures are historical and do not establish a current production failure.
+
+First genuine scheduled capture remains #2 [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838). Latest capture is #518 [#49801103294](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49801103294), completed successfully on main with event=schedule and the production SHA. The November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) daily-audit smoke was **push**, not scheduled, and is excluded. Daily audit run #1 [#44897739711](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897739711) also failed on push and is not a scheduled failure.
+
+The inventory contains **25 successful main/event=schedule** BTC paper daily audits (#7–#35); four intervening run numbers (#14, #16, #18, #19) were push-triggered and excluded. Latest actual scheduled daily audit remains #35 [#49683935235](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49683935235).
+
+## Capture #518 actual artifact verification
+
+Downloaded all four actual ZIPs. All ZIP CRC tests passed, JSON parsed, and computed archive SHA-256 matched GitHub artifact metadata:
+
+- Raw candles `btc-research-candles-49801103294`, artifact **17001745134**, **154,213 B**, SHA-256 `734d7297dfada5c38ae4d097c913bde0905128a5bec11ca6ff209d8a4b528c28`.
+- Historical-only `btc-historical-candles-49801103294`, artifact **16999917921**, **4,788 B**, SHA-256 `9c80b2c8d5b2274bf4985d96df32dd33e7cfa062bef3f068055e7358224aa155`.
+- Liquidity Lab `btc-liquidity-forward-49801103294`, artifact **17001096603**, **731 B**, SHA-256 `396c2efe0568419c695767c2d21a4a6f616640c830307d59a14df375f5a07f94`.
+- Classic evidence `btc-paper-evidence-49801103294`, artifact **17000157401**, **922 B**, SHA-256 `7d510308b74fa8d30c72bd856894918fa9319b34df8fcf6acb26918db436b054`.
+
+Raw closed candles: 15m/30m/1h **2,600/1,300/650**, ordered and unique, zero interval gaps, zero invalid OHLCV/negative volume. Historical-only data remains explicitly excluded from forward observations. Capture #518 occurred 2026-12-16 12:52:51 UTC (20:52:51 Manila).
+
+Recent scheduled capture creation intervals: #513→#514 **55m19s**, #514→#515 **56m54s**, #515→#516 **50m38s**, #516→#517 **44m31s**, #517→#518 **52m46s**. All exceed the 15-minute target. Current cron remains `7,12,22,27,37,42,52,57 * * * *` UTC and is best-effort, not a guaranteed 15-minute collector.
+
+## Classic Macro-Off #518 observation
+
+The compact evidence identifies `VIPRASOL_CLASSIC_MACRO_OFF`, with 7 factors and a 5/7 threshold. No new EMA9/21 crossover; no hypothetical direction or risk ladder was generated. Scores: 15m bull 4/7, bear 3/7; 30m bull 2/7, bear 4/7; 1h bull 0/7, bear 6/7. ADR14 **3,923.2857 USDC**, utilization **47.97%**. `originalViprasolVerified=false`, `discordEligible=false`, `automaticTrading=false`. This is a research observation, not a parity-certified signal.
+
+## Latest scheduled daily paper audit #35
+
+Downloaded `btc-paper-audit-49683935235`, artifact **16947632668**, **3,093 B**. ZIP CRC passed, JSON parsed, SHA-256 matched GitHub metadata: `4eb48fd991b8d45a97292ea976be8a5a0c840d771d3e34364f3b9c0ca9328a33`.
+
+The 24h forward sample has **16 read records**, **0 duplicate observations**. Observed unique closed bars 15m/30m/1h **16/15/15**; missing versus expected **80/33/9** (coverage **16.67%/31.25%/62.50%**). Internal gaps **77/28/7**; ledger-specific missing counts **77/31/8**. Continuous coverage is false.
+
+Hypothetical ledger: 15m **0** candidates, 30m **1** candidate / **1 closed SL**, 1h **0** candidates; open **0**, unresolved **0**, awaiting causal entry **0**. The sole 30m LONG had one forward bar, gross **-1.000R**, illustrative net **-1.118721R**. Fee assumption **7 bps one-way per side**, not measured execution. The 24h schedule diagnostic observed 16 successful scheduled runs, zero failed/incomplete, versus 192 configured opportunities; largest creation gap **122.05 minutes**. `exactMissedCronSlotsVerified=false`. All performance-sufficiency, profitability, original-parity, Discord and automatic-trading flags remain false. Zero trades or a tiny sample is not evidence of profitability.
+
+## Source, safeguards and next work
+
+Main capture workflow retains best-effort cron above, read-only public candle collection, research unit tests and four separate artifact uploads. Daily audit remains `28 23 * * *` UTC, uses Actions read permission and uploads a 90-day JSON audit. Classic Macro-Off remains EMA9/21, seven factors, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor provenance gating and BTC-only experimental Lab remain separate. Pine parity still requires independent checks for VWAP/session boundaries, HTF RSI merge, DMI/ADX initialization and ATR warmup.
+
+No deterministic source/test failure was found. No production source, scheduler, Pages, source settings, paid feed, secret, Discord alert, wallet order or trading permission changed. PR #206's existing exact-head offline CI previously passed at commit `9126de2b2e9036cda374b0c0c5e108d025b50141`; this new documentation commit requires its own CI result. Production main remains unchanged. Profitability remains unverified.
+
+---
+
 # December 16, 2026 — 16:59 Manila autonomous QA refresh
 
 Audit cutoff: 2026-12-16 16:59:50 Manila (08:59:50 UTC). Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Documentation-only update on PR #206 branch `qa/2026-12-13-capture-456-audit`; no production source, cron, Pages, settings, secrets or permissions changed.
