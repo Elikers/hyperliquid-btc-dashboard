@@ -6311,3 +6311,8 @@ Main capture cron remains `7,12,22,27,37,42,52,57 * * * *` UTC; daily audit cron
 ## PR/CI status
 
 This audit is appended to `PROJECT_STATE.md` and `HANDOFF.md` on the existing PR #206 branch only; production main remains unchanged. Exact-head CI must pass for the new docs commit before calling the documentation update verified. PR #206 remains open and unmerged.
+
+
+## Capture #508 cross-timeframe reconstruction addendum
+
+A post-download independent reconstruction grouped closed 15m candles into the #508 30m and 1h candles. It verified **1,299 complete 30m groups** and **649 complete 1h groups**, with **one partial/non-overlap boundary in each** and **zero OHLCV mismatches**. Maximum absolute floating-point difference was **3.64e-12**. This supplements the timestamp uniqueness, ordering, gap and OHLCV validation above; it does not establish forward strategy performance or original Pine parity.
