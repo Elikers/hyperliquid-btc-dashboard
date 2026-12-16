@@ -5941,3 +5941,37 @@ There are **25 successful main/event=schedule** daily audits. Latest remains [#3
 ## Safety and next work
 
 Workflows retain read-only permissions; daily collector has Actions read access. Classic Macro-Off remains EMA9/21, seven factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R. Original Pine parity still needs VWAP/session, HTF RSI merge, DMI/ADX initialization and ATR warmup verification. No source defect established; no production strategy, Pages, cron, secrets, paid feeds, Discord, wallet or live-trading changes. No profitability claim.
+
+
+# December 16, 2026 — 11:59 Manila autonomous QA refresh
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Re-read all four required production documents before this audit. Fresh Actions API inventory: **1,523 unique runs** across all 16 pages; **599 schedule, 615 pull_request, 307 push, 2 workflow_dispatch**; **1,508 success, 15 failure**. Failures: **7 pull_request and 8 push, zero schedule**. The 15 failures comprise 7 research-safety PR failures, 5 push failures (2 historical backtests, 1 daily audit, 2 research safety) and 2 initial Pages push failures. Push and pull_request successes are not prospective evidence.
+
+There are **501 successful main/event=schedule** captures, from first genuine scheduled capture [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) through [#507 / 49712163146](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49712163146). November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) remains a push smoke and is excluded. Across **500** capture intervals: min **38.05m**, median **62.65m**, P90 **105.98m**, P95 **122.05m**, max **164.67m**; **500/500** exceed 15m and **291** exceed 60m. Latest #506→#507 interval **43m40s**. Five capture run-number gaps: 15→17, 17→19, 20→22, 195→197, 279→281; these are run-number gaps, not proof of missed cron slots. Cron remains `7,12,22,27,37,42,52,57 * * * *` UTC and GitHub schedule remains best-effort.
+
+## Capture #507 actual artifacts
+
+Run #507 is completed success, event=schedule, branch main, production SHA above, created **2026-12-16 11:41:58 Manila**. Downloaded all four actual ZIPs; each ZIP CRC passed, JSON parsed, and independent ZIP SHA-256 matched GitHub artifact metadata:
+
+- Raw candles artifact **16960123412**, **154,214 B**, SHA-256 `387a82e8d9b36c0969f46012d5c493f881ce0205ec5cce821fa8a5c97a80aa8b`.
+- Historical-only artifact **16959299138**, **4,804 B**, SHA-256 `b6bdda419cbba1b93828f6a373f86c416b33dda0190d278b5ef5d3008fa8bef5`.
+- Classic paper evidence artifact **16959583445**, **921 B**, SHA-256 `42552ddb04bd285d9c9185a9865d0199de126227e02b9fea054bcb8922c91140`.
+- Liquidity Lab artifact **16960216568**, **718 B**, SHA-256 `312728627942f41eedf09a78b568e20c4fb70dfd95d8bba85260694d713fbabe`.
+
+Raw closed candles: 15m/30m/1h **2,600/1,300/650**, ordered unique timestamps, zero interval gaps, zero invalid OHLCV or negative volume. Cross-timeframe reconstruction: **1,300 complete 30m groups**, **649 complete + 1 partial 1h group**, zero mismatches. Historical-only archive explicitly marks `historicalOnly=true` and `recoveredCandlesAreForwardObservations=false`; exclude it from prospective evidence.
+
+Classic Macro-Off #507: 15m bull/bear **2/3**, 30m **1/4**, 1h **3/3**; no new EMA9/21 crossover. ADR14 **3,923.2857 USDC**, used ADR **21.03%**. All frames blocked by outside EU/US session and no-new-crossover. No hypothetical entry/risk ladder. Separate Macro-On eight-factor output remains blocked by unverified NQ1! provenance; BTC-only Lab remains experimental.
+
+## Scheduled daily paper audit
+
+There are **25 successful main/event=schedule** daily audits (#7–#35, excluding push-triggered run numbers #14/#16/#18/#19). Latest remains [#35 / 49683935235](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49683935235), created 2026-12-16 08:30 Manila, about 62m after its 07:28 Manila cron. Daily #36 is **not due** at this cutoff; next cron is Dec 16 23:28 UTC / Dec 17 07:28 Manila.
+
+Downloaded actual #35 artifact **16947632668**, **3,093 B**; ZIP CRC passed, JSON parsed, computed SHA-256 `4eb48fd991b8d45a97292ea976be8a5a0c840d771d3e34364f3b9c0ca9328a33` matches GitHub metadata. JSON: **16 read records, zero duplicate observations**; separate 24h coverage 15m/30m/1h **16/96, 15/48, 15/24** (16.67%, 31.25%, 62.50%), unobserved **80/33/9**. Internal missing bars **77/28/7**, leading **0/3/1**, trailing **3/2/1**. Ledger missing bars **77/31/8**. One hypothetical 30m LONG entered causally at a later observed bar open and closed after one forward bar at SL: **-1.0R gross, -1.11872R illustrative net**. Open/unresolved/awaiting-entry trades zero. Illustrative cost **7 bps one-way per side**, not measured execution. Stop-first, adverse gap, TP flags, dedup and DATA_GAP assumptions remain in JSON. All performanceSufficient, originalViprasolVerified, discordEligible, automaticTrading and profitableStrategyVerified flags are false. This sparse sample is not evidence of profitability.
+
+## Source, parity and safety
+
+Re-read main workflows and `research/classic_macro_off.py` / `research/classic_decision.py`. Macro-Off remains EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R; Macro-On eight-factor remains separate; experimental Lab remains separate. Original Pine parity remains unverified for VWAP/session boundaries, HTF RSI/security merge, DMI/ADX initialization and ATR warmup. No deterministic production source/test defect established; no production code, cron, Pages, strategy settings, secrets, paid feeds, Discord, wallet or trading permissions changed.
+
+## Documentation branch and CI
+
+PR [#206](https://github.com/Elikers/hyperliquid-btc-dashboard/pull/206) is open and unmerged; current head before this refresh was `9ddc70f522f3443eed25659a1076ffad6f93b841`. Exact-head research-safety run [#49706469370](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49706469370) completed success for that head. Production main remains unchanged. This refresh is appended to PROJECT_STATE.md and HANDOFF.md on the PR branch; the four source-of-truth files on main remain at their December 8 baseline until a reviewed merge.
