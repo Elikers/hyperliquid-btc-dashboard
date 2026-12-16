@@ -6599,3 +6599,37 @@ Capture #531 [49911393634](https://github.com/Elikers/hyperliquid-btc-dashboard/
 Cadence remains inadequate: all 524 intervals between scheduled capture successes exceed 15 minutes; median 61.75m, P90 104.93m, P95 119.93m, maximum 164.67m. Latest daily audit is still #35 [49683935235](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49683935235); #36 has not run at 05:59 Manila (configured 07:28 Manila). Its 16-record sample has zero duplicates, coverage 16/96, 15/48, 15/24, internal gaps 77/28/7, one 30m LONG closed SL after one forward bar (-1R gross, -1.118721R illustrative net), and a 7 bps/side fee hypothesis. All performance and authorization flags false. See [full audit](research/AUDIT_2026-12-17_0559_MANILA.md).
 
 No deterministic source/test defect was found; no source repair or production change was warranted. Macro-Off (EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R), separate Macro-On eight-factor, experimental BTC-only Lab, working Pages chart and source settings remain untouched. PR #206 is open/unmerged; this docs update requires exact-head CI and is not yet verified. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
+
+
+# December 17, 2026 — 06:59 Manila audit refresh
+
+Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Audit cutoff: 2026-12-17 06:59 Manila (2026-12-16 22:59 UTC). Read `PROJECT_STATE.md`, `DECISIONS.md`, `HANDOFF.md`, and `research/VERIFICATION_STATUS.md` from main before this refresh. Current main is newer than the Dec 8 verification-document baseline; the current head commit is a documentation refresh, not a new strategy release.
+
+## Full Actions inventory
+
+Fetched all 16 pages of `GET /repos/Elikers/hyperliquid-btc-dashboard/actions/runs?per_page=100&page=N`: 1,578 unique runs, events schedule 626 / pull_request 643 / push 307 / workflow_dispatch 2; outcomes success 1,563 / failure 15. All 15 failures are non-scheduled: 7 pull_request and 8 push; no scheduled failure in this returned inventory. Capture workflow has 527 successful main/event=schedule runs (run numbers #2–#533); daily paper audit has 25 successful main/event=schedule runs (#11–#35). Do not count the Nov 21 push smoke [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) as scheduled evidence; first genuine scheduled capture remains [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838).
+
+## Capture #533 actual artifact verification
+
+[Run #533 / 49925395961](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49925395961) is completed success, event=schedule, branch main, SHA `759bf4d563b9e8b079cff65b416ad4d3a75213e1`, created 2026-12-16 22:52:10 UTC / Dec 17 06:52:10 Manila. All four actual ZIP archives were downloaded and independently checked. ZIP CRC passed, JSON parsed, and each computed archive SHA-256 matched GitHub artifact metadata:
+
+- Raw candles artifact 17056348186, 154,204 B, SHA-256 `196348a934ac71fb921941911441f485883775c22427c894a979dc10ea76f587`.
+- Historical-only artifact 17058061255, 4,800 B, SHA-256 `8ca269dc322d90f7730bd319329418612a18656758436675c0cddd8af0620eff`.
+- Liquidity Lab artifact 17056787780, 735 B, SHA-256 `9f02ebfb8e0fd37b63e6155dcd89b0580252afa4c768054f4d694d89d29d552a`.
+- Compact paper evidence artifact 17057052463, 944 B, SHA-256 `ae028326ec87c0362ad13b1eac046b2273e100a9a94011bfe16c90c9db407fd4`.
+
+Raw closed candle counts are 2,600 / 1,300 / 650 for 15m / 30m / 1h. Each timeframe has unique ordered timestamps, zero interval gaps and no invalid OHLCV/negative volume. Historical-only recovery is excluded from prospective observations. The #533 forward record has no new EMA9/21 crossover: 15m bull 6/7, 30m bull 5/7, 1h bull 5/7; all frames report NO_NEW_EMA_CROSS. ADR14 3,923.2857 USDC; utilization 69.5081%. Original Viprasol parity remains false.
+
+## Cadence
+
+Across 527 successful scheduled captures, 526 intervals: minimum 31.15m, median 61.75m, P90 104.93m, P95 119.93m, maximum 164.67m. All 526/526 intervals exceed 15 minutes; 292 exceed 60 minutes. Five gaps occur in run-number sequence; these are not by themselves exact missed cron-slot counts. Latest #532→#533 interval is 36m27s. Current cron remains `7,12,22,27,37,42,52,57 * * * *` UTC and is best-effort, not a dependable 15-minute service.
+
+## Daily paper audit #35 actual JSON
+
+[Scheduled daily #35 / 49683935235](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49683935235), artifact 16947632668, `btc-paper-audit-49683935235`, 3,093 B, was downloaded. ZIP CRC passed; JSON parsed; computed SHA-256 `4eb48fd991b8d45a97292ea976be8a5a0c840d771d3e34364f3b9c0ca9328a33` matched GitHub metadata. JSON: 16 read records, 0 duplicate observations; unique 15m/30m/1h bars 16/15/15. Missing bars 77/31/8 (ledger); 24h expected 96/48/24, observed 16/15/15, missing 80/33/9, coverage 16.67%/31.25%/62.50%, internal gaps 77/28/7. Continuous coverage false.
+
+One 30m LONG was causally entered and stopped after one forward bar: gross -1.000R, illustrative net -1.118721R. Other timeframes had zero candidates. Open 0, unresolved 0, awaiting causal entry 0. Cost assumption 7 bps one-way per side, not measured execution. All performance, profitability, original-source parity, Discord and automatic-trading flags remain false. Daily #36 is not yet due at this cutoff (configured 23:28 UTC / 07:28 Manila).
+
+## Safeguards and next work
+
+Main capture cron and daily cron unchanged (`28 23 * * *` UTC for daily audit). Classic Macro-Off remains EMA9/21, seven factors with 5/7 threshold, ADR14, ATR14×1.5, 1R/2R/3R; Macro-On eight-factor and BTC-only Lab remain separate. No deterministic source/test failure was found; no source, cron, Pages, settings, secrets, Discord or wallet permissions changed. Continue independent Pine parity (VWAP/session, HTF RSI merge, DMI/ADX initialization, ATR warmup), observe candidate outcomes only with causal uninterrupted data, and investigate a dependable free collector without relaxing safeguards. Profitability remains unverified.
