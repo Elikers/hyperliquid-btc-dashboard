@@ -3562,3 +3562,37 @@ Ledger: 15m LONG **DATA_GAP** after one forward bar; 30m LONG **OPEN** after two
 Main capture workflow remains best-effort UTC cron `7,12,22,27,37,42,52,57 * * * *`; daily audit cron is `28 23 * * *`. Source inspected: `research/classic_macro_off.py` and `research/classic_decision.py`; Macro-Off remains EMA9/21, seven factors, 5/7 threshold, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor and BTC-only experimental Lab remain separate. No deterministic source/test failure was identified in #553; all 16 workflow steps passed. Existing PR #208 exact-head CI [#50059269468](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50059269468) passed on its then-current head; this new documentation commit will require its own CI result.
 
 Production main, Pages, source settings, cron, strategy, secrets and permissions unchanged. No paid feeds, live Discord alerts, wallet orders or automatic trading. Profitability and original Viprasol parity remain unverified.
+
+
+---
+
+# December 17, 2026 — 22:59 Manila autonomous audit (scheduled capture #554)
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1` (latest commit search result; PR #208 base SHA matches). Re-read all four required documents, then inspected the production workflows and research source on the PR branch. The connected GitHub per-commit Actions query confirms scheduled `Capture BTC research candles` run #554 [50076785095](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50076785095) completed successfully on `main` with the production SHA. All 16 job steps passed, including compile/test, closed-candle collection, seven-factor evaluation and four uploads. This query is scoped to the production commit; a complete repository-wide `actions/runs?per_page=100` pagination was not available through the connected GitHub functions in this run, so no new total-run or all-history failure count is asserted.
+
+## Capture #554 actual archive verification
+
+Downloaded all four actual artifact ZIPs, tested ZIP CRC, parsed every JSON member, and independently computed SHA-256; all four digests exactly match GitHub artifact metadata:
+
+- Raw `btc-research-candles-50076785095`, artifact **17126188491**, **154,137 B**, SHA-256 `4dda434b68116dcf7e89f65540a1b6dcf42ff397af272088d380129ad262ded6`.
+- Compact paper evidence `btc-paper-evidence-50076785095`, artifact **17126702481**, **913 B**, SHA-256 `eeda5d82828f0031a5ed294bc131d0209c4e0c04e8733568f9fc45c60bee03bb`.
+- Liquidity Lab `btc-liquidity-forward-50076785095`, artifact **17126048553**, **721 B**, SHA-256 `1b85f3bf26ebe9424355cc6373fbda20c4d03c6e73e81e309f0ab7be0bb74410`.
+- Historical-only `btc-historical-candles-50076785095`, artifact **17125943544**, **4,784 B**, SHA-256 `d9b3c41e42e93e5daaece8d5b5619da46bdca8b9c27e4475fb0ceeea7b1dbe93`.
+
+Raw closed bars: 15m/30m/1h **2,600/1,300/650**. Independent checks found ordered unique timestamps, zero interval gaps and zero invalid OHLCV. Reconstructed from 15m: **1,300/1,300** complete 30m groups and **649** complete 1h groups plus two partial/non-overlap boundaries; zero OHLCV mismatches. Historical archive flags `historicalOnly=true` and `recoveredCandlesAreForwardObservations=false`. Lab flags `prospectivelyObserved=true`, `futureOutcomeKnown=false`, `profitabilityClaimAllowed=false`.
+
+## Classic Macro-Off #554
+
+The actual compact evidence JSON records no new EMA9/21 crossover on any timeframe, so no hypothetical direction or risk ladder was emitted. Bull/bear scores: 15m **2/7 vs 5/7**; 30m **3/7 vs 3/7**; 1h **6/7 vs 0/7**. ADR14 **3,976.43 USDC**, utilization **52.5346%**. The source still labels original Viprasol verification false. Classic settings remain EMA9/21, seven factors/5-of-7, ADR14, ATR14×1.5 and 1R/2R/3R; Macro-On eight-factor and BTC-only Lab remain separate.
+
+## Scheduled daily paper audit
+
+The latest scheduled daily-audit run returned for the production SHA is still #36 [49935873205](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49935873205); no #37 appeared in the per-commit scheduled results at this cutoff. The actual `btc-paper-audit-49935873205` ZIP (artifact **17063350589**, **3,522 B**) was downloaded again. ZIP CRC passed, JSON parsed, and SHA-256 `52038b0bf990674772fc9559ccbd6004c5bebe8508d37ebd9aa5c512a17cfad9` matched GitHub metadata.
+
+JSON: **33 read records**, **9 duplicate observations**. Unique 24h coverage: 15m **32/96** (64 missing, 33.33%); 30m **32/48** (16 missing, 66.67%); 1h **23/24** (1 missing, 95.83%). No timeframe has continuous 24h coverage. Ledger: one 15m LONG `DATA_GAP` (one forward bar), one 30m LONG `OPEN` (two forward bars), zero closed/resolved trades, two unresolved; both R values null. Illustrative fee hypothesis is **7 bps one-way per side**, not measured execution. All performance sufficiency, profitability, original Viprasol, Discord and automatic-trading flags remain false. Zero closed trades is not profitability evidence.
+
+## Cadence and limitations
+
+Artifact creation timestamps for #553 and #554 are 13:44:35Z and 14:32:41Z respectively (approximately **48m06s** apart); this is an artifact-creation interval, not an exact scheduled-slot audit. The configured best-effort capture cron remains `7,12,22,27,37,42,52,57 * * * *` UTC. The cadence objective remains unmet. The complete Actions endpoint pagination and exhaustive failure reconciliation were not available through the connected GitHub function surface, so older inventory totals are not presented as fresh. Push smoke #44898036259 remains a push event and excluded; first genuine scheduled capture #44897289838 remains the provenance anchor.
+
+Main capture workflow is `.github/workflows/btc-forward-capture.yml`; daily audit is `.github/workflows/btc-paper-audit.yml`. Source review confirms seven-factor Macro-Off remains distinct from eight-factor Macro-On and experimental Lab. No deterministic source/test failure was found. Production source, Pages, schedule, settings and permissions were not changed. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading. Original Pine parity and profitability remain unverified.
