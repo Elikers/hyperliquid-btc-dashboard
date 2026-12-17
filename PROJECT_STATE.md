@@ -1,3 +1,19 @@
+# December 17, 2026 — 17:59 Manila autonomous audit (capture #547)
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Full 17-page Actions inventory: **1,613 unique runs**; **644 schedule, 660 pull_request, 307 push, 2 workflow_dispatch**; **1,598 success, 15 failure**. All failures are non-scheduled (7 PR, 8 push); zero scheduled failures.
+
+There are **541 successful main/event=schedule** captures through #547 [50019856082](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50019856082), from first scheduled #44897289838. Across 540 intervals: min **27.13m**, median **61.52m**, P90 **104.75m**, P95 **119.62m**, max **164.67m**; all 540 exceed 15m, 294 exceed 60m. Latest #546→#547: **53m49s**. Five run-number gaps remain unproven missed cron slots. November 21 #44898036259 is a push smoke, excluded.
+
+Capture #547 completed schedule/success on main at 17:23:05 Manila. All 16 steps passed. Four downloaded ZIPs passed CRC/JSON and SHA-256 metadata comparison: raw artifact 17098333375 (154,098 B; `500ff9cc9414bf9fb996778085cc48c831532e85aea58ac753df690577b8d5ed`); historical-only 17098119071 (4,763 B; `6438d6594f572631a8a4a446d20d7ac4d12a6e742f1a7e4d12c3447e790c8e45`); Lab 17098308551 (718 B; `7a0a7393c49ed4f770c4d93a516c05cdcd5ba44bca79925eefd2aff77dcd5087`); Classic evidence 17098388374 (904 B; `f35b7ab166b2e0a5281556412e872fd31d963110cef0bbec1346b48103986315`). Raw 15m/30m/1h: 2,600/1,300/650 bars, zero duplicates, gaps, ordering or OHLCV defects.
+
+Classic Macro-Off #547: bull/bear 15m 1/5, 30m 3/4, 1h 5/1; no new EMA9/21 crossover. ADR14 3,976.43 USDC, utilization 38.2756%. No hypothetical direction or ladder. Macro-On eight-factor and experimental Lab remain separate; original Pine parity unverified.
+
+Latest real scheduled daily audit remains #36 [49935873205](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49935873205); #37 has not run. Re-downloaded artifact 17063350589 (3,522 B; SHA-256 `52038b0bf990674772fc9559ccbd6004c5bebe8508d37ebd9aa5c512a17cfad9`), CRC/JSON/digest passed. 33 read records, 9 duplicates; 24h coverage 15m 32/96 (64 missing), 30m 32/48 (16 missing), 1h 23/24 (1 missing); no continuous timeframe. Two unresolved causal candidates: 15m LONG DATA_GAP (one forward bar, entry 43,800, stop 43,355.48) and 30m LONG OPEN (two bars, entry 44,119, stop 43,549.08); zero closed, R null. Fee hypothesis 7 bps one-way per side; all performance/profitability/original-source/Discord/automatic-trading flags false. Zero closed trades is not profitability evidence.
+
+Production source, schedule, Pages and settings unchanged. No paid feeds, secrets, live alerts or wallet orders. Full details: [audit report](research/AUDIT_2026-12-17_1759_MANILA.md).
+
+---
+
 # December 17, 2026 — 16:59 Manila autonomous audit (capture #546)
 
 Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Re-read PROJECT_STATE.md, DECISIONS.md, HANDOFF.md and research/VERIFICATION_STATUS.md before inspecting workflows and strategy source. Fetched all 17 pages of the requested Actions API: **1,611/1,611 unique runs**; events **643 schedule, 659 pull_request, 307 push, 2 workflow_dispatch**; outcomes **1,596 success, 15 failure**. All 15 failures are non-scheduled: 7 pull_request and 8 push; zero scheduled failures in the returned inventory.

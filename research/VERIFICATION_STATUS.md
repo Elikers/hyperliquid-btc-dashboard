@@ -1,3 +1,15 @@
+# December 17, 2026 — 17:59 Manila verification refresh (capture #547)
+
+Latest full Actions inventory: 1,613 unique; 644 schedule, 660 pull_request, 307 push, 2 dispatch; 1,598 success, 15 failures (7 PR, 8 push, zero scheduled). 541 successful main/event=schedule captures from first #44897289838 through #547 [50019856082](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50019856082). Across 540 intervals: min 27.13m, median 61.52m, P90 104.75m, P95 119.62m, max 164.67m; all exceed 15m. Push smoke #44898036259 is excluded.
+
+Capture #547's four actual ZIPs were downloaded, CRC-tested, JSON-parsed and SHA-256 matched to GitHub metadata. Raw candles: 2,600/1,300/650 unique ordered 15m/30m/1h bars; zero interval gaps or OHLCV defects. Classic Macro-Off: 15m 1/5, 30m 3/4, 1h 5/1; no new EMA cross; ADR14 3,976.43 USDC, utilization 38.2756%.
+
+Daily #36 [49935873205](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49935873205) is still latest scheduled audit. Actual JSON artifact CRC/parse/SHA verified: 33 records, 9 duplicate observations; 15m 32/96, 30m 32/48, 1h 23/24; missing 64/16/1. One 15m DATA_GAP candidate and one 30m OPEN candidate, both unresolved, zero closed; illustrative fees 7 bps one-way per side. All performance/profitability and live-authorization flags false.
+
+Full report: `research/AUDIT_2026-12-17_1759_MANILA.md`. Cadence remains inadequate; no exact missed cron slots inferred. Production source/Pages/settings unchanged; no live alerts or wallet orders.
+
+---
+
 # December 17, 2026 — 14:59 Manila autonomous audit (capture #544)
 
 Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. All four durable documents were read before source/Actions inspection. Retrieved all 17 pages of the requested Actions endpoint: 1,606/1,606 unique runs. Event counts: 641 schedule, 656 pull_request, 307 push, 2 workflow_dispatch; outcomes 1,591 success and 15 failure. All 15 failures are non-scheduled (7 pull_request, 8 push); zero scheduled failures in this inventory.
