@@ -3755,4 +3755,4 @@ The actual #535 `research_candidates.json` has separate `viprasolClassicMacroOff
 
 ## CI, docs and safeguards
 
-Production workflows/source/settings/Pages unchanged. Capture #535 and daily #36 ran their compile/unit-test gates successfully. PR #206 remains open/unmerged at head `2f046beaf9f57b3ce4a5f3e702c0957a7e2eb948`; exact-head combined status has no checks, so no PR CI pass is claimed. This audit is appended to the existing PR branch for review. No paid feeds, secrets, live Discord alerts, wallet orders, auto-trading or profitability claims.
+Production workflows/source/settings/Pages unchanged. Capture #535 and daily #36 ran their compile/unit-test gates successfully. PR #206 remains open and unmerged. Research Safety CI was queued after this documentation update; its exact-head result must be checked before merge. This audit is appended to the existing PR branch for review. No paid feeds, secrets, live Discord alerts, wallet orders, auto-trading or profitability claims.
