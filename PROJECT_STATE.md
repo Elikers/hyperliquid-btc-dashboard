@@ -1,3 +1,15 @@
+# December 18, 2026 — 02:59 Manila audit refresh
+
+Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Full Actions inventory: **1,638/1,638**; **657 schedule, 672 pull_request, 307 push, 2 workflow_dispatch**; **1,623 success, 15 failures** (7 PR, 8 push, zero scheduled). There are **554 successful main/event=schedule** captures through #560. Across 553 intervals: min 27.13m, median 61.25m, P90 104.67m, max 164.67m; all exceed 15m, 294 exceed 60m. First genuine schedule #44897289838; #44898036259 remains a push smoke and excluded.
+
+Capture #560 [50126646492](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50126646492) is a successful main/schedule run at 02:29:37 Manila. Four actual archives downloaded; CRC, JSON and SHA-256 metadata checks passed. Raw 15m/30m/1h bars 2,600/1,300/650; unique ordered timestamps, no interval gaps or invalid OHLCV. Independent aggregation: 1,299 complete 30m and 649 complete 1h groups, zero mismatches, one partial boundary each. See `research/AUDIT_2026-12-18_0259_MANILA.md` for artifact IDs/digests and detailed calculations.
+
+Latest actual scheduled daily audit remains #36 [49935873205](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49935873205); 26 scheduled audits #7–#36 are successful. Actual JSON archive verified (CRC/JSON/SHA-256). It has 33 read records, 9 duplicates; exact 24h unique coverage 15m 32/96 (64 missing), 30m 32/48 (16 missing), 1h 23/24 (1 missing). Two hypothetical candidates: 15m LONG DATA_GAP after 1 forward bar; 30m LONG OPEN after 2; zero closed/resolved. 7 bps one-way fee remains illustrative. All performance/profitability/parity/alert/trading flags false. Daily #37 is not yet due at cutoff (23:28 UTC / 07:28 Manila).
+
+Capture cron remains best-effort and does not meet 15-minute cadence. Macro-Off remains EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R; Macro-On eight-factor and experimental Lab remain separate. No production source, Pages, schedule, strategy settings or permissions changed. Profitability and original Viprasol parity remain unverified.
+
+---
+
 # December 18, 2026 — 01:59 Manila autonomous audit (scheduled capture #559)
 
 Fresh cutoff: 2026-12-18 01:59:50 Manila (2026-12-17 17:59:50 UTC). Required main documents PROJECT_STATE.md, DECISIONS.md, HANDOFF.md and research/VERIFICATION_STATUS.md were read before inspection. Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; this refresh is documentation-only on PR #208.
