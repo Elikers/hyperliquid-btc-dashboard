@@ -1,3 +1,14 @@
+## Verification addendum — all four #552 archives downloaded (20:59 Manila)
+
+The initial audit note listed GitHub digests for the three non-raw archives before their downloads completed. This addendum supersedes that caveat: all three were subsequently downloaded and independently checked. ZIP CRC, JSON parsing and SHA-256 comparison all passed for **all four** #552 artifacts:
+
+- Raw candles: 154,144 B; `d9af996b5e53d0ab2527de613390db2a90404ea6c6d63a5cb1787079e456044b`.
+- Liquidity Lab: 727 B; `d732fc131c5798bf07922b7a62969cbd4c5b08fcb4de286a23f07403cc670dc7`.
+- Compact paper evidence: 926 B; `4794a6f37522a006ebdedae11cf14e3b2971b906a62fed8e3fc7f0104998aa70`.
+- Historical-only: 4,766 B; `d5be9581df1b754abb2a75dd5932d0d9f5cf598aa01a225800b8183dbcc155a1`.
+
+The compact paper evidence JSON confirms all three timeframes have no new EMA9/21 crossover; bull scores 6/7, bear scores 1/7 (15m), 0/7 (30m, 1h), ADR14 3,976.43 USDC, and no hypothetical trade/risk ladder. Original parity, Discord eligibility and automatic trading remain false.
+
 # December 17, 2026 — 20:59 Manila autonomous audit (capture #552)
 
 Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Full Actions API inventory: **1,621/1,621 unique runs**. Events: **649 schedule, 663 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **1,606 success, 15 failure**. All 15 failures are non-scheduled (7 pull_request, 8 push); no scheduled failure in the full inventory. Push/pull_request runs are never counted as scheduled research.
