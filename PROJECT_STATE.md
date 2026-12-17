@@ -1,3 +1,19 @@
+# December 17, 2026 — follow-up: capture #539
+
+After the #538 audit snapshot, the commit-scoped schedule listing surfaced a newer successful capture: [#539 / 49963942707](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/49963942707), main/event=schedule, same production SHA `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. All 16 capture job steps passed, including compileall and unit tests. Artifact metadata timestamps are 2026-12-17 03:00:29–03:00:31 UTC (11:00:29–11:00:31 Manila). #538→#539 artifact creation interval is 43m03s, still well beyond 15 minutes.
+
+Downloaded all four actual #539 ZIPs; ZIP CRC passed, JSON parsed and local SHA-256 matched GitHub metadata:
+- Raw candles artifact 17075670877, 154,101 B, SHA-256 `670e06519179639d5e6c900180b0a4e5ef9cadf3dcbd6dc15a3759ccaf4a2902`.
+- Historical-only artifact 17074812449, 4,791 B, SHA-256 `4e866c62f46a11ce79ebbab715a76cbbc910a014cbe1bdb78889417954a8b2d0`.
+- Liquidity Lab artifact 17073939184, 705 B, SHA-256 `8b1a158fefc66c9d7452fbff6287321d0a12ed1dcd017fd9491a78cb2edb904e`.
+- Classic evidence artifact 17074977215, 900 B, SHA-256 `e69fec580f93cd2a7d6f8d6b2241e86909ff3ece138d3d9c4eeb63582c4a4193`.
+
+Raw closed candles remain 2,600/1,300/650 (15m/30m/1h), unique ordered, zero interval gaps and zero invalid OHLCV after numeric conversion. Cross-timeframe reconstruction passed with 1,300 complete 30m groups and 650 complete 1h groups, zero partial boundaries and zero mismatches. Classic Macro-Off: 15m 6/7 bull, 30m 5/7 bull, 1h 6/7 bull; no new EMA9/21 crossover on any timeframe. All are blocked by session and/or no-crossover gates; no hypothetical direction or risk ladder. ADR14 3,976.4286 USDC, utilization 38.2756%.
+
+A fresh commit-scoped schedule query returned 100 runs: 84 capture, 4 daily audit and 12 other research workflows; all 100 were successful. This is only the connector's SHA-scoped subset, not a repository-wide Actions inventory. Latest daily audit remains #36; #37 is not yet due at this observation. The #36 ledger remains 2 candidates, one DATA_GAP and one OPEN, zero closed/resolved; coverage and flags are unchanged. No profitability inference.
+
+---
+
 # December 17, 2026 — 10:59 Manila audit refresh
 
 Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Repository-wide Actions inventory remains unverified: the connected GitHub integration exposes commit-scoped runs (up to 100 per SHA/event), not the requested repository-wide paginated endpoint. Do not infer repo-wide totals or historical failure counts from this subset. Push/pull_request are excluded from scheduled evidence. [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) is a Nov 21 push smoke; [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) is the first genuine scheduled capture.
