@@ -4225,3 +4225,15 @@ Daily audit history: 27 successful main/schedule runs (#7–#37), 9 successful p
 Classic Macro-Off remains EMA9/21, seven factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and BTC-only Lab remain separate. Original Pine parity remains unverified. No production code defect warranted a change. PR #208 exact-head CI for the prior head passed; new report commit `63738c00c4f5c3dcc52b8ea28dc0e58cb5a2219a` has CI queued in [run #50291027597](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50291027597).
 
 No production, Pages, scheduler, strategy, paid-feed, secrets, Discord, wallet or automatic-trading changes. No profitability claim.
+
+
+# December 18, 2026 — 21:59 Manila autonomous QA refresh
+
+Latest report: [research/AUDIT_2026-12-18_2159_MANILA.md](research/AUDIT_2026-12-18_2159_MANILA.md). Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`.
+
+- Complete 17-page Actions inventory: **1,679 unique**; 668 schedule, 702 pull_request, 307 push, 2 workflow_dispatch; 1,664 success, 15 failures (7 PR, 8 push, zero scheduled failures).
+- **561 successful main/event=schedule captures** (#2–#567), 560 intervals; min 27.13m, median 61.23m, P90 104.78m, P95 122.05m, max 392.13m. Every interval exceeded 15m. Latest #567 [run 50295539232](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50295539232) is a successful scheduled main run; no #568 by the 21:59 Manila cutoff.
+- All four #567 ZIPs independently downloaded, CRC/JSON checked and SHA-256 matched GitHub metadata. Candle counts 2,600/1,300/650; ordered unique timestamps, no interval gaps or invalid OHLCV.
+- Daily workflow: 27 successful schedule, 9 successful push, 1 failed push, zero failed schedule. #37 remains latest genuine scheduled audit; #38 not present.
+- #37 JSON: 30 read records, 7 duplicates; 24h coverage 29/96, 29/48, 22/24; missing 67/19/2; ledger missing 56/14/0; candidates/open/closed/resolved 0/0/0/0; illustrative 7 bps one-way-per-side cost; all sufficiency/profitability flags false. Schedule subreport 30/192 configured opportunities, exact missed slots unverified.
+- Classic Macro-Off settings preserved; original Viprasol parity remains unverified. Macro-On and experimental Lab remain separate. No production/scheduler/Pages/trading permissions changed.
