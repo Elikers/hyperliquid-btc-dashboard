@@ -4370,3 +4370,24 @@ Daily audit history: 27 successful main/schedule runs (#7–#37), 9 successful p
 Classic Macro-Off remains EMA9/21, seven factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and BTC-only Lab remain separate. Original Pine parity remains unverified. No production code defect warranted a change. PR #208 exact-head CI for the prior head passed; new report commit `63738c00c4f5c3dcc52b8ea28dc0e58cb5a2219a` has CI queued in [run #50291027597](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50291027597).
 
 No production, Pages, scheduler, strategy, paid-feed, secrets, Discord, wallet or automatic-trading changes. No profitability claim.
+
+
+# December 18, 2026 — 21:59 Manila handoff refresh
+
+Read `PROJECT_STATE.md`, `DECISIONS.md`, `HANDOFF.md` and `research/VERIFICATION_STATUS.md` on main before this audit. Full evidence: [research/AUDIT_2026-12-18_2159_MANILA.md](research/AUDIT_2026-12-18_2159_MANILA.md).
+
+## Current verified state
+- Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; no production files or settings changed.
+- Actions inventory: 1,679 unique runs, 668 schedule / 702 pull_request / 307 push / 2 dispatch; 1,664 success, 15 failures (7 PR, 8 push, no scheduled failures).
+- Capture: 561 successful main/event=schedule runs #2–#567; 560 intervals, median 61.23m, all above 15m, maximum 392.13m. Latest #567 run 50295539232 at 20:29:57 Manila; no #568 by 21:59. All four #567 archives independently passed ZIP CRC, JSON parsing and SHA-256 metadata comparison; 15m/30m/1h bars 2,600/1,300/650, no duplicates, interval gaps or invalid OHLCV.
+- Daily audit: 27 successful scheduled, 9 successful push, 1 failed push, zero failed scheduled. #37 run 50186811159 remains latest genuine scheduled audit. Actual JSON archive independently verified; 30 reads, 7 duplicate observations; 24h coverage 29/96, 29/48, 22/24; missing 67/19/2; ledger missing 56/14/0; no hypothetical trades; 7 bps one-way-per-side illustrative fee assumption; performance and profitability flags false.
+- Daily schedule subreport: 30 observed scheduled executions against 192 configured opportunities; ratio 15.625%; largest observed gap 65.67m; exact missed cron slots not verified.
+
+## Next steps
+1. Verify exact-head Research Safety CI for the latest documentation-only PR commit.
+2. Inspect capture #568 and daily audit #38 when they actually appear; distinguish schedule from push/PR/dispatch.
+3. Investigate a dependable free collector if cadence remains inadequate; do not change production cron or introduce paid feeds without authorization.
+4. Continue independent numerical Classic Macro-Off reference vectors (EMA9/21, seven factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R); investigate VWAP/session boundaries, HTF RSI merge, DMI/ADX and ATR warmup.
+5. Preserve separate eight-factor Macro-On and experimental BTC-only Lab. No live Discord, secrets, wallet orders or automatic trading.
+
+Original Viprasol parity and profitability remain unverified. Zero trades and incomplete coverage are not profitability evidence.
