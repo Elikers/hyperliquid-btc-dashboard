@@ -1,3 +1,13 @@
+# December 18, 2026 — 08:59 Manila audit refresh
+
+Production main verified: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Full Actions API inventory: 1,654 unique runs; 665 schedule, 680 pull_request, 307 push, 2 workflow_dispatch; 1,639 success and 15 failures (7 pull_request, 8 push, zero scheduled failures). There are 559 successful main/event=schedule capture runs through #565. Across 558 intervals, min 27.13m, median 61.17m, P90 104.67m, P95 119.62m, max 213.13m; every interval exceeds 15m and 295 exceed 60m. Latest #564→#565 gap: 213m08s. #565 [50195393335](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50195393335) succeeded at 08:46 Manila on production main. Its four downloaded ZIPs passed CRC, JSON and SHA-256 metadata checks. Raw 15m/30m/1h bars 2,600/1,300/650 are unique, ordered, gap-free and OHLCV-valid; independent 15m reconstruction found zero mismatches in 1,299 complete 30m and 649 complete 1h groups.
+
+Latest scheduled daily audit #37 [50186811159](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50186811159) succeeded. Its actual JSON archive passed CRC, parsing and SHA-256 verification. It has 30 read records, 7 duplicates, ledger unique bars 30/30/23 and missing bars 56/14/0 (15m/30m/1h); zero hypothetical candidates/open/closed/resolved trades. Separate 24h coverage is 29/96, 29/48 and 22/24, with no continuous timeframe. The 7 bps one-way fee is illustrative only; all sufficiency/profitability flags false. Do not infer profitability from zero trades or sparse observations. Historical #44898036259 is push smoke; #44897289838 is the first genuine scheduled capture.
+
+See `research/AUDIT_2026-12-18_0859_MANILA.md` for artifact IDs, hashes, detailed coverage, replay assumptions and source checks. Macro-Off remains EMA9/21, seven factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and experimental Lab remain separate; original Viprasol parity and profitability remain unverified. No production source, Pages, scheduler, settings, secrets or permissions changed. Research-only: no paid feeds, live Discord alerts, wallet orders or automatic trading.
+
+---
+
 # December 18, 2026 — 06:59 Manila audit refresh
 
 Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Cutoff: 06:59:51 Manila / 2026-12-17 22:59:51 UTC. Documentation-only update on PR #208; no production changes.
