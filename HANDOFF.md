@@ -1,3 +1,15 @@
+# December 18, 2026 — 17:59 Manila autonomous QA refresh
+
+Latest verified audit: [research/AUDIT_2026-12-18_1759_MANILA.md](research/AUDIT_2026-12-18_1759_MANILA.md). Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`.
+
+- Full Actions inventory: 1,670/1,670 runs; 667 schedule, 694 pull_request, 307 push, 2 workflow_dispatch; 1,655 success, 15 failures (7 PR, 8 push, zero schedule failures).
+- 560 successful main/event=schedule candle captures; latest #566 [run 50236185726](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50236185726). Raw ZIP independently downloaded, CRC/JSON validated and SHA-256 matched GitHub. 2,600/1,300/650 closed bars on 15m/30m/1h, no duplicates, interval gaps or invalid OHLCV.
+- 27 successful main/event=schedule daily audits. Correction: 37 total workflow executions include 10 push-triggered executions; only 27 are scheduled. Latest scheduled #37 [run 50186811159](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50186811159). Actual ZIP CRC, JSON and SHA-256 verified.
+- Daily #37: 30 read records, 7 duplicate observations; strict 24h coverage 29/96, 29/48, 22/24; missing 67/19/2. Zero hypothetical candidates/open/closed/resolved trades. 7 bps one-way cost is illustrative only; all sufficiency/profitability flags false.
+- Capture #566 is 4h02m old at cutoff; cadence target remains unmet. No #567; no scheduled failures. GitHub cron is best-effort.
+- Classic Macro-Off preserved: EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and Lab remain separate; original Viprasol parity and profitability unverified.
+- No production code, Pages, scheduler, strategy settings, paid feeds, secrets, Discord alerts, wallet orders or automatic trading changed.
+
 # December 18, 2026 — 14:59 Manila autonomous QA refresh
 
 Production `main` remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. This is a documentation-only update on PR #208 branch `audit/2026-12-17-capture538-daily36`; no production source, workflow, Pages, scheduler or strategy settings changed.
