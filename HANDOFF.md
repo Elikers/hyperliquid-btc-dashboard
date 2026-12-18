@@ -1,3 +1,16 @@
+# December 18, 2026 — 21:59 Manila autonomous QA refresh
+
+Latest report: [research/AUDIT_2026-12-18_2159_MANILA.md](research/AUDIT_2026-12-18_2159_MANILA.md). Production `main` remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`.
+
+- Complete 17-page Actions inventory: **1,679 unique**; 668 schedule, 702 pull_request, 307 push, 2 workflow_dispatch; 1,664 success, 15 failures (7 PR, 8 push, zero scheduled).
+- **561 successful main/event=schedule captures** (#2–#567), 560 intervals; min 27.13m, median 61.23m, P90 104.78m, P95 122.05m, max 392.13m. All intervals exceeded 15m. Latest #567 [run 50295539232](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50295539232); no #568 by cutoff.
+- All four #567 ZIPs independently downloaded, CRC/JSON checked and SHA-256 matched GitHub metadata. Candle counts 2,600/1,300/650; ordered unique timestamps, zero interval gaps and invalid OHLCV.
+- Daily workflow: 27 successful schedule, 9 successful push, 1 failed push, zero failed schedule. #37 remains latest genuine scheduled audit; #38 not present. Actual #37 JSON: 30 reads, 7 duplicates; 24h coverage 29/96, 29/48, 22/24; missing 67/19/2; ledger missing 56/14/0; candidates/open/closed/resolved 0/0/0/0; illustrative 7 bps one-way-per-side cost; all sufficiency/profitability flags false.
+- #37 schedule-health subreport: 30 observed scheduled runs / 192 configured cron opportunities (15.625% ratio); largest observed gap 65.67m; exact missed cron slots unverified.
+- Classic Macro-Off settings preserved; original Viprasol parity remains unverified. Macro-On and experimental Lab remain separate. No production, Pages, scheduler or trading permission changes.
+
+---
+
 # December 18, 2026 — 18:59 Manila autonomous QA refresh
 
 Latest report: [research/AUDIT_2026-12-18_1859_MANILA.md](research/AUDIT_2026-12-18_1859_MANILA.md). Production `main` remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`.
