@@ -1,3 +1,8 @@
+
+
+# December 18, 2026 — 23:59 Manila audit refresh
+
+Latest verified scheduled capture remains #567 (20:29:57 Manila); no #568 by 23:59:51 Manila. 561 successful main/event=schedule captures, 560 intervals, all >15 minutes; median interval 61.25 minutes, maximum 392.13 minutes. Complete Actions inventory: 1,684 unique; 1,669 success, 15 failures (7 PR, 8 push, zero schedule). Daily audit #37 remains latest genuine scheduled daily run; #38 is not yet due (next 07:28 Manila Dec 19). Five current artifacts (four capture #567 plus daily #37) passed ZIP CRC, JSON parsing and SHA-256 checks. Daily #37: 30 records, 7 duplicates, 15m 29/96, 30m 29/48, 1h 22/24 coverage; zero hypothetical candidates/trades; 7 bps illustrative one-way-per-side fee; all performance/profitability flags false. See `research/AUDIT_2026-12-18_2359_MANILA.md`. PR #208 remains open/unmerged; prior exact-head CI #50321726845 passed for 0d7a2a7. No production changes or live trading permissions.
 # December 18, 2026 — 22:59 Manila autonomous QA refresh
 
 Latest report: [research/AUDIT_2026-12-18_2259_MANILA.md](research/AUDIT_2026-12-18_2259_MANILA.md). Production `main` remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`.
