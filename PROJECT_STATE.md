@@ -1,3 +1,16 @@
+# December 18, 2026 — 18:59 Manila autonomous QA refresh
+
+Latest report: [research/AUDIT_2026-12-18_1859_MANILA.md](research/AUDIT_2026-12-18_1859_MANILA.md). Production `main` remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`.
+
+- Complete Actions inventory: **1,673/1,673 unique**; 667 schedule, 697 pull_request, 307 push, 2 dispatch; 1,658 success, 15 failures (7 PR, 8 push, zero scheduled failures).
+- **560 successful main/event=schedule captures** (#2–#566). Median interval 61.20m; all 559 intervals exceed 15m; max 311.22m. Latest #566 [run 50236185726](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50236185726) is 5h02m old at cutoff; no #567.
+- **27 genuine scheduled daily audits** out of 37 total executions: 9 push successes and 1 push failure are excluded. Latest scheduled #37 [run 50186811159](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50186811159). Previously independently verified JSON: 30 reads, 7 duplicates; strict 24h coverage 29/96, 29/48, 22/24; missing 67/19/2; zero hypothetical candidates/open/closed/resolved; illustrative 7 bps one-way fee; all performance/profitability flags false.
+- Capture #566 four artifact metadata digests inspected; prior audit independently validated raw candle ZIP (2,600/1,300/650 bars, no duplicate/gap/invalid OHLCV). This run's connector did not expose binary ZIP download, so no fresh hash recomputation is claimed.
+- PR #208 head `830e257` passed Research Safety CI [#50272040621](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50272040621). Latest report and this refresh are on the PR branch, not production main.
+- Classic Macro-Off preserved (EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R); Macro-On eight-factor and experimental Lab remain separate. Original Viprasol parity and profitability unverified. No live trading/alerts, secrets or paid feeds.
+
+---
+
 # December 18, 2026 — 17:59 Manila autonomous QA refresh
 
 Latest verified audit: [research/AUDIT_2026-12-18_1759_MANILA.md](research/AUDIT_2026-12-18_1759_MANILA.md). Production `main` remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`.
