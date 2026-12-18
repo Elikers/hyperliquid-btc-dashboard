@@ -4208,3 +4208,20 @@ Re-read current `.github/workflows/btc-forward-capture.yml`, `.github/workflows/
 PR #208 exact-head Research Safety CI for `38c7ed03327a0d6f6b7342bf0734ceb52d2370b1` passed in [run #50244697458](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50244697458). PR remains open/unmerged; production main unchanged. Full details: `research/AUDIT_2026-12-18_1559_MANILA.md`.
 
 Safety: no paid feeds, secrets, live Discord alerts, wallet orders, automatic trading or profitability claims.
+
+
+---
+
+## December 18, 2026 — 19:59 Manila autonomous QA
+
+Latest audit report: [research/AUDIT_2026-12-18_1959_MANILA.md](research/AUDIT_2026-12-18_1959_MANILA.md). Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`.
+
+All 17 Actions API pages: 1,675 unique runs (667 schedule, 699 pull_request, 307 push, 2 workflow_dispatch); 1,660 success, 15 failures (7 PR, 8 push, zero scheduled). There are 560 successful main/event=schedule candle captures through #566. The latest #566 is 362.1 minutes old at cutoff; all 559 intervals exceed 15 minutes (median 61.20m, maximum 311.22m). No #567 appeared.
+
+Downloaded all four #566 ZIP artifacts and the #37 daily-audit ZIP. Every ZIP CRC passed; JSON parsed; independently calculated SHA-256 matched GitHub artifact metadata. #566 raw candles contain 2,600/1,300/650 unique ordered 15m/30m/1h bars with no interval gaps or invalid OHLCV.
+
+Daily audit history: 27 successful main/schedule runs (#7–#37), 9 successful push runs, 1 failed push run (#1), zero scheduled failures. #37 JSON: 30 read records, 7 duplicate observations; strict 24h coverage 29/96, 29/48, 22/24 (missing 67/19/2); ledger-specific missing 56/14/0; zero hypothetical candidates/open/closed/resolved trades. Illustrative fee hypothesis 7 bps one-way per side. All sufficiency/profitability flags false.
+
+Classic Macro-Off remains EMA9/21, seven factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and BTC-only Lab remain separate. Original Pine parity remains unverified. No production code defect warranted a change. PR #208 exact-head CI for the prior head passed; new report commit `63738c00c4f5c3dcc52b8ea28dc0e58cb5a2219a` has CI queued in [run #50291027597](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50291027597).
+
+No production, Pages, scheduler, strategy, paid-feed, secrets, Discord, wallet or automatic-trading changes. No profitability claim.
