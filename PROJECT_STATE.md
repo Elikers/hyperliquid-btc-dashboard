@@ -1,3 +1,17 @@
+# December 18, 2026 — 17:59 Manila autonomous QA refresh
+
+Latest verified audit: [research/AUDIT_2026-12-18_1759_MANILA.md](research/AUDIT_2026-12-18_1759_MANILA.md). Production `main` remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`.
+
+## Current Actions evidence
+- All 17 pages: 1,670/1,670 unique runs; 667 schedule, 694 pull_request, 307 push, 2 workflow_dispatch; 1,655 success, 15 failures (7 PR, 8 push, zero scheduled failures).
+- 560 successful main/event=schedule capture runs. Latest #566 [run 50236185726](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50236185726). Its raw artifact ZIP was downloaded; CRC and JSON checks passed; independently computed SHA-256 matched GitHub metadata. 15m/30m/1h bars: 2,600/1,300/650, unique/ordered, no interval gaps or invalid OHLCV.
+- 27 successful main/event=schedule daily audits. Correction: 37 total daily-audit workflow executions include 10 push-triggered runs (9 success, 1 failure); only 27 are genuine scheduled audits. Latest scheduled #37 [run 50186811159](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50186811159); its actual JSON ZIP passed CRC, parsing and independent SHA-256 verification.
+- Daily #37: 30 read records, 7 duplicates; strict 24h coverage 29/96, 29/48, 22/24; missing 67/19/2; zero hypothetical candidates/open/closed/resolved trades. 7 bps one-way fee is illustrative, not measured. All performance sufficiency and profitability flags false.
+- Capture #566 is 4h02m old at the cutoff; no #567. 15-minute cadence remains unmet despite zero scheduled failures. GitHub Actions cron is best-effort.
+
+## Strategy and safety
+Classic Macro-Off remains EMA9/21, seven factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and experimental Lab remain separate. Original Viprasol parity and profitability remain unverified. No production source, Pages, scheduler, strategy settings, paid feeds, secrets, Discord alerts, wallet orders or automatic trading changed.
+
 # December 18, 2026 — 14:59 Manila autonomous QA refresh
 
 Production `main` remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. This is a documentation-only update on PR #208 branch `audit/2026-12-17-capture538-daily36`; no production source, workflow, Pages, scheduler or strategy settings changed.
