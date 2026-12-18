@@ -1,3 +1,15 @@
+# December 19, 2026 — 01:59 Manila audit refresh
+
+Latest verified scheduled capture is #568 [50353857951](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50353857951), main/event=schedule success at 01:50:48 Manila on production SHA `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. All 16 job steps passed. All four actual ZIPs were downloaded; ZIP CRC, JSON parsing and archive SHA-256 versus GitHub digest passed. Raw 15m/30m/1h counts 2,600/1,300/650; ordered, unique, contiguous and OHLCV reconstruction passed.
+
+Complete 17-page Actions inventory: 1,687 unique; 669 schedule, 709 pull_request, 307 push, 2 workflow_dispatch; 1,672 success, 15 failures (7 PR, 8 push, zero schedule). 562 successful main/event=schedule captures, 561 intervals; min 27.13m, median 61.25m, P90 104.93m, P95 122.05m, max 392.13m; all 561 exceed 15m. Latest #567→#568 gap 320.85m. 15-minute collection objective remains unmet.
+
+Latest genuine scheduled daily audit remains #37 [50186811159](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50186811159); #38 not yet due (07:28 Manila). Its actual archive was downloaded again and SHA-256 matched metadata. 30 records, 7 duplicates; strict coverage 15m 29/96, 30m 29/48, 1h 22/24; ledger-specific missing 56/14/0. Zero candidates/open/closed/resolved; 7 bps one-way-per-side illustrative fee; all performance/profitability flags false. Push #44898036259 remains a smoke, not schedule; #44897289838 is first scheduled capture.
+
+Full details: `research/AUDIT_2026-12-19_0159_MANILA.md`. Prior PR #208 Research Safety CI passed on head a21c569; this new audit commit requires exact-head CI. PR #208 remains open/unmerged. No production changes or live trading permissions.
+
+---
+
 
 
 # December 18, 2026 — 23:59 Manila audit refresh
