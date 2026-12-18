@@ -4493,3 +4493,8 @@ Re-read `btc-forward-capture.yml`, `btc-paper-audit.yml`, `classic_macro_off.py`
 ### PR/CI
 
 This refresh is added to the existing documentation-only PR #208 branch, not production main. PR #208 remains open/unmerged; head before this refresh was `e3b07f58c6ea2bcdfbfd27ba47bbd94b1e6e4f91`. Its Research Safety run [#50355858021](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50355858021) passed all nine steps on that head. The new documentation revision requires its own CI result before it can be called verified.
+
+
+## December 19, 2026 — 05:59 Manila handoff
+
+See `research/AUDIT_2026-12-19_0559_MANILA.md`. Main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; PR #208 remains documentation-only. Actions inventory: 1,693 unique, 670 schedule, 714 pull_request, 307 push, 2 dispatch; 15 failures, all non-scheduled. Capture #569 is the latest genuine main/schedule success; 563 successful scheduled captures, all 562 intervals >15m (median 61.25m). All four #569 actual archives passed CRC and SHA-256 metadata checks; raw 15m/30m/1h counts 2,600/1,300/650, no duplicates/gaps/invalid OHLCV. Daily #37 is latest scheduled audit; #38 not yet due. Daily JSON: 30 reads, 7 duplicates, 24h coverage 29/96, 29/48, 22/24; zero hypothetical trades; 7 bps illustrative one-way fee; all performance/profitability flags false. Continue investigating a dependable free 15-minute collector and independent Classic Macro-Off parity; preserve Macro-On and Lab separately. No paid data, secrets, live Discord, wallet orders or automatic trading. Original Viprasol parity and profitability remain unverified.
