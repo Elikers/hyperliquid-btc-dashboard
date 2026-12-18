@@ -1,3 +1,16 @@
+# December 18, 2026 — 22:59 Manila autonomous QA refresh
+
+Latest report: [research/AUDIT_2026-12-18_2259_MANILA.md](research/AUDIT_2026-12-18_2259_MANILA.md). Production `main` remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`.
+
+- Complete 17-page Actions inventory: **1,683 runs**, 668 schedule, 706 pull_request, 307 push, 2 workflow_dispatch; 1,668 success and 15 failures (7 PR, 8 push, zero scheduled).
+- **561** successful main/event=schedule captures #2–#567; 560 intervals: min 27.13m, median 61.25m, P90 104.78m, P95 122.05m, max 392.13m. All 560 exceed 15m. Latest #567 [50295539232](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50295539232); no #568 by 22:59:51 Manila; latest age 149.9m.
+- All four #567 archives and daily #37 archive independently downloaded, CRC-tested, JSON-parsed and SHA-256 matched. Raw candles 2,600/1,300/650; zero duplicate timestamps, interval gaps or invalid OHLCV.
+- Daily audit: 37 total runs = 27 successful schedule, 9 successful push, 1 failed push; zero scheduled failures. #44898036259 remains push smoke; #44897289838 first scheduled capture.
+- Daily #37 actual JSON: 30 reads, 7 duplicate observations; closed-candle coverage 15m 29/96 (67 missing), 30m 29/48 (19 missing), 1h 22/24 (2 missing). Separate ledger aggregation uniqueClosedBars 30/30/23 and missingBars 56/14/0; do not conflate fields. Candidates/open/closed/resolved 0/0/0/0; 7 bps one-way-per-side illustrative cost. All performance/profitability flags false.
+- Schedule subreport: 30 observed schedule runs / 192 current-cron opportunities; 30 successes, no failures; largest observed creation gap 65.67m; exact missed cron slots unverified.
+- Classic Macro-Off unchanged: EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On and experimental Lab remain separate; original Viprasol parity unverified.
+- PR #208 exact-head Research Safety [#50310773236](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50310773236) passed syntax/offline tests and no-live-alert check. PR remains open/unmerged. No production source, Pages, scheduler, strategy settings, paid feeds, secrets, Discord alerts, wallet orders or automatic trading changed.
+
 # December 18, 2026 — 21:59 Manila autonomous QA refresh
 
 Latest report: [research/AUDIT_2026-12-18_2159_MANILA.md](research/AUDIT_2026-12-18_2159_MANILA.md). Production `main` remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`.
