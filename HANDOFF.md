@@ -4810,3 +4810,16 @@ Re-read main capture/audit workflows and Classic Macro-Off/decision modules. Mac
 PR #208 remains open/unmerged at head `fdaf7c8d88adcaa680d6eee2ee9555b3c7389011`. Exact-head Research Safety CI [#50484883800](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50484883800) is completed success. This audit did not add a new source change or require new CI. Main-branch documentation remains stale until PR #208 is merged.
 
 No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
+
+
+---
+
+# December 19, 2026 — 21:59 Manila audit correction
+
+Full 18-page Actions inventory rechecked: **1,720 unique runs** (677 schedule, 734 pull_request, 307 push, 2 workflow_dispatch); **1,705 success, 15 failures, zero incomplete**. All 15 failures are non-scheduled (7 pull_request, 8 push). This corrects the 20:59 snapshot by one run: 1,719/733 PR/1,704 success was understated. The 566 successful main/event=schedule captures through #572 and 28 scheduled daily audits through #38 are unchanged. All 565 capture intervals exceed 15m (median 61.37m, P90 106.53m, max 392.13m); latest #572 is 2h55m49s old at cutoff. No #573 or daily #39 appears.
+
+Capture #572 [50479550354](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50479550354): all job steps succeeded. Re-downloaded all four ZIPs; CRC/JSON and independent SHA-256 matched GitHub metadata. Raw candles 2,600/1,300/650 (15m/30m/1h), unique/ordered/contiguous, valid OHLCV. Daily #38 [50431196502](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50431196502) JSON re-downloaded and independently CRC/JSON/SHA-256 verified: 5 read records, 0 duplicates, rolling 24h coverage 5/96, 5/48, 5/24; missing 91/43/19; ledger-specific missing 71/34/15; candidates/open/closed/resolved 0/0/0/0; 7 bps one-way-per-side illustrative cost; all sufficiency/profitability/eligibility flags false. Exact missed cron slots unverified.
+
+Current source and focused tests were inspected. Classic Macro-Off EMA9/21, 7-factor 5/7, ADR14, ATR14×1.5, 1R/2R/3R unchanged; #572 scores 5/1, 5/1, 6/0 with no new crossover and weekend blocks. Macro-On eight-factor and BTC-only Lab remain separate. Original Pine parity remains unverified. No deterministic source/test failure; no code or production changes. No paid feeds, secrets, live alerts, wallet orders or automatic trading.
+
+Detailed report: [research/AUDIT_2026-12-19_2159_MANILA.md](research/AUDIT_2026-12-19_2159_MANILA.md). Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; PR #208 remains documentation-only and unmerged.
