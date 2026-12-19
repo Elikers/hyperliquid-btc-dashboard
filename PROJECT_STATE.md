@@ -1,3 +1,13 @@
+# December 19, 2026 — 14:59 Manila autonomous QA
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Fresh full Actions inventory: 1,713 unique runs (675 schedule, 729 pull_request, 307 push, 2 dispatch); 1,698 success and 15 failures, all non-scheduled (7 PR, 8 push). There are 565 successful main/event=schedule capture runs; all 564 intervals exceed 15m (median 61.37m, P90 106.50m, max 392.13m). Latest #571 [50450654202](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50450654202) passed all 16 steps, but was 73m18s old at cutoff. Its four actual ZIP archives passed CRC, JSON parsing and SHA-256 comparison with GitHub metadata. Raw 15m/30m/1h candles: 2,600/1,300/650, zero duplicates/gaps; cross-timeframe reconstruction has zero mismatches.
+
+Daily audit #38 [50431196502](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50431196502) is a genuine main/event=schedule success; all 28 scheduled daily audits in the returned inventory succeeded. Its actual JSON archive passed CRC, parsing and SHA-256. It contains only five observations per timeframe in 24h: 15m 5/96, 30m 5/48, 1h 5/24; missing 91/43/19, zero duplicate observations, no continuous coverage. Ledger-specific missing counts 71/34/15. Candidates/open/closed/resolved 0/0/0/0. Illustrative fees 7 bps per side; all profitability/performance flags false. Daily #39 is not yet due at cutoff.
+
+The Nov 21 #44898036259 remains push smoke only; #44897289838 is first genuine scheduled capture. Classic Macro-Off remains EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5 and 1R/2R/3R; Macro-On eight-factor and experimental Lab remain separate. VWAP/session, ADR day-boundary, HTF RSI merge, DMI/ADX and ATR warmup parity remain unverified. No deterministic code defect found; no production changes. Prior PR #208 exact-head CI #50451974805 passed on prior head; new docs need CI. Full detail: `research/AUDIT_2026-12-19_1459_MANILA.md`.
+
+---
+
 # December 19, 2026 — 12:59 Manila autonomous QA
 
 Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Audit cutoff: 2026-12-19 12:59:52 Manila (04:59:52 UTC). Re-read the four required project documents, inspected current main workflows and Classic Macro-Off/decision source, fetched all 18 pages of the repository Actions API, and independently downloaded the #570 capture and #38 daily-audit archives.
