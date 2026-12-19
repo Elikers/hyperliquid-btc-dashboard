@@ -1,3 +1,34 @@
+# December 20, 2026 — 02:59 Manila autonomous QA refresh
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. This refresh is documentation-only on PR #208's audit branch; production main, Pages, workflows, scheduler and strategy settings are unchanged.
+
+## Current Actions and scheduled provenance
+
+GitHub reports **1,725 total Actions runs**, one more than the 01:59 audit. The newly added run is [#50520807591](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50520807591), a successful `pull_request` research-safety run on PR #208's exact head—not a scheduled capture. Reconciled counts are **678 schedule, 738 pull_request, 307 push, 2 workflow_dispatch**; **1,710 success, 15 failure**, zero incomplete. The 15 failures remain non-scheduled (7 PR, 8 push); no scheduled failure is known. Capture #44898036259 remains a November 21 **push** smoke; #44897289838 remains the first genuine scheduled capture.
+
+The latest successful main/event=schedule `Capture BTC research candles` remains **#573** [50507239412](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50507239412), created 2026-12-19 15:50:33 UTC. The current-main schedule lookup returned 83 matching runs, newest #573; no #574 was present at the 02:59 Manila cutoff. There remain **567** successful scheduled captures through #573 and **566/566** measured intervals above 15 minutes; prior distribution remains min 27.13m, median 61.38m, P90 106.97m, P95 128.32m, max 392.13m. #572→#573 was 286m32s. At cutoff #573 was 3h09m18s old. The cron is best-effort and still fails the 15-minute objective.
+
+## Fresh binary revalidation: capture #573 and daily #38
+
+Downloaded all four actual #573 ZIPs again. ZIP CRC passed and every contained JSON parsed; independently computed SHA-256 matched the current GitHub artifact metadata:
+
+- Raw candles artifact 17317461788, 153,655 B, `47401dc8ab9640fd605f382fbe92acc45e8e590be306ffcb5b5e7195f76fd7f9`.
+- Historical-only artifact 17317258174, 4,691 B, `1ca39983b8e6051094f3ab5db5ca30b774b857cf28bd6c727b1dfc70797256ab`.
+- Liquidity Lab artifact 17316984614, 728 B, `0eb70025644c46b9f5ea1d9760aad35a9cc08e52411205ce388d806a68b38e53`.
+- Compact evidence artifact 17317263243, 917 B, `7e28a27d1e6f93f9c85727108ed98ebe12ace647fa27b08e5c345789221f189e`.
+
+Raw candles: 15m/30m/1h **2,600/1,300/650**, all ordered, unique, contiguous and valid OHLCV; zero interval gaps and invalid records. Cross-timeframe reconstruction in the artifact reports 1,299 complete 30m groups and 649 complete 1h groups, one partial/non-overlap boundary per aggregation and zero mismatches. Historical-only candles remain segregated and are not forward observations.
+
+Re-downloaded actual daily audit #38 artifact 17285559184 (2,546 B). ZIP CRC and JSON parsing passed; SHA-256 `cff54cfdfb6fbde0e11c0684a2fcf473f9a23cec034a909d5879f96ef5011176` matches GitHub metadata. It reports 5 read records, 0 duplicate observations; observed 15m/30m/1h bars **5/5/5**, missing **91/43/19**, coverage **5.21%/10.42%/20.83%**; ledger-specific missing **71/34/15**. Candidates/open/closed/resolved = **0/0/0/0**. Illustrative fees remain 7 bps one-way per side, not measured execution. All performance sufficiency and profitability flags are false. Daily #39 is not due until 07:28 Manila (23:28 UTC Dec 19).
+
+## Strategy and CI state
+
+Capture #573's separate Classic Macro-Off evidence retains EMA9/21, seven factors, 5/7 threshold, ADR14, ATR14×1.5 and 1R/2R/3R. Each timeframe scored bull 5/7, bear 1/7; no new EMA crossover; weekend and no-crossover gates blocked candidates. Macro-On eight-factor remains provenance-gated and separate; BTC-only Lab remains experimental. Original Pine parity and profitability remain unverified.
+
+PR #208 exact-head run [#50520807591](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50520807591) completed successfully for commit `9541db7734940c21ed9c4ba76d95b987124b63d3`. The PR remains open and unmerged. No deterministic production defect was established, so no production code, scheduler, Pages, source settings, secrets, Discord alerts, wallet orders or trading permissions changed.
+
+---
+
 # December 19, 2026 — 19:59 Manila autonomous QA
 
 Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. This refresh is documentation-only on PR #208 branch `audit/2026-12-17-capture538-daily36`; production main, Pages, workflows, scheduler and source settings are unchanged.
