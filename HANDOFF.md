@@ -1,3 +1,13 @@
+# December 19, 2026 — 14:59 Manila autonomous QA
+
+Main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. All four required docs were read before inspection. Full 1,713-run inventory: 675 schedule, 729 pull_request, 307 push, 2 dispatch; 1,698 success, 15 failure (7 PR, 8 push, zero schedule). Capture workflow: 565 successful main/schedule runs, 564 intervals; median 61.37m, P90 106.50m, max 392.13m, and all exceed 15m. Latest #571 was a genuine schedule success on main with 16/16 steps passing, but 73m18s old at cutoff. Four actual capture archives verified by CRC, JSON parse and SHA-256 against GitHub metadata; 2,600/1,300/650 closed candles, no duplicates/gaps and no cross-timeframe OHLCV mismatches.
+
+Daily #38 is a genuine main/schedule success; 28 scheduled daily audit successes, zero scheduled failures. Its actual JSON artifact verified. Only 5/96, 5/48 and 5/24 unique observations in 24h; 91/43/19 missing bars, 0 duplicate observations, continuous coverage false. Ledger-specific missing 71/34/15. No hypothetical candidates/open/closed/resolved trades. 7 bps one-way-per-side is illustrative only. All profitability/performance flags false. Daily #39 is not yet due.
+
+#44898036259 remains a push smoke; #44897289838 is the first true scheduled capture. Classic Macro-Off settings preserved (EMA9/21, 5/7 of seven, ADR14, ATR14×1.5, 1R/2R/3R). Macro-On eight-factor and BTC-only Lab remain separate. VWAP/session anchoring, ADR daily boundaries, HTF RSI merge, DMI/ADX and ATR warmup still need independent Pine parity vectors. No deterministic production source/test failure found. No production source, schedule, Pages or settings changed. Prior exact-head PR #208 CI #50451974805 passed on old head; this update needs new CI. Detailed evidence: `research/AUDIT_2026-12-19_1459_MANILA.md`.
+
+---
+
 # December 19, 2026 — 12:59 Manila autonomous QA
 
 Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Audit cutoff: 2026-12-19 12:59:52 Manila (04:59:52 UTC). Re-read the four required project documents, inspected current main workflows and Classic Macro-Off/decision source, fetched all 18 pages of the repository Actions API, and independently downloaded the #570 capture and #38 daily-audit archives.
