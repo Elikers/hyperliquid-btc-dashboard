@@ -1,3 +1,17 @@
+# December 19, 2026 — 18:59 Manila autonomous QA
+
+# December 19, 2026 — 18:59 Manila autonomous QA
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Re-read PROJECT_STATE.md, DECISIONS.md, HANDOFF.md and research/VERIFICATION_STATUS.md from main before inspecting workflows, source, PR and Actions.
+
+## Complete Actions API reconciliation
+
+Fetched all 18 pages of `GET /repos/Elikers/hyperliquid-btc-dashboard/actions/runs?per_page=100&page=N`: **1,716 unique runs**. Event totals: **676 schedule, 731 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **1,701 success, 15 failure, 0 incomplete**. All 15 failures are non-scheduled (7 pull_request, 8 push); no scheduled failure appears in the complete returned inventory.
+
+Full evidence: `research/AUDIT_2026-12-19_1859_MANILA.md`.
+
+---
+
 # December 19, 2026 — 17:59 Manila autonomous QA
 
 Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Freshly fetched all 18 pages of the requested Actions API: **1,715 unique runs**, 675 schedule successes, 723 pull_request successes, 299 push successes, 2 workflow_dispatch successes; 15 failures (7 pull_request, 8 push), zero scheduled failures, and one schedule run with no conclusion at cutoff. The November 21 #44898036259 is a push smoke, not scheduled evidence; #44897289838 is the first genuine scheduled capture.
