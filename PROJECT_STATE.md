@@ -24,7 +24,7 @@ Capture #576 forward evidence has checksum `322967ddce05078037159ad2d0182667a12e
 
 ## Daily paper audit — #39 overdue and absent
 
-Latest actual scheduled daily audit remains [#38](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50431196502), created 2026-12-19 02:22:29 UTC. Full inventory has **28 successful main/event=schedule daily audits** through #38 and no #39. Configured daily cron is `28 23 * * *` UTC (07:28 Manila); at the 09:59 Manila cutoff on Dec 20, the expected #39 was **2h31m overdue**. This is a missing scheduled execution, not a recorded failed execution. The complete Actions inventory shows zero scheduled failures.
+Latest actual scheduled daily audit remains [#38](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50431196502), created 2026-12-19 02:22:29 UTC. The inventory initially showed #38 as latest; a follow-up fetch then found [daily #39](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50567994262), a genuine main/event=schedule run created 2026-12-20 02:01:08 UTC / 10:01:08 Manila. It was **queued** (job also queued) when checked, approximately 2h33m after the configured 07:28 Manila cron. Therefore #39 is delayed/queued, not absent and not failed. The inventory contains zero scheduled failures. Its artifact and outcome remain unverified until completion.
 
 Downloaded actual #38 artifact `btc-paper-audit-50431196502`, artifact **17285559184**, **2,546 B**. ZIP CRC and JSON parse passed; computed SHA-256 `cff54cfdfb6fbde0e11c0684a2fcf473f9a23cec034a909d5879f96ef5011176` matched GitHub metadata.
 
