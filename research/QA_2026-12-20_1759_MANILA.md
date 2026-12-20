@@ -27,7 +27,7 @@ Latest Classic Macro-Off observation in #577: 15m bull/bear 5/1; 30m 4/3; 1h 0/5
 
 ## Scheduled daily paper audit
 
-There are 23 successful main/event=schedule `BTC paper research daily audit` executions (#7–#39), no scheduled failures. Latest [#39 / 50567994262](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50567994262); #40 is not yet due (workflow cron 23:28 UTC daily). Push/manual runs are excluded.
+There are 29 successful main/event=schedule `BTC paper research daily audit` executions (#7–#39), no scheduled failures. Latest [#39 / 50567994262](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50567994262); #40 is not yet due (workflow cron 23:28 UTC daily). Push/manual runs are excluded.
 
 Downloaded actual `btc-paper-audit-50567994262`, artifact 17342181535, 2,551 B. ZIP CRC and JSON parsing passed; SHA-256 `0588572833669f5904a3855f5cc3fef91bc3292bcad2d935f5bfd6d42e7cb02f` matched GitHub metadata.
 
