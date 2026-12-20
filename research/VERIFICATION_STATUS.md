@@ -1,3 +1,39 @@
+# December 21, 2026 — 03:59 Manila autonomous audit refresh
+
+Fresh connected-GitHub cutoff: 2026-12-21 03:59:51 Manila / 2026-12-20 19:59:51 UTC. All four required project documents were read before this refresh. Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; no production source, workflow, Pages, or strategy settings were changed.
+
+## Actions API and scheduled provenance
+
+Fetched all 18 pages of `GET /repos/Elikers/hyperliquid-btc-dashboard/actions/runs?per_page=100&page=N`: **1,773/1,773 unique runs**. Events: **688 schedule, 776 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **1,758 success, 15 failure**. All failures are non-scheduled: **7 pull_request and 8 push**; zero scheduled failures. The November 21 #44898036259 is a push smoke, not scheduled evidence. First genuine scheduled capture remains #44897289838.
+
+There are **573 successful main/event=schedule** `Capture BTC research candles` executions through #579. Across 572 intervals: minimum **27.13m**, median **61.50m**, P90 **110.25m**, P95 **136.62m**, maximum **392.13m**; **572/572** exceed 15 minutes and **309** exceed 60 minutes. #578→#579 was **281.03m**. Latest #579 / run **50657102878** was created 2026-12-20 17:31:02 UTC / 2026-12-21 01:31:02 Manila; at cutoff it was **148.82m old** and #580 was absent. Cron remains `7,12,22,27,37,42,52,57 * * * *` UTC and best-effort. Fifteen-minute collection is not achieved.
+
+## Capture #579 actual artifact verification
+
+Downloaded all four actual ZIPs, checked ZIP CRC, parsed JSON and independently computed SHA-256; all digests matched GitHub artifact metadata:
+
+- Raw candles artifact **17377539491**, **153,614 B**, SHA-256 `d6725f4dbc4eb59d0680920d35a88ed4d74f0d7ae000c029ffe74bad633dc0ce`.
+- Historical-only artifact **17377733858**, **4,626 B**, SHA-256 `fa0e1e460a734425af66dbab033e00ffad76cfb562b3204013f1bffb34e6fb87`.
+- Compact evidence artifact **17378038284**, **929 B**, SHA-256 `c42c9bdfac66a01bc49076428829a3962028452b07256c757af835b99e8d2b51`.
+- Liquidity Lab artifact **17378541394**, **719 B**, SHA-256 `58928ba1f03b311e97ef1f88850335c2ff71215bdb21e0b744fc89f0bb627ee9`.
+
+Raw closed candles: 15m/30m/1h **2,600/1,300/650**, unique ordered timestamps, zero interval gaps and zero invalid OHLCV. Compact evidence: ADR14 **2,614.29 USDC**, utilization **56.19%**; 15m bull/bear **5/1**, 30m **6/0**, 1h **4/2**. 30m raw LONG crossover was blocked by weekend; other frames had no new crossover. No hypothetical direction/risk ladder. Source/Pine parity remains unverified.
+
+## Latest scheduled daily paper audit
+
+There are **29 successful main/event=schedule** daily audits (#7–#39); #39 / run **50567994262** remains latest. #40 was not yet due at cutoff (configured 23:28 UTC / 07:28 Manila). Downloaded actual artifact **17342181535** (`btc-paper-audit-50567994262`, **2,551 B**); ZIP CRC passed, JSON parsed, computed SHA-256 matched GitHub metadata (`0588572833669f5904a3855f5cc3fef91bc3292bcad2d935f5bfd6d42e7cb02f`).
+
+JSON reports **6 read records, 0 duplicate observations**. 24h coverage 15m/30m/1h: **6/96, 6/48, 6/24** (6.25%, 12.5%, 25%); missing **90/42/18** (internal missing **72/34/15**). Hypothetical candidates/open/closed/unresolved **0/0/0/0**. Illustrative one-way cost hypothesis **7 bps per side**, not measured execution. All `performanceSufficient`, profitability, originalViprasolVerified, Discord and automaticTrading flags are false. Zero trades and sparse coverage are not profitability evidence.
+
+## Source, CI and safeguards
+
+Re-read main capture and daily-audit workflows plus `research/classic_macro_off.py` and `research/classic_decision.py`. Capture workflow still compiles and runs the research unit suite before collecting; run #579's 16/16 steps succeeded. Macro-Off settings remain EMA9/21, 7 factors, 5/7 threshold, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor provenance gate and experimental BTC-only Lab remain separate. No deterministic source/test failure was established.
+
+PR #209 remains open and unmerged; head **21b6ad41d3b95d37c32004e347fc5d61a56e8e5d**. Exact-head CI run **#50666739367** completed successfully (offline-tests success). This documentation branch is not production main. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading. Profitability and original Pine parity remain unverified.
+
+
+---
+
 # December 21, 2026 — 01:59 Manila autonomous audit refresh
 
 Fresh connected-GitHub audit. Read all four required project documents before inspecting current main, source and Actions. Production main remains 759bf4d563b9e8b079cff65b416ad4d3a75213e1. The open documentation PR #209 head before this refresh was 904ad1cd42de44fdce676245337eba998d9f4eb5; its exact-head research-safety CI run #50653871641 completed successfully. PR #209 remains open/unmerged and targets main.
