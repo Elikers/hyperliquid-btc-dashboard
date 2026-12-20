@@ -3539,3 +3539,14 @@ Downloaded the actual `btc-paper-audit-47720147425` archive (artifact **16017022
 ## Source and safety
 
 Inspected main capture workflow and `research/classic_macro_off.py`, plus the #359 generated evidence. Capture cron remains `7,12,22,27,37,42,52,57 * * * *` UTC and is not a reliable 15-minute collector. Classic Macro-Off remains EMA9/21, seven factors with 5/7 threshold, ADR14, ATR14×1.5 and 1R/2R/3R. No deterministic production source/test failure was established; no source, cron, Pages, strategy settings, permissions or secrets changed. No paid feeds, live Discord alerts, wallet orders or automatic trading.
+
+
+---
+
+# December 20, 2026 — 16:59 Manila verification delta
+
+The full Actions inventory is **1,751 unique runs** across 18 pages: 685 schedule, 757 pull_request, 307 push, 2 workflow_dispatch; 1,736 success and 15 failure. All failures are non-scheduled (7 PR, 8 push). Successful main/event=schedule capture count remains **571** through #577. All 570 measured intervals exceed 15 minutes (median 61.40m, P95 132.38m, maximum 392.13m). At cutoff 16:59:51 Manila, #577 (2026-12-20 14:35:32 Manila) was **144.32 minutes old** and #578 was absent. This is a stale-collection condition despite zero scheduled failures.
+
+Capture #577's four actual ZIPs were freshly downloaded, CRC-tested and JSON-parsed; all SHA-256 digests matched GitHub artifact metadata. Raw candle counts 15m/30m/1h are 2,600/1,300/650, with zero duplicate timestamps, interval gaps or invalid OHLCV. Daily audit #39 remains the latest genuine scheduled audit; #40 is not yet due. Its actual JSON has 6 records, 0 duplicate observations, ledger missing bars 72/34/15, 24h coverage missing 90/42/18, 0 candidates/open/closed/resolved trades, illustrative 7 bps one-way fees, and all performance/profitability flags false. The audit's six scheduled captures versus 192 configured opportunities are not exact missed-slot proof.
+
+PR #209 remains open and unmerged. Its prior exact-head commit `de3c700596e93fbc1bd40c6b3535c0a89464ba23` passed `offline-tests` (run 50594216721). The current documentation refresh is on the same PR branch and requires its own final-head CI verification. Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. No source/workflow/Pages/strategy/trading settings changed. Classic Macro-Off, separate Macro-On eight-factor and experimental Lab remain preserved; original Pine parity and profitability remain unverified.
