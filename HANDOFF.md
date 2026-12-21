@@ -4404,3 +4404,14 @@ The successful main/event=schedule daily audit count remains **30**, #7–#40. L
 The #582 raw candle artifact **17401454466** was downloaded again. ZIP CRC passed; archive SHA-256 **3f90a5e42f7a9ecce956331b6192f26d97edffcd68d167126d51d884385c1f91** matches GitHub metadata. JSON has 2,600/1,300/650 closed bars for 15m/30m/1h; all timestamps unique and ordered, with zero interval gaps and no invalid OHLCV found in the earlier full validation. The other three capture artifacts retain their metadata digests and prior successful verification.
 
 Current main is still **759bf4d563b9e8b079cff65b416ad4d3a75213e1**. Main workflow definitions were re-read: capture cron `7,12,22,27,37,42,52,57 * * * *` UTC and daily audit cron `28 23 * * *` UTC. Classic Macro-Off remains EMA9/21, 7 factors / 5-of-7, ADR14, ATR14×1.5 and 1R/2R/3R; Macro-On eight-factor and experimental BTC-only Lab remain separate. No deterministic production source/test failure was found. No production code, cron, Pages, settings, secrets, Discord or wallet permissions changed. PR #209 remains open and unmerged; documentation remains on its PR branch, not main.
+
+
+# December 21, 2026 — 19:59 Manila QA checkpoint
+
+Actions inventory: 1,802 unique runs (696 schedule, 797 pull_request, 307 push, 2 workflow_dispatch; 1,787 success, 15 failure). All failures are non-scheduled: 7 pull_request and 8 push. 577 successful main/event=schedule captures through #583, 576 intervals; all exceed 15m, 313 exceed 60m, maximum 421.30m. Latest #583 / 50773307592 was created 17:46:42 Manila and is about 2h13m old at checkpoint. #44898036259 is push smoke only; #44897289838 is first genuine scheduled capture.
+
+Daily audit: 30 successful main/event=schedule runs #11–#40; zero scheduled failures. Latest #40 / 50713821957. #41 is due Dec 22 07:28 Manila, not overdue at this checkpoint. Previously inspected #40 JSON: 5 records, zero duplicates; coverage 5/96, 5/48, 5/24; missing 91/43/19; hypothetical candidates/open/closed/unresolved 0/0/0/0; illustrative fees 7 bps per side; performanceSufficient false on all timeframes. Five observations and zero trades do not prove profitability.
+
+Capture #583 artifact metadata reports four archives: raw 153,458 B, historical 4,713 B, compact 913 B, Lab 725 B. GitHub digest metadata was observed, but this run did not retrieve ZIP bytes for independent CRC/hash validation. Do not claim fresh binary integrity verification. Main remains 759bf4d563b9e8b079cff65b416ad4d3a75213e1. Macro-Off remains EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R; Macro-On eight-factor and experimental Lab remain separate. Pine parity and profitability unverified. No production or trading changes.
+
+PR #209 remains open/unmerged. Prior head 68750b5c440e2000dc8b624021c171656e7a72c5 passed CI #50775923770. This documentation update needs exact-head CI.
