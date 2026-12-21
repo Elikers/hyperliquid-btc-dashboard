@@ -1,3 +1,14 @@
+
+
+# December 22, 2026 — 01:59 Manila verification addendum
+
+The fresh 19-page Actions API inventory now contains **1,812 unique runs** (696 schedule, 807 pull_request, 307 push, 2 workflow_dispatch; 1,797 success, 15 failure). All 15 failures are non-scheduled (7 PR, 8 push). Scheduled capture remains **577** successful main/event=schedule runs through #583; no #584 is present. Latest #583 is 8h13m old at this cutoff, after a 421.30-minute #582→#583 gap. Full-history intervals: min 27.13m, median 61.56m, P90 112.58m, P95 140.55m, max 421.30m; all 576 exceed 15m.
+
+Downloaded and independently verified the actual #583 raw and compact evidence ZIPs; CRC, JSON and SHA-256 checks passed. Raw 15m/30m/1h bars are 2,600/1,300/650 with zero duplicate timestamps, ordering errors, interval gaps or invalid OHLCV. The actual #40 daily JSON was also downloaded and verified: 5 records, 0 duplicates, coverage 5/96, 5/48, 5/24; missing 91/43/19; 0 hypothetical candidates/open/closed/resolved trades; illustrative 7 bps per-side fee; all performance-sufficiency flags false. Daily #41 is scheduled for Dec 22 07:28 Manila and is not overdue.
+
+Classic Macro-Off settings remain EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and experimental Lab remain separate. Pine parity and profitability remain unverified. PR #209's preceding exact-head CI passed at #50852924518; the new report commit requires its own CI. Full evidence: [QA_2026-12-22_0159_MANILA.md](research/QA_2026-12-22_0159_MANILA.md). Production main, Pages, workflows, settings and trading permissions were not changed.
+
+---
 # December 21, 2026 — 17:59 Manila audit refresh
 
 Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Fresh connected GitHub inventory: all 18 pages, **1,800/1,800 unique runs**. Events: **695 schedule, 796 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **1,785 success, 15 failure**; all 15 failures are non-scheduled (**7 pull_request, 8 push; 0 schedule**). The Nov 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) is a successful **push** smoke, not scheduled evidence. First genuine scheduled capture remains [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838).
