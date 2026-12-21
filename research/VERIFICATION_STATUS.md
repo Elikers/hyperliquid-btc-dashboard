@@ -1,3 +1,12 @@
+
+
+# December 22, 2026 — 01:59 Manila verification addendum
+
+Fresh complete 19-page Actions inventory at cutoff: **1,812 unique runs** (696 schedule, 807 pull_request, 307 push, 2 workflow_dispatch; 1,797 success, 15 failure). All failures are non-scheduled (7 PR, 8 push). 577 successful main/event=schedule captures through #583; 576 intervals, all over 15 minutes (min 27.13m, median 61.56m, P90 112.58m, P95 140.55m, max 421.30m). Latest #583 is 8h13m old; no #584 is present. The Nov 21 #44898036259 remains push-only; #44897289838 remains first genuine scheduled capture.
+
+Actual #583 raw/compact ZIPs and daily #40 JSON ZIP were downloaded; CRC, JSON and SHA-256 comparisons passed. Raw candles 2,600/1,300/650 have no duplicate timestamps, out-of-order bars, interval gaps or invalid OHLCV. Daily #40: five read records, zero duplicates, 24h coverage 5/96, 5/48, 5/24; missing 91/43/19; zero hypothetical candidates/open/closed/resolved trades; illustrative 7 bps per-side fee; all performanceSufficient flags false. Daily #41 is not due until Dec 22 07:28 Manila.
+
+See [QA_2026-12-22_0159_MANILA.md](QA_2026-12-22_0159_MANILA.md). PROJECT_STATE.md and HANDOFF.md carry the same addendum. New exact-head CI for commit 03ef9994b2662a2c6f65bc062a536107e35e4bd1 is queued as [run #50864694669](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50864694669). Production main remains unchanged; strategy parity and profitability remain unverified.
 # December 21, 2026 — 17:59 Manila audit refresh
 
 Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Fresh connected GitHub inventory: all 18 pages, **1,800/1,800 unique runs**. Events: **695 schedule, 796 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **1,785 success, 15 failure**; all 15 failures are non-scheduled (**7 pull_request, 8 push; 0 schedule**). The Nov 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) is a successful **push** smoke, not scheduled evidence. First genuine scheduled capture remains [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838).
