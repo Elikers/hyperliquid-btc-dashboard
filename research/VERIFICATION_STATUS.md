@@ -4322,3 +4322,39 @@ Current main is still **759bf4d563b9e8b079cff65b416ad4d3a75213e1**. Main workflo
 # Dec 21, 2026 19:59 Manila — audit inventory correction
 
 The fresh API inventory is 1,802 unique runs (696 schedule, 797 pull_request, 307 push, 2 workflow_dispatch; 1,787 success, 15 failure). All failures are non-scheduled. Capture: 577 successful main/event=schedule runs through #583; 576 intervals, all above 15 minutes, 313 above 60 minutes, maximum 421.30 minutes. Latest #583 / 50773307592 at 17:46:42 Manila. Daily: 30 successful main/event=schedule audits #11–#40, no scheduled failures. #41 is next due Dec 22 07:28 Manila. Latest #40 JSON was previously inspected: 5 observations, no duplicates, coverage 5/96, 5/48, 5/24; missing 91/43/19; no hypothetical trades; illustrative 7 bps/side fee; insufficient performance flags. Artifact metadata digests were enumerated for #583 and #40, but this run did not retrieve binary ZIPs for fresh CRC/hash validation. See PROJECT_STATE.md and HANDOFF.md checkpoint. Main remains 759bf4d; PR #209 head is now 9a1ab9bcf6a9585b047b8e76e97bc6dc5a5c973f. CI for immediately preceding docs commit 0e136a177c0cb4a8c2992d03c6c76b103f3d353c is in progress (#50795971523); latest head CI #50795992361 is queued. No production code or trading settings changed.
+
+
+# December 21, 2026 — 20:59 Manila — fresh GitHub Actions and artifact audit
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1` (main commit dated Dec 7 19:32 UTC). The four requested documents were read from main first; they still contain the Dec 8 02:58 checkpoint. This new checkpoint is documentation-only on PR #209's existing branch, not a production-main change.
+
+## Complete Actions inventory
+
+Fetched all 19 pages of `GET /repos/Elikers/hyperliquid-btc-dashboard/actions/runs?per_page=100&page=N`: **1,805/1,805 unique runs**. Events: **696 schedule, 800 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **1,790 success, 15 failure**. All 15 failures are non-scheduled: **7 pull_request and 8 push**, zero schedule failures. The Nov 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) is a push smoke only; [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) is the first genuine scheduled capture.
+
+## Scheduled capture cadence
+
+There are **577 successful main/event=schedule** Capture BTC research candles runs through [#583 / 50773307592](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50773307592). Across 576 intervals: min **27.13m**, median **61.57m**, P90 **112.58m**, P95 **140.88m**, max **421.30m**; **576/576** exceed 15 minutes and **313** exceed 60 minutes. Latest #583 was created **2026-12-21 09:46:42 UTC / 17:46:42 Manila**; at this audit cutoff 20:59:51 Manila it is about **193.15 minutes old**. #582→#583 was **421.30 minutes**. The configured eight-slot cron remains best-effort, not a dependable 15-minute collector.
+
+## Capture #583 — actual artifact binary verification
+
+Fetched artifact metadata, downloaded all four actual ZIPs, ran ZIP CRC checks, parsed every JSON member and independently recomputed SHA-256; all matched GitHub artifact digests:
+
+- Raw candles artifact **17425407231**, **153,458 B**, SHA-256 `81f5c7b1b8beef743cee0e76e1d4da96636e7021d166069a001e7dd4a844d162`.
+- Historical-only **17425966023**, **4,713 B**, SHA-256 `379017df9a448ecbdc0267a0bc50a316d79a75f92629c7efe31e8374eef65316`.
+- Compact evidence **17425497146**, **913 B**, SHA-256 `bc674fe0175ddd67d599309998693f4fb9b6f642cfa1ea9ed8445cd9f4469aee`.
+- Liquidity Lab **17425613263**, **725 B**, SHA-256 `9d36256b49cb2846efe0797d90fd750853f8ba3fb9cb9fb5eeff5bad658f5fb6`.
+
+Raw archive contains **2,600/1,300/650** closed 15m/30m/1h bars. Timestamps are ordered and unique, with zero interval gaps and no invalid OHLCV/negative volume. Historical-only archive remains excluded from prospective observations. The compact evidence and Lab JSON parsed successfully; their safety flags do not authorize trading.
+
+## Latest scheduled daily paper audit
+
+The complete inventory contains **30 successful main/event=schedule** daily audits, #11–#40; no scheduled daily-audit failure. Latest [#40 / 50713821957](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50713821957). #41 is not yet due; workflow cron `28 23 * * *` UTC means **Dec 22 07:28 Manila**.
+
+Downloaded actual `btc-paper-audit-50713821957` ZIP, artifact **17401507471**, **2,544 B**. CRC and JSON parsing passed; SHA-256 `a3ea03fdddeb85cb1f32c492810cc464026f232b8d125371c34ed54eb99432bf` matched GitHub metadata. JSON: **5 read records**, **0 duplicates**; unique closed bars **5/5/5** for 15m/30m/1h. 24h expected/observed/missing: **96/5/91**, **48/5/43**, **24/5/19**; coverage **5.21%/10.42%/20.83%**. Internal missing **65/30/13**, leading **16/8/3**, trailing **10/5/3**. Hypothetical candidates/open/closed/resolved/unresolved **0/0/0/0/0**. Illustrative fee assumption **7 bps one-way per side**, not measured execution. Every `performanceSufficient` flag is false; original parity, profitability, Discord and automatic trading flags remain false. Five observations and zero trades are not profitability evidence.
+
+## Source and strategy preservation
+
+Re-read main capture/daily workflows and `research/classic_macro_off.py` / `research/classic_decision.py`. Classic Macro-Off remains EMA9/21, seven factors with 5/7 threshold, ADR14, ATR14×1.5, targets 1R/2R/3R. Macro-On eight-factor and experimental BTC-only Lab remain separate. Original Pine parity remains unverified, including VWAP/session alignment, HTF RSI merge, DMI/ADX initialization and ATR warmup. No deterministic source/test defect justified a production repair. No source, workflow, cron, Pages, strategy settings, secrets, Discord, wallet or trading permissions changed.
+
+PR #209 remains open and unmerged. Latest previously observed exact-head research-safety CI [#50796035756](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50796035756) passed for head `3d91c417856c9c34aa14a6fecb76e361c23abfde`; this new documentation commit requires its own exact-head CI. Production main documents remain the Dec 8 versions until PR merge.
