@@ -1,3 +1,38 @@
+# December 23, 2026 — 05:59 Manila fresh Actions checkpoint
+
+Main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1` (commit date 2026-12-07 19:32:02 UTC). The four required main documents were freshly read before inspection. PR #209 remains open/unmerged on `audit/2026-12-20-capture576-daily39`; latest PR head before this checkpoint was `1c603cec39e5f99eaa5952261dbbb820591f03a0`.
+
+## Fresh scheduled capture #588
+
+[Run #588 / 51169590232](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51169590232) is a completed `main` / `event=schedule` success on the unchanged production SHA. Created 2026-12-22 21:05:04 UTC / Dec 23 05:05:04 Manila. All 16 job steps passed, including compile/unit-test gate, public candle collection, research evaluation and all four uploads. This corrects the prior checkpoint's statement that #588 was absent: #588 is now verified.
+
+#587 was created 15:46:38 UTC, so #587→#588 gap is **318.43 minutes**. At 05:59:51 Manila, #588 was about **54m47s** old; no #589 appeared in the latest 100 schedule-event response. The recent schedule response contained 100 successful runs: 76 capture, 6 daily paper audit and 18 other scheduled research runs. This is a recent-page result, not a complete historical inventory. The requested global Actions endpoint currently reports `total_count=1852`; its first 100 records contain 20 schedule and 80 pull_request runs, all successful. Do not infer all-history failure totals from this first page.
+
+The capture workflow remains `.github/workflows/btc-forward-capture.yml`, cron `7,12,22,27,37,42,52,57 * * * *` UTC. It is best-effort, not a 15-minute SLA. #44898036259 remains a push smoke (two observations, excluded); #44897289838 remains the first genuine scheduled capture.
+
+## #588 artifact metadata and verification boundary
+
+GitHub reports four unexpired artifacts, with these sizes and server-provided SHA-256 digests:
+
+- `btc-research-candles-51169590232` (ID 17593946852), 153,044 B, `a23983f823c2af987d9fe6dae4ee08f97a5080e486c85d032142d1377a1ef202`.
+- `btc-historical-candles-51169590232` (ID 17592409138), 4,660 B, `d007949e6d4e384ad88dd8029338ccb096b14317590deec95cddec2ba42b4fb1`.
+- `btc-liquidity-forward-51169590232` (ID 17594111595), 710 B, `acf6deebf58ec71a698568b6ea44e88f541d25094f4d2ce53d0f717517b860e8`.
+- `btc-paper-evidence-51169590232` (ID 17592034674), 896 B, `2c2688d5017d32437563a4ce0e84688c5c44216aeec70ef92b1547d0c23fcf2c`.
+
+The connected GitHub fetch returned artifact metadata but does not expose binary ZIP bytes. Therefore this checkpoint verifies run success, all job steps and GitHub's artifact names/sizes/digests, **not** a fresh local ZIP CRC, independent SHA-256 recomputation, or JSON/OHLCV payload inspection. The previously documented #587 archive limitation remains: source produces `closedCandles` arrays, while prior inspection of #587's uploaded raw files found compact manifests/counts rather than the expected arrays. Do not claim #588 candle-level integrity until its ZIP payload is actually downloaded and parsed.
+
+## Daily audit status
+
+The latest genuine scheduled daily paper audit remains #41 [run 50967897815](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50967897815), with artifact `btc-paper-audit-50967897815` (ID 17508747900, 2,492 B, server digest `68dc16ad554ae552b88288ae7eb803216e64b473bd90c26e8f1245de3bf7b527`). Its previously downloaded JSON evidence remains 3 records, 0 duplicates, coverage 3/96, 3/48, 3/24 (missing 93/45/21), zero hypothetical candidates/open/closed/resolved trades, illustrative 7 bps one-way per side, and all performance-sufficiency flags false. Daily #42 is not yet due at this cutoff; cron is 23:28 UTC / 07:28 Manila.
+
+## CI, source and boundaries
+
+PR #209 head `1c603cec39e5f99eaa5952261dbbb820591f03a0` now has exact-head safety CI success [run #51168923747](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51168923747), a `pull_request` event, not a scheduled capture. The previous commit-status endpoint returned pending/zero status records, but the workflow run itself is now directly verified successful. No new source/test failure was identified. Classic Macro-Off remains EMA9/21, seven factors, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor remains separately provenance-gated; experimental Lab remains separate. Pine parity and profitability remain unverified. Production main, Pages, chart and source settings are unchanged; no paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
+
+Next: obtain and inspect #588 ZIP payloads with a binary-capable artifact path; establish whether the manifest/payload mismatch is repeatable; verify daily #42 when scheduled; investigate a dependable no-paid-feed collector without changing production cron or permissions speculatively.
+
+---
+
 # December 23, 2026 — 02:59 Manila autonomous QA refresh
 
 Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Fresh complete Actions API inventory: **1,846 unique runs**, **704 schedule, 833 pull_request, 307 push, 2 workflow_dispatch**; **1,831 success, 15 failure** (7 PR, 8 push, zero scheduled failures). Successful main/event=schedule totals: **581 captures (#2–#587)** and **31 daily audits (#7–#41)**.
