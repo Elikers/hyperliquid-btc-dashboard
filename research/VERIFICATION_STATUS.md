@@ -1,3 +1,37 @@
+
+# December 22, 2026 — 13:59 Manila verified audit
+
+Production main: 759bf4d563b9e8b079cff65b416ad4d3a75213e1. Cutoff: 2026-12-22 13:59:51 Manila (05:59:51 UTC). Four required project documents were read from main before inspecting workflows, source, Actions and artifacts. Documentation-only refresh on PR #209; production main, Pages, strategy settings and permissions unchanged.
+
+## Actions inventory
+
+All 19 pages of the requested Actions API: 1,831 unique runs (GitHub total_count agrees); 701 schedule, 821 pull_request, 307 push, 2 workflow_dispatch; 1,816 success, 15 failure. All 15 failures are non-scheduled: 7 pull_request, 8 push, zero schedule. November 21 run #44898036259 is a push smoke, not scheduled evidence. #44897289838 is the first genuine scheduled capture.
+
+## Capture cadence
+
+579 successful main/event=schedule captures, #2 through #585. Across 578 intervals: min 27.13m, median 61.57m, P90 114.52m, P95 142.08m, max 584.30m; all 578 exceed 15 minutes and 315 exceed 60 minutes. Recent gaps: 190.30, 173.93, 421.30, 584.30 and 377.85 minutes. Latest #585 / 50948070246 created 2026-12-22 01:48:51 UTC; no #586 by cutoff. GitHub cron is best-effort, not a reliable 15-minute collector.
+
+## Capture #585 artifact
+
+Downloaded raw archive artifact 17499529859 (153,520 B). ZIP CRC and JSON passed; SHA-256 f1753450efc78531656aabe3850d7d142bb5c7358620492e3059e8b6a5fb476e matches GitHub metadata. Raw 15m/30m/1h candles: 2,600/1,300/650; zero duplicate timestamps, out-of-order bars, interval gaps or invalid OHLCV. Other three artifact metadata entries exist and are unexpired but were not downloaded in this pass.
+
+Classic Macro-Off #585 15m raw crossover SHORT, bearish 5/7, ADR14 2,362.07 USDC, utilization 15.33%; blocked OUTSIDE_EU_US_SESSION. 30m and 1h had no new crossover and were outside session. No hypothetical entry or ladder.
+
+## Daily audit #41 actual JSON
+
+Run #50967897815 is main/event=schedule, successful, created 2026-12-22 03:59:08 UTC (11:59:08 Manila). Artifact 17508747900 (2,492 B): ZIP CRC and JSON passed; SHA-256 68dc16ad554ae552b88288ae7eb803216e64b473bd90c26e8f1245de3bf7b527 matches metadata. Job safety tests, artifact collection and upload passed.
+
+JSON: 3 read records, zero duplicate observations. Coverage: 15m 3/96 (93 missing: 23 leading, 62 internal, 8 trailing); 30m 3/48 (45 missing: 11/30/4); 1h 3/24 (21 missing: 5/14/2). Hypothetical candidates/open/closed/resolved/unresolved: 0/0/0/0/0. Trades array empty. Illustrative fee assumption 7 bps per side, not measured fills. All performanceSufficient flags false; original parity, profitable strategy, Discord, automatic trading and profitability claim flags false. Its 24h schedule report sampled three successful captures, with 584.30m and 377.85m run gaps. The 192 configured opportunities use today's cron over the whole window; exact missed cron slots are not verified. Sparse observations and zero trades are not profitability evidence.
+
+## Source and safeguards
+
+Re-inspected both workflows, capture/evaluation/forward-observation modules, forward paper ledger and tests, and Classic Macro-Off implementation. Capture cron 7,12,22,27,37,42,52,57 * * * * UTC; daily audit 28 23 * * * UTC. No scheduled failures or deterministic source/test defect established; no speculative code repair. Classic Macro-Off remains EMA9/21, seven factors, 5/7, ADR14, ATR14 x1.5, 1R/2R/3R. Macro-On eight-factor/NQ1! provenance gate and BTC-only Lab remain separate. Pine parity and profitability remain unverified (VWAP/session, HTF RSI merge, DMI/ADX initialization, ATR warmup). No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
+
+## PR / CI
+
+Documentation-only update on PR #209 branch audit/2026-12-20-capture576-daily39. Exact-head CI for this new commit must be observed before calling it verified. Production main unchanged.
+
+---
 # December 22, 2026 — 02:59 Manila verified audit
 
 Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Audit cutoff: 2026-12-22 02:59:51 Manila (2026-12-21 18:59:51 UTC). All four required main documents were read before this audit. Their production copies still carry a December 8 snapshot; this refresh is committed to the existing open documentation PR #209, not directly to main.
