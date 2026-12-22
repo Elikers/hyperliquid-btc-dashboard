@@ -5001,3 +5001,36 @@ Re-read main `.github/workflows/btc-forward-capture.yml`, `.github/workflows/btc
 This report and refresh of PROJECT_STATE.md, HANDOFF.md and research/VERIFICATION_STATUS.md are documentation-only on PR #209 branch `audit/2026-12-20-capture576-daily39`; production main and Pages remain unchanged. PR #209 head before this update was `e516c44cd818ef7a39ec4d6c559df4aa9ee2ce4b`, open and unmerged. Its previous CI evidence must not be represented as exact-head CI for this new commit; verify the new head's status after pushing.
 
 Next priority: fix the evidence-retention gap by making future capture artifacts retain a compact, independently verifiable OHLCV sample or a reproducible payload with digest, then add tests that fail if manifests claim full raw candles without payload. Separately investigate reliable collection outside best-effort GitHub cron and the daily audit timing discrepancy. No paid feeds, secrets, live Discord alerts, wallet orders, automatic trading or profitability claims.
+
+
+# December 23, 2026 — 06:59 Manila fresh GitHub audit (capture #588)
+
+Correction: this entry supersedes earlier conflicting statements in this PR branch about the #587/#588 archive structure. The actual downloaded raw capture ZIP contains full OHLCV arrays, not count-only manifests. Earlier wording that claimed the artifact lacked OHLCV payload was incorrect; source and archive agree.
+
+## Main and Actions inventory
+
+Production main remains 759bf4d563b9e8b079cff65b416ad4d3a75213e1 (December 8 checkpoint). Read PROJECT_STATE.md, DECISIONS.md, HANDOFF.md and research/VERIFICATION_STATUS.md from main before source inspection. Fetched all 19 pages of the requested Actions endpoint: GitHub total_count 1,853, all 1,853 unique runs returned. Events: 705 schedule, 839 pull_request, 307 push, 2 workflow_dispatch. Outcomes: 1,838 success, 15 failure. Failures: 7 pull_request, 8 push, 0 schedule. Push smoke #44898036259 and push-triggered daily audit failure #44897739711 are not scheduled executions. First genuine scheduled capture remains #44897289838.
+
+There are 582 successful main/event=schedule Capture BTC research candles executions through #588, across 581 intervals: min 27.13m, median 61.60m, P90 115.45m, P95 144.43m, max 584.30m; 581/581 exceed 15 minutes and 318 exceed 60 minutes. #586 to #587 was 464.52m; #587 to #588 was 318.43m. Latest #588 run 51169590232 was created 2026-12-22 21:05:04 UTC / Dec 23 05:05:04 Manila; at 06:59 Manila it was about 114.8 minutes old and no #589 was present. No scheduled failure observed; missing opportunities are not mislabeled as failed executions. Best-effort cron remains 7,12,22,27,37,42,52,57 * * * * UTC and does not deliver a 15-minute service.
+
+## Capture #588 and actual artifacts
+
+Run #51169590232 completed success on main/event=schedule, production SHA above. All 16/16 steps passed, including compile/unit-test gate, public candle collection, seven-factor evaluation, compact evidence, Lab, historical-only archive and uploads.
+
+Downloaded raw ZIP artifact 17593946852, 153,044 B. Local SHA-256 exactly matched GitHub digest a23983f823c2af987d9fe6dae4ee08f97a5080e486c85d032142d1377a1ef202; ZIP CRC passed. Members include btc_15m.json, btc_30m.json, btc_1h.json, forward_observation.json, research_candidates.json, historical-only and Lab JSON. Candle files contain arrays of 2,600 / 1,300 / 650 full OHLCV records (not integer manifests). Independent checks: zero duplicate timestamps, all timestamps ordered, zero interval gaps, zero invalid OHLCV/negative volume. Reconstructing from 15m yields 1,300/1,300 exact 30m groups and 650/650 exact 1h groups, zero mismatches or partial groups. Thus #588 raw candle integrity is independently verified at archive and candle level. Other artifact metadata: historical-only ID 17592409138 (4,660 B; digest d007949e6d4e384ad88dd8029338ccb096b14317590deec95cddec2ba42b4fb1), Lab ID 17594111595 (710 B; digest acf6deebf58ec71a698568b6ea44e88f541d25094f4d2ce53d0f717517b860e8), compact evidence ID 17592034674 (896 B; digest 2c2688d5017d32437563a4ce0e84688c5c44216aeec70ef92b1547d0c23fcf2c). Their metadata digests checked; binary contents not downloaded this checkpoint.
+
+## Classic Macro-Off #588
+
+All frames report 6/7 bull, 0/7 bear, threshold 5/7, but no raw EMA9/21 crossover. ADR14 is 2,362.0714 USDC, utilization 105.1619%, and all frames are blocked by ADR_EXHAUSTED and NO_NEW_EMA_CROSS. No direction or risk ladder. Classic remains EMA9/21, seven factors, 5/7, ADR14, ATR14 x1.5 and 1R/2R/3R. Macro-On eight-factor and experimental Lab remain separate. Original Pine parity remains unverified, including UTC daily/VWAP/session, HTF RSI merge, DMI/ADX and ATR warmup.
+
+## Daily paper audit #41
+
+Latest genuine main/event=schedule daily audit remains #41 / 50967897815. All 31 daily main/event=schedule runs (#7–#41) succeeded. Actual btc-paper-audit-50967897815 ZIP, artifact 17508747900, 2,492 B, downloaded; local SHA-256 exactly matches GitHub digest 68dc16ad554ae552b88288ae7eb803216e64b473bd90c26e8f1245de3bf7b527; ZIP CRC and JSON parse passed. It contains one daily_forward_audit.json (10,319 B).
+
+JSON reports 3 records, 0 duplicate observations. Ledger unique bars 15m/30m/1h 3/3/3; ledger missing 62/30/14. Independent 24-hour coverage expected 96/48/24, observed 3/3/3, missing 93/45/21, coverage 3.125%/6.25%/12.5%. Leading/internal/trailing missing: 15m 23/62/8, 30m 11/30/4, 1h 5/14/2. Hypothetical candidates/open/closed/resolved/unresolved 0/0/0/0/0, trades array empty. Illustrative one-way cost hypothesis 7 bps per side, not measured execution. All performanceSufficient flags false; originalViprasolVerified, profitableStrategyVerified, discordEligible, automaticTrading and profitabilityClaimAllowed false. Replay assumptions include deduplication, causal later-candle-open entry, stop-first same-bar handling, adverse stop-gap pricing, TP1-to-breakeven on later bars, and data-gap restrictions. Audit window ended before #588. Sparse observations and zero trades do not establish profitability.
+
+## Historical references, CI and next actions
+
+Push smoke #44898036259 remains push-triggered and excluded from scheduled counts; first scheduled capture #44897289838 is the prospective starting point. The 15-minute objective remains unmet; continue exploring free read-only collection reliability. No deterministic code/test defect was identified; no source, workflow, Pages, settings, secrets, Discord or trading permissions changed. No live alerts, wallet orders, automatic trading or profitability claim.
+
+PR #209 remains open/unmerged. Exact-head CI for prior head 1e4ed18866c719e162de6f71f6894cf1c0ce09d5 passed in run #51181075860; this documentation update needs its own CI.
