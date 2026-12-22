@@ -1,5 +1,17 @@
 
 
+## 2026-12-22 16:59 Manila — artifact-completion correction
+
+Follow-up verification completed after the initial checkpoint commit: all **four** actual capture #586 ZIP artifacts were downloaded, CRC-tested, JSON-parsed and SHA-256 matched against GitHub artifact metadata. This supersedes the earlier note that only the raw archive had been content-verified.
+
+- Raw candles artifact 17524970994, 153,328 B, SHA-256 `6b290b9914dec2639323f0c87d20c704ff579a416f5c35089eee97632e65d407`.
+- Historical-only artifact 17523479116, 4,645 B, SHA-256 `f62d60e1b9ed7a887e6d90424aebf1d45b32923fb38d0d0bc8540446b4218abc`.
+- Isolated liquidity Lab artifact 17525200313, 709 B, SHA-256 `59b165bc094ade18c64323cdce3ec48c67e4da495c7009519ec2a3a52f8a22cb`.
+- Compact forward evidence artifact 17523224575, 910 B, SHA-256 `b383a0fe3b4de8c37b638e1f55c6369cffa3c65f4a356c93b920e43180af9163`.
+
+All four ZIP CRC checks returned clean and all JSON members parsed successfully. No code, workflow, production setting or permission was changed. The 16:59 checkpoint commit `421d9e9850bd8a58364d02b656891447ccded9c3` has no exact-head Actions run or check result yet; CI remains unverified for this head.
+
+
 # December 22, 2026 — 16:59 Manila verified audit refresh
 
 Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. The four required project documents were read from main before inspecting source and Actions. This documentation-only checkpoint is on PR #209; production main, Pages, source settings and permissions are unchanged.
