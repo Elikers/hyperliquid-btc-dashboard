@@ -1,3 +1,44 @@
+# December 23, 2026 — 13:59 Manila full Actions and binary-artifact audit
+
+Production `main` remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1` (commit date 2026-12-07 19:32:02 UTC). This refresh is documentation-only on PR #209; no production source, workflow, Pages, strategy settings or permissions changed.
+
+## Complete Actions inventory
+
+Fetched all 19 pages of `GET /repos/Elikers/hyperliquid-btc-dashboard/actions/runs?per_page=100&page=N`; GitHub `total_count` and deduplicated returned runs both equal **1,866**. Events: **709 schedule, 848 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **1,851 success, 15 failure**. All 15 failures are non-scheduled: **7 pull_request, 8 push**; zero scheduled failures. November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) is a **push** smoke and excluded from schedule evidence. [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) remains the first genuine scheduled capture.
+
+## Scheduled capture cadence
+
+There are **583** completed successful main-branch/event=schedule `Capture BTC research candles` runs, from #2 through #589. Across 582 intervals: minimum **27.13m**, median **61.63m**, P90 **118.15m**, P95 **145.62m**, maximum **584.30m**; **582/582** exceed 15 minutes and **319** exceed 60 minutes. Latest #589 / [51216796997](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51216796997) was created 2026-12-23 01:17:00 UTC (09:17 Manila). At 13:59:51 Manila it was **4h42m51s old**; no #590 exists in the complete inventory. The #588→#589 gap was **251.93m**. Current cron is best-effort, not a dependable 15-minute collector.
+
+## Capture #589 — fresh binary verification
+
+Downloaded all four actual ZIP artifacts, ran ZIP CRC checks, parsed every JSON member, and independently calculated SHA-256. All passed and matched GitHub artifact metadata:
+
+- Raw candles, artifact **17613099150**, **153,263 B**, SHA-256 `1a036ad0698f1352cd6e71329b0e65a15776ba035968dfb422d40fa58a687451`.
+- Historical-only, artifact **17614780661**, **4,730 B**, SHA-256 `bb98f29195f3bd08fb10bca4d072d4cc4d7a6bdf81758fb07357894003d58935`.
+- Liquidity Lab, artifact **17614048530**, **725 B**, SHA-256 `87b5f576bbf8170eeb684884ec5508388eb4b5345cb93e67a2abe3f8a385db7e`.
+- Compact forward evidence, artifact **17612839917**, **944 B**, SHA-256 `c17e65ceeb39c138e19d51741f4abfd3ab04f1da9e668c18b112eee5af00a2be`.
+
+Raw candle JSON: 15m/30m/1h **2,600/1,300/650** bars; all timestamps unique and ordered, zero interval gaps, zero invalid OHLCV and zero negative volume. The run is genuine main/event=schedule; all 16 steps passed. Historical-only archive remains explicitly excluded from prospective evidence.
+
+## Scheduled daily paper audits and #42
+
+There are **32** successful completed main/event=schedule `BTC paper research daily audit` executions (#7–#42). Latest is [#42 / 51237547443](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51237547443), created 2026-12-23 03:26:02 UTC (11:26 Manila). All nine steps passed, including the research safety test suite (**319 tests passed**) and artifact upload. No scheduled daily-audit failure appears in the complete inventory. #43 is not due until the next configured daily schedule.
+
+Downloaded actual `btc-paper-audit-51237547443`, artifact **17623111401**, **2,801 B**. ZIP CRC passed, `daily_forward_audit.json` parsed, and independently computed SHA-256 `e37ada7bd5fe177d8f8fbf6c737fc963097fb4e93bbe15429df41b7f6c78c4f3` matches GitHub metadata.
+
+JSON reports **4 read records**, **0 duplicate observations**. 24h coverage: 15m **4/96** (92 missing; 4.17%), 30m **4/48** (44 missing; 8.33%), 1h **4/24** (20 missing; 16.67%). Ledger-specific missing bars: **66/31/14**. Only four eligible successful scheduled capture artifacts were observed in the 24h window; the report compares these with 192 configured opportunities but explicitly says this is not an exact missed-slot count. Capture run-creation gaps inside the window were **464.52, 318.43 and 251.93 minutes**.
+
+Replay: 15m **0** candidates, 30m **0**, 1h **1**. The single 1h LONG is **unresolved DATA_GAP**: one forward bar observed, 1R and 2R target-touch flags true, 3R false, TP1 breakeven active, no exit price/time, no gross/net R. Open/unresolved **1**; closed/resolved **0**. Illustrative cost remains **7 bps per side**, not measured execution. All `performanceSufficient`, original parity, profitability, Discord and automatic-trading flags remain false. Target-touch flags are not realized returns; sparse coverage and zero resolved trades do not establish profitability.
+
+## Source, strategy and CI safeguards
+
+Re-read main capture and daily workflows plus `research/classic_macro_off.py`, `research/classic_decision.py`, and `research/forward_paper_ledger.py`. Capture cron remains `7,12,22,27,37,42,52,57 * * * *` UTC; daily audit cron remains `28 23 * * *` UTC. Classic Macro-Off remains EMA9/21, seven factors at 5/7, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor remains NQ1!-provenance gated and separate; BTC-only Lab remains experimental. Pine parity remains unverified (VWAP/session, HTF RSI alignment, DMI/ADX initialization and ATR warmup).
+
+All 15 historical failed Actions runs are non-scheduled; no deterministic source/test failure was found that justifies a production code repair. PR #209 remains open/unmerged; prior exact-head PR CI for `5b3da216` passed ([#51252175936](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51252175936)). This report will trigger a new exact-head check. No production code, scheduler, Pages, chart, source settings, secrets, Discord alerts, wallet orders or trading permissions changed. No paid feeds or automatic trading. Profitability remains unverified.
+
+---
+
 # December 23, 2026 — 12:59 Manila full Actions and paper audit refresh
 
 Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. All four required main documents were read first: PROJECT_STATE.md, DECISIONS.md, HANDOFF.md and research/VERIFICATION_STATUS.md. Current main documentation still has a December 8 checkpoint; this refresh is placed on the existing documentation PR branch, not production main.
