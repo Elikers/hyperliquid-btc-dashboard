@@ -5981,3 +5981,14 @@ Downloaded actual `btc-paper-audit-51237547443` artifact 17623111401 (2,801 B); 
 ## Source and safeguards
 
 Classic Macro-Off remains EMA9/21, 7 factors, 5/7 threshold, ADR14, ATR14×1.5 and 1R/2R/3R. `classic_macro_off.py` leaves Pine equivalence uncertified; `classic_decision.py` preserves session/weekend/confluence gates and Macro-On NQ1! provenance gating. No deterministic code/test failure was found, so no production code, cron, Pages, chart, source settings or permissions changed. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading. Original Pine parity and profitability remain unverified.
+
+
+## December 23, 2026 — 21:59 Manila CI follow-up
+
+Fresh all-pages Actions inventory: 1,880 unique runs (711 schedule, 860 pull_request, 307 push, 2 workflow_dispatch); 1,865 success, 15 failure. All 15 failures remain non-scheduled (7 pull_request, 8 push); zero scheduled failures. Main/event=schedule successful captures remain 584 through #590; successful scheduled daily audits remain 32 through #42. No newer capture or daily audit appeared by 21:59 Manila. Capture #590 / 51275209185 was 6h37m29s old at cutoff. Thus no new prospective observations or artifact JSON sample exists; do not roll forward the #42 sample or imply new profitability evidence.
+
+Current GitHub artifact metadata still lists all four #590 archives and the #42 btc-paper-audit JSON archive as unexpired with expected sizes and SHA-256 digests. The actual ZIP/JSON byte verification and daily JSON field inspection remain those recorded in the 19:59 report; this connector fetch exposed metadata, not binary archive bytes, so no claim of a fresh byte-level re-download is made in this follow-up.
+
+Important CI resolution: exact-head PR CI for cbd7f6190a5d9f6facb515b47031c11855cd8214 completed successfully as [run #51338955175](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51338955175), workflow Verify research safety, event=pull_request. This clears the previously pending CI status for that commit; it is not a scheduled capture or daily audit. PR #209 remains open and unmerged. Main remains 759bf4d563b9e8b079cff65b416ad4d3a75213e1.
+
+No source or deterministic test failure was identified. No production code, workflow cron, Pages, chart, strategy settings, permissions or secrets changed. Macro-Off EMA9/21, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R remain intact; Macro-On eight-factor and experimental Lab remain separate. Pine parity and profitability remain unverified. No paid feeds, live Discord alerts, wallet orders or automatic trading.
