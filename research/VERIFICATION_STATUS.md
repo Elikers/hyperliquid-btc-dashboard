@@ -1,3 +1,42 @@
+# December 23, 2026 — 07:59 Manila fresh full audit
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. The four requested durable documents were read from main before source/Actions inspection. PR #209 remains open and unmerged on `audit/2026-12-20-capture576-daily39`; prior exact-head CI for `a4d5aaf21fefd65b11a939a84cb9f6a41fd06ee0` passed in [run #51192842605](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51192842605) (pull_request, not schedule).
+
+## Complete Actions inventory
+
+Fetched all 19 pages of `GET /repos/Elikers/hyperliquid-btc-dashboard/actions/runs?per_page=100`; GitHub reports **1,855** total and all **1,855** records were returned/deduplicated. Events: **705 schedule, 841 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **1,840 success, 15 failure**. Failures: **7 pull_request, 8 push, 0 schedule**. Thus no failed scheduled execution appears in this complete inventory. The November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) remains a push smoke with two observations, excluded from scheduled evidence. First genuine scheduled capture remains [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838).
+
+## Scheduled capture cadence
+
+There are **582 successful main/event=schedule** `Capture BTC research candles` runs, #2–#588, across **581 intervals**. Min **27.13m**, median **61.60m**, P90 **115.45m**, P95 **144.43m**, max **584.30m**; **581/581** exceed 15m and **318** exceed 60m. Recent gaps: #583→#584 **421.30m**, #584→#585 **584.30m**, #585→#586 **377.85m**, #586→#587 **464.52m**, #587→#588 **318.43m**. The latest is [#588 / 51169590232](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51169590232), created 2026-12-22 21:05:04 UTC / Dec 23 05:05:04 Manila. At 07:59:51 Manila it was **2h54m47s old**; no #589 appeared. The configured eight-opportunity cron remains best-effort, not a 15-minute SLA.
+
+## Capture #588 — all four actual archives verified
+
+Downloaded all four ZIPs to the audit runtime. Every ZIP CRC passed; every JSON member parsed; computed SHA-256 matched GitHub artifact metadata:
+
+- Raw candles artifact **17593946852**, **153,044 B**, SHA-256 `a23983f823c2af987d9fe6dae4ee08f97a5080e486c85d032142d1377a1ef202`.
+- Historical-only artifact **17592409138**, **4,660 B**, SHA-256 `d007949e6d4e384ad88dd8029338ccb096b14317590deec95cddec2ba42b4fb1`.
+- Liquidity Lab artifact **17594111595**, **710 B**, SHA-256 `acf6deebf58ec71a698568b6ea44e88f541d25094f4d2ce53d0f717517b860e8`.
+- Compact paper evidence artifact **17592034674**, **896 B**, SHA-256 `2c2688d5017d32437563a4ce0e84688c5c44216aeec70ef92b1547d0c23fcf2c`.
+
+Raw archive contains actual `closedCandles` OHLCV arrays, not count-only manifests: 15m/30m/1h **2,600/1,300/650**. Each has zero duplicate timestamps, interval anomalies, invalid OHLCV or negative volume. Exact reconstruction from 15m: **1,300/1,300** 30m groups and **650/650** 1h groups; zero mismatches and zero partial groups. This resolves the earlier unverified #588 payload concern. Prior report language suggesting #587 count-only manifests was not used as proof about #588; the #588 bytes were directly inspected.
+
+## Classic Macro-Off #588 observation
+
+The independent 7-factor Classic Macro-Off artifact reports **6/7 bullish** on 15m/30m/1h, but no new EMA9/21 crossover on any timeframe. ADR14 is **2,362.0714 USDC**, utilization **105.1619%**; all three frames are blocked by `ADR_EXHAUSTED` and `NO_NEW_EMA_CROSS`. No direction or risk ladder was emitted. Separate 8-factor Macro-On remains blocked by unverified NQ1! provenance; BTC-only experimental Lab remains separate. Classic settings unchanged: EMA9/21, 5/7 of 7 factors, ADR14, ATR14×1.5, 1R/2R/3R. Original Pine parity remains unverified.
+
+## Scheduled daily paper audit
+
+There are **31 successful main/event=schedule** daily audits (#7–#41); push smoke #44898036259 is excluded. Latest remains [#41 / 50967897815](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/50967897815). Its actual `btc-paper-audit-50967897815` ZIP (artifact **17508747900**, **2,492 B**) was freshly downloaded; CRC passed, JSON parsed, SHA-256 matched GitHub metadata (`68dc16ad554ae552b88288ae7eb803216e64b473bd90c26e8f1245de3bf7b527`).
+
+JSON: **3 read records**, **0 duplicate observations**. 24h coverage 15m/30m/1h **3/96, 3/48, 3/24**; missing **93/45/21**. Ledger-specific missing counts **62/30/14**. Hypothetical candidates/open/closed/resolved **0/0/0/0**; trades array empty. Illustrative fee **7 bps one-way per side**, not measured execution. All `performanceSufficient` flags false. Assumptions include first-observation deduplication, causal later-candle-open entry, stop-first same-bar handling, adverse stop-gap pricing, TP1 breakeven on later bars, and DATA_GAP restrictions.
+
+Daily #42 had **not** appeared by 07:59:51 Manila, although configured cron `28 23 * * *` UTC (07:28 Manila) had passed by 31m51s. This is a delayed/missing scheduled run at cutoff, not a failed execution. Earlier #41 creation at 03:59:08 UTC also diverged from the declared cron; exact missed cron slots are not exposed, so cause remains unresolved. Do not infer exact missed opportunities.
+
+## Source and safety
+
+Main capture workflow cron remains `7,12,22,27,37,42,52,57 * * * *` UTC; paper audit cron remains `28 23 * * *` UTC. Capture #588 all 16 job steps passed, including compile/unit tests, collection, evaluation and all four uploads. No deterministic source/test failure established. No production code, cron, Pages, chart, source settings or permissions changed. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading. Zero trades and sparse audit observations are not profitability evidence.
+
 # December 23, 2026 — 05:59 Manila fresh Actions checkpoint
 
 Main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1` (commit date 2026-12-07 19:32:02 UTC). The four required main documents were freshly read before inspection. PR #209 remains open/unmerged on `audit/2026-12-20-capture576-daily39`; latest PR head before this checkpoint was `1c603cec39e5f99eaa5952261dbbb820591f03a0`.
