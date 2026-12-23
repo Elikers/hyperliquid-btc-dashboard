@@ -1,3 +1,13 @@
+# December 23, 2026 — 14:59 Manila autonomous QA refresh
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Full 19-page Actions inventory: 1,868 runs (709 schedule, 850 pull_request, 307 push, 2 workflow_dispatch), 1,853 success and 15 failures; all failures are non-scheduled (7 PR, 8 push). There are 583 successful main/event=schedule captures through #589; no #590 by cutoff. Capture intervals: min 27.13m, median 61.63m, P90 115.45m, P95 144.43m, max 584.30m; 582/582 exceed 15m. #589 raw archive was downloaded and independently CRC/JSON/SHA-256 verified; 2,600/1,300/650 bars with zero duplicate timestamps, gaps or invalid OHLCV.
+
+There are 32 successful scheduled daily audits through #42. #42 succeeded but was created 11:26 Manila, about 3h58 after the configured 07:28 Manila cron. Its actual 2,801-byte JSON ZIP was downloaded and CRC/JSON/SHA-256 verified. Four records, zero duplicates; 24h coverage 4/96, 4/48, 4/24; missing 92/44/20, with ledger missing 66/31/14. One 1h LONG remains DATA_GAP (one forward bar; 1R/2R touched; no exit); zero resolved trades. Illustrative fees 7 bps per side; all performance sufficiency/profitability flags false. #43 is not due until Dec 24 07:28 Manila.
+
+Exact-head PR #209 CI [#51261678962](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51261678962) passed at 14:01:39 Manila on head `fb63a5ea5f981fbf5be0af6daa3dc9cbbcc0fa89`; this is pull_request CI, not schedule evidence. PR remains open/unmerged. Classic Macro-Off, separate Macro-On and Lab, production Pages and source settings unchanged. No live trading, alerts, wallet actions, paid feeds or secrets. Full detail: `research/QA_2026-12-23_1459_MANILA.md`.
+
+---
+
 # December 23, 2026 — 13:59 Manila full Actions and binary-artifact audit
 
 Production `main` remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1` (commit date 2026-12-07 19:32:02 UTC). This refresh is documentation-only on PR #209; no production source, workflow, Pages, strategy settings or permissions changed.
