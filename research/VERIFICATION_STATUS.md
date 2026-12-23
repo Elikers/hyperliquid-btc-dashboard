@@ -5361,3 +5361,29 @@ JSON reports **4 read records, 0 duplicate observations**. Unique observed close
 ## Source and safeguards
 
 Main capture workflow remains best-effort cron `7,12,22,27,37,42,52,57 * * * *` UTC; daily audit cron remains `28 23 * * *` UTC. Daily #42 succeeded; no new scheduled failure was found in the latest page. Classic Macro-Off remains EMA9/21, seven factors at 5/7, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor and experimental Lab remain separate. Original Pine parity and profitability remain unverified. No production source, schedule, Pages, chart, settings, secrets, Discord, wallet or trading permissions changed. No paid feeds or automated trading.
+
+## December 23, 2026 — 17:59 Manila connected-GitHub re-verification
+
+This refresh used the connected GitHub app against production main SHA `759bf4d563b9e8b079cff65b416ad4d3a75213e1` and PR #209 head `4344ce70eb35a3b7b9d397b8a3c730c875ecf723`. The repository default branch is `main`. The latest exact-head PR safety run [#51292874849](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51292874849) completed successfully: syntax check, offline market-data/parity tests, and confirmation that no live alert workflow exists all passed.
+
+The connected workflow-run query returned the **100 most recent main/event=schedule runs** (not the full all-event 19-page API inventory): 73 capture runs (#518–#590), 7 daily paper audits (#36–#42), 7 historical-only archive audits, 7 prospective liquidity Lab paper ledgers, and 6 historical Lab audits. All 100 were completed. Latest capture #590 [run 51275209185](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51275209185) and latest daily audit #42 [run 51237547443](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51237547443) were independently checked at job/step level and succeeded. The November 21 #44898036259 remains a push smoke; #44897289838 remains the first genuine scheduled capture.
+
+### Fresh capture #587–#590 artifact re-verification
+
+Downloaded the actual raw ZIPs for #587–#590. All four passed ZIP CRC, JSON parsing and independent SHA-256 comparison against GitHub artifact metadata. Capture timestamps from their compact evidence were:
+- #587: 2026-12-22 15:46:49.972 UTC
+- #588: 2026-12-22 21:05:16.411 UTC (gap 318.44 min)
+- #589: 2026-12-23 01:17:31.632 UTC (gap 252.25 min)
+- #590: 2026-12-23 07:22:34.233 UTC (gap 365.04 min)
+
+Each raw archive contains 2,600/1,300/650 closed 15m/30m/1h candles. Each timeframe has zero duplicate timestamps, is ordered, has zero interval gaps, and has zero invalid OHLCV. #590 raw artifact 17637948560 is 153,301 B, SHA-256 `831ee27e02f880d2ddeecd4bcdb88a0aa85027726d7fe6c1c16e1b175b8496f6`. At the 17:59 Manila cutoff #590 was 2h37m16s old; #591 was not in the latest 100 schedule-run result. The 15-minute objective remains unmet.
+
+Capture #590 Macro-Off observation: 15m bull 5/7 with raw LONG EMA9/21 crossover, but blocked by `OUTSIDE_EU_US_SESSION`; 30m bull/bear 4/2 and 1h 5/1, both with no new crossover. ADR14 was 2,577.7857 USDC and utilization 55.8619%. This is a blocked research observation, not an executable signal.
+
+### Fresh daily #42 JSON inspection
+
+Downloaded actual `btc-paper-audit-51237547443` (artifact 17623111401, 2,801 B). ZIP CRC passed, JSON parsed, and computed SHA-256 `e37ada7bd5fe177d8f8fbf6c737fc963097fb4e93bbe15429df41b7f6c78c4f3` matched GitHub metadata. The 24h window contains 4 records and 0 duplicate observations. Coverage: 15m 4/96 (4.17%, 92 missing); 30m 4/48 (8.33%, 44 missing); 1h 4/24 (16.67%, 20 missing). Ledger-specific missing bars are 66/31/14. One 1h LONG candidate remains unresolved as `DATA_GAP`: one forward bar, 1R and 2R touched, 3R not touched, TP1 breakeven active, no exit price. There are zero resolved/closed trades. Illustrative cost remains 7 bps per side. All performance-sufficiency, original-parity, alert, automatic-trading and profitability flags remain false.
+
+### Scope and inventory limitation
+
+The current Actions query is a 100-run, commit/event-scoped connected-app result. The public REST URL lookup was inaccessible in this run, so this refresh does **not** claim a fresh full 19-page all-event Actions recount. The previous full inventory (1,873 runs at the 16:59 checkpoint) remains a prior checkpoint, not a new count. No deterministic code/test failure was established; no source, scheduler, Pages, chart, strategy settings or permissions were changed. Classic Macro-Off remains EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and experimental Lab remain separate. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
