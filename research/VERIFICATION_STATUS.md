@@ -5620,3 +5620,47 @@ JSON: **4 read records**, **0 duplicate observations**. 24h coverage: 15m **4/96
 Re-read main workflow definitions and `research/classic_macro_off.py`, `research/classic_decision.py`, and `research/forward_paper_ledger.py`. Capture cron remains `7,12,22,27,37,42,52,57 * * * *` UTC; daily audit cron remains `28 23 * * *` UTC. Classic Macro-Off settings remain EMA9/21, seven factors, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R. The decision layer enforces new crossover, session/weekend and confluence gates; Pine computation parity remains unverified. Macro-On and Lab remain isolated.
 
 No deterministic source/test defect was established, so no production code or schedule was changed. No production Pages, chart, source settings, secrets, Discord alerts, wallet orders or trading permissions changed. No paid feeds or automatic trading. Profitability remains unverified.
+
+
+---
+
+# December 24, 2026 — 04:59 Manila scheduled audit: capture #592
+
+Audit cutoff: 2026-12-23 20:59:51 UTC / 2026-12-24 04:59:51 Manila. Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. PR #209 remains open and unmerged on `audit/2026-12-20-capture576-daily39`, prior head `3c78967a9138dcad57311808dcbb29fb26a1dce3`. All four requested state documents were read from main before source/Actions inspection. `DECISIONS.md` was not changed.
+
+## Complete Actions inventory
+
+Fetched all 19 pages of `GET /repos/Elikers/hyperliquid-btc-dashboard/actions/runs?per_page=100&page=N`; GitHub total_count and unique run IDs both **1,889**. Event counts: **713 schedule, 867 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **1,874 success, 15 failure**. Failures: **7 pull_request, 8 push, 0 schedule**. The November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) is a **push** smoke, not scheduled evidence; [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) is the first genuine scheduled capture.
+
+## Scheduled capture cadence
+
+There are **586** successful main/event=schedule captures, #2–#592. Across 585 intervals: minimum **27.13m**, median **61.69m**, P90 **119.02m**, P95 **157.00m**, maximum **584.30m**; **585/585** exceed 15 minutes and **322** exceed 60 minutes. Latest #591→#592 gap is **334.20m**. The configured cron is `7,12,22,27,37,42,52,57 * * * *` UTC and remains best-effort, not a reliable 15-minute collection service.
+
+Latest [capture #592 / 51432026253](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51432026253) is main/event=schedule/conclusion=success, created **2026-12-23 20:34:18 UTC / Dec 24 04:34:18 Manila**. At cutoff it was **25m33s** old. Its sole capture job completed successfully, including compile/test gate, closed-candle collection, seven-factor evaluation, evidence generation and four uploads.
+
+## Capture #592 artifact integrity
+
+Downloaded all four actual ZIP archives. Every ZIP CRC passed; all JSON parsed; computed ZIP SHA-256 matched GitHub artifact digest:
+
+- Raw `btc-research-candles-51432026253`, artifact **17704456704**, **153,699 B**, SHA-256 `4f8b0dd9fe04b9d07110d34d5f37502fdad5871513270c46562898270e4a8460`.
+- Historical-only `btc-historical-candles-51432026253`, artifact **17703667624**, **4,758 B**, SHA-256 `5b42937d55436b9afdad22551b2d587ba221e640e51dde6f3326c854ff09dbc5`.
+- Liquidity Lab `btc-liquidity-forward-51432026253`, artifact **17703123537**, **720 B**, SHA-256 `770c9b6ed2e6fc5356905e2dd24a6cb8576c907c7cdd68fcf010615c1a78e465`.
+- Compact paper evidence `btc-paper-evidence-51432026253`, artifact **17702579474**, **1,051 B**, SHA-256 `ebb705da63ef59223fa18ff1ff7a9c2e014e5005c8545ba40bd99622594ed555`.
+
+Raw closed candles: 15m/30m/1h **2,600/1,300/650**; zero duplicate timestamps, interval gaps or invalid OHLCV. Latest 15m/30m closed bars end **20:29:59.999 UTC**; latest 1h ends **19:59:59.999 UTC**. Capture evidence time is **20:34:32.773 UTC**, so latest 15m/30m close was about 4m33s old at sampling; the 1h bar is the latest completed hourly bar. Cross-timeframe reconstruction passed: 1,300 complete 30m groups, 649 complete 1h groups, one partial boundary, zero mismatches. Historical-only 96/48/24 bars explicitly set `historicalOnly=true` and `recoveredCandlesAreForwardObservations=false`; excluded from prospective evidence.
+
+## Classic Macro-Off and isolated models
+
+Capture #592 independently records the original **VIPRASOL_CLASSIC_MACRO_OFF** path: EMA9/21, seven-factor denominator, threshold 5/7, ADR14, ATR14×1.5, 1R/2R/3R. 15m bull/bear **5/0**, no new crossover; 30m **5/0**, new LONG crossover; 1h **4/1**, no new crossover. ADR14 **2,577.7857 USDC**, utilization **77.8575%**. The 30m hypothetical ladder: entry **47,171**, risk distance **423.3586**, stop **46,747.6414**, targets **47,594.3586 / 48,017.7172 / 48,441.0758**. This is research-only, not an order, fill or performance result. Source flags `originalViprasolVerified=false`, `discordEligible=false`, `automaticTrading=false`.
+
+Macro-On eight-factor remains separate and blocked by unverified NQ1! provenance. Experimental BTC-only Lab remains a separate model and is not conflated with Classic. Pine computation parity remains unverified (VWAP session anchor, HTF/security merge, DMI/ADX and ATR warmup/source comparison outstanding).
+
+## Daily paper audit
+
+The complete inventory still contains **32** successful main/event=schedule daily audits, #7–#42, with **zero scheduled failures**. Latest remains [#42 / 51237547443](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51237547443). #43 is not yet due at this cutoff: configured `28 23 * * *` UTC = **07:28 Manila Dec 24**.
+
+Downloaded actual `btc-paper-audit-51237547443`, artifact **17623111401**, **2,801 B**, ZIP CRC/JSON passed, SHA-256 `e37ada7bd5fe177d8f8fbf6c737fc963097fb4e93bbe15429df41b7f6c78c4f3` matched GitHub metadata. It has **4 read records**, **0 duplicate observations**. 24h coverage: 15m **4/96** (92 missing, 4.17%); 30m **4/48** (44 missing, 8.33%); 1h **4/24** (20 missing, 16.67%). Ledger missing **66/31/14**. Hypothetical candidates/open/closed/resolved: **0/0/0/0**, **0/0/0/0**, **1/1/0/0** respectively. The one 1h LONG is unresolved `DATA_GAP`: one forward bar, 1R and 2R touched, 3R not touched, breakeven active, no exit price. Fee assumption remains illustrative **7 bps one-way per side**, not measured fills. All performance-sufficiency, parity, Discord, automatic-trading and profitability flags remain false. Sparse coverage, an unresolved trade or zero closed trades is not profitability evidence.
+
+## Source, safeguards and next work
+
+Re-read both workflow definitions and `research/classic_macro_off.py`, `classic_decision.py`, `factors.py`, `adr_gate.py`, and `risk_ladder.py`. The capture job's compile/test and collection steps passed. No deterministic source/test defect was established; no source code, cron, Pages, strategy settings, permissions or production main were changed. Update is documentation-only on PR #209. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
