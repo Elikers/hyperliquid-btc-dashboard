@@ -1,3 +1,26 @@
+# HANDOFF — December 25, 2026 06:59 Manila
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; PR #209 remains open/unmerged on `audit/2026-12-20-capture576-daily39`.
+
+## Latest verified state
+- Complete 20-page Actions inventory: **1,939/1,939** unique; 721 schedule, 909 pull_request, 307 push, 2 workflow_dispatch; 1,924 success, 15 failure. All 15 failures are non-scheduled (7 PR, 8 push).
+- Capture: **590** successful main/event=schedule runs (#2–#596); 589 gaps, min 27.13m, median 61.93m, P90 119.62m, P95 173.93m, max 584.30m; all 589 exceed 15m. Latest #596 / [51659292892](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51659292892) is 2h47m41s old at cutoff. All four archives downloaded and CRC/JSON/SHA-256 verified; raw 15m/30m/1h 2600/1300/650, no duplicates, gaps or invalid OHLCV.
+- Daily paper audit: **33** successful main/event=schedule runs (#7–#43). Latest #43 / [51500880489](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51500880489), actual JSON verified. Four observations, zero duplicates; missing 92/44/20, internal 67/32/14; one unresolved 30m LONG OPEN after one forward bar; no closed trade. 7 bps one-way-per-side cost remains illustrative. Daily #44 due Dec 25 07:28 Manila, not yet due at cutoff.
+- #44898036259 is a push smoke with two observations, never scheduled evidence; #44897289838 is the first genuine scheduled capture.
+- #596 Macro-Off: ADR14 2419.0714 USDC, utilization 125.2547%; 15m 0/6, 30m 1/5, 1h 3/3 bull/bear; all blocked by ADR_EXHAUSTED and NO_NEW_EMA_CROSS.
+- PR #209 current head `a31e5a648e20ce1ce94fc2401fe2bff15a359ee7`; exact-head [CI #51674678543](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51674678543) passed, event=pull_request.
+- Capture cron is best-effort, not a reliable 15-minute service. No deterministic source/test failure was found. Do not change production cron, source settings or Pages to disguise missed collection.
+- Classic Macro-Off remains EMA9/21, seven factors, 5/7 minimum, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and BTC-only experimental Lab remain separate. Original Pine parity and profitability remain unverified.
+- Preserve research-only boundaries: no paid feeds, secrets, live Discord trade alerts, wallet orders or automatic trading.
+
+## Next
+1. Verify capture #597 and daily audit #44 only after their actual scheduled executions.
+2. Investigate reliable no-cost 15-minute collection architecture separately from production cron.
+3. Continue independent Macro-Off Pine parity checks; do not mix Macro-On or Lab results.
+4. Keep PR #209 documentation-only; main and Pages unchanged.
+
+---
+
 # HANDOFF — December 25, 2026
 
 Start with `PROJECT_STATE.md`, `DECISIONS.md`, and `research/VERIFICATION_STATUS.md`. Production main is `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; documentation changes are on open, unmerged PR #209, branch `audit/2026-12-20-capture576-daily39`.
