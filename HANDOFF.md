@@ -1,3 +1,17 @@
+# December 25, 2026 — 04:59 Manila handoff
+
+Main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Latest complete Actions inventory: **1,936 unique** (721 schedule, 906 pull_request, 307 push, 2 dispatch), **1,921 success / 15 failure**; all failures non-scheduled (7 PR, 8 push). There are **590** successful main/event=schedule captures (#2–#596) and **33** successful main/event=schedule daily audits (#7–#43). Push smoke #44898036259 is excluded; first genuine scheduled capture is #44897289838.
+
+Latest capture [#596 / 51659292892](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51659292892), created Dec 25 04:12 Manila, is ~47m42s old at cutoff. Full-history capture intervals: 589; min 27.13m, median 61.93m, P90 119.93m, P95 181.95m, max 584.30m; every interval exceeds 15m. Four actual #596 ZIPs independently passed CRC, JSON and SHA-256 metadata checks. Raw candle arrays 2,600/1,300/650; zero duplicate timestamps, gaps or invalid OHLCV; cross-timeframe reconstruction 1,300/650 complete groups, zero mismatches.
+
+Latest daily audit #43 / [51500880489](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51500880489) remains the newest scheduled audit. Its actual JSON has 4 records, 0 duplicates, 24h coverage 4/96, 4/48, 4/24; ledger missing bars 67/32/14. One 30m LONG remains OPEN after one forward bar; no closed trades. Entry 47,052; stop 46,628.6414; targets 47,475.3586 / 47,898.7172 / 48,322.0758. Illustrative cost 7 bps one-way per side; all performance sufficiency flags false. Daily #44 is due 07:28 Manila.
+
+Macro-Off #596: ADR14 2,419.0714 USDC; range used 125.2547%; 15m 0/6, 30m 1/5, 1h 3/3; no fresh EMA9/21 crossover, ADR exhausted, no candidate. Preserve EMA9/21, seven factors/5-of-7, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and experimental BTC-only Lab remain separate. Pine parity and profitability unverified.
+
+PR #209 exact-head safety CI [#51657738107](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51657738107) passed for head 31bb0726 (pull_request event, not schedule). PR remains open/unmerged. Main and Pages unchanged. Next: inspect daily #44 after schedule, monitor next capture, investigate unreliable cadence, continue independent Pine parity. No paid feeds, secrets, live alerts, wallet orders or auto-trading.
+
+---
+
 # December 25, 2026 — 01:59 Manila handoff refresh
 
 Production main is still `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Latest complete Actions inventory: **1,928 unique**, **720 schedule**, **899 pull_request**, **307 push**, **2 dispatch**; **1,913 success / 15 failure**, all failures non-scheduled (7 PR, 8 push). Scheduled main capture count **589** (#2–#595); daily audit count **33** (#7–#43). #44898036259 is push smoke; #44897289838 is first scheduled capture.
