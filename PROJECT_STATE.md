@@ -1,3 +1,14 @@
+# December 24, 2026 — 18:59 Manila audit refresh
+
+Fresh complete Actions reconciliation: 1,916 unique runs; 718 schedule, 889 pull_request, 307 push, 2 workflow_dispatch; 1,901 successes and 15 failures. All failures are non-scheduled (8 push, 7 pull_request); zero scheduled failures. There are 588 successful main/event=schedule captures (#2–#594), all 587 intervals exceed 15m; median 61.78m, P90 119.07m, max 584.30m. Latest #594 / 51529949670 remains latest at 18:59 Manila, about 4h11m old; no #595. Four #594 artifacts were previously independently verified; raw/compact archives were re-downloaded and rechecked this pass. There are 33 successful main/event=schedule daily audits (#7–#43). Latest #43 / 51500880489 remains delayed ~4h02m; its actual JSON archive re-downloaded and independently verified. Coverage remains 4/96 (15m), 4/48 (30m), 4/24 (1h), with 0 duplicates, internal missing bars 67/32/14, one open 30m LONG with one forward bar, zero closed trades, illustrative 7 bps one-way-per-side fee assumption. No profitability inference is permitted.
+
+Classic Macro-Off #594 remains 6/7, 7/7, 6/7 bullish on 15m/30m/1h, but no new EMA9/21 crossover and session block on every timeframe; no candidate. Macro-Off EMA9/21, seven factors, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R unchanged. Macro-On eight-factor and experimental Lab remain separate. Pine parity remains unverified.
+
+PR #209 head `feaf7571c622c35f8b6f52b03a3336abbece0d99` now has successful exact-head offline-tests in [run #51561253519](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51561253519). This is pull_request CI, not scheduled evidence. Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; Pages/source/workflows/settings unchanged. No paid feeds, secrets, live Discord, wallet orders or automatic trading.
+
+New detailed report: `research/QA_2026-12-24_1859_MANILA.md`, commit `2f374e7dd4c5522b3a96e63e84c12216d50f4c2b`.
+---
+
 # December 24, 2026 — 17:59 Manila audit refresh
 
 # December 24, 2026 — 17:59 Manila autonomous audit
