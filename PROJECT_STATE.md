@@ -1,3 +1,17 @@
+# December 24, 2026 — 16:59 Manila audit refresh
+
+Production main remains 759bf4d563b9e8b079cff65b416ad4d3a75213e1. Full Actions inventory retrieved: 1,910/1,910 unique runs; 718 schedule, 307 push, 883 pull_request, 2 workflow_dispatch; 1,895 success and 15 failure. All failures are non-scheduled (8 push, 7 pull_request); zero scheduled failures. Push smoke #44898036259 is excluded; first genuine scheduled capture #44897289838.
+
+There are 588 successful main/event=schedule captures (#2–#594), 587 intervals: min 27.13m, median 61.78m, P90 119.55m, P95 171m, max 584.30m. All 587 exceed 15m; 324 exceed 60m. Latest #593→#594 gap 363.75m. #594 / 51529949670 is a genuine scheduled success. All four actual archives independently passed ZIP CRC, JSON parsing and SHA-256 metadata checks. Raw bars: 2,600/1,300/650 (15m/30m/1h), with zero duplicates, ordering errors, interval gaps or invalid OHLCV.
+
+There are 33 successful main/event=schedule daily audits (#7–#43). Latest #43 / 51500880489 was delayed about 4h02m from nominal schedule. Actual JSON artifact 17733556035 passed CRC/JSON/SHA-256: 4 observations, 0 duplicates; 24h coverage 4/96, 4/48, 4/24; missing 92/44/20; internal missing 67/32/14. One unresolved open 30m LONG (entry 47,052, stop 46,628.6414, targets 47,475.3586 / 47,898.7172 / 48,322.0758), one forward bar, no target hit, no exit; zero closed/resolved trades. Illustrative cost 7 bps one-way per side. All performance, original parity, profitability, Discord and automatic-trading flags remain false. Daily #43 window predates #594.
+
+Classic Macro-Off remains EMA9/21 fresh crossover, seven factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R. #594 scored 6/7, 7/7, 6/7 bullish on 15m/30m/1h but had no fresh crossover and was session-blocked; no entry. Macro-On eight-factor and experimental Lab remain separate. Pine parity remains unverified.
+
+New report: research/QA_2026-12-24_1659_MANILA.md (commit d3b8b9a1f4c780db8f8afdb3691ad67477c4a5a4). PR #209 head at audit start 50fffdf68eac9ce6b47e971cb42e66c0cf3518c6; exact-head PR CI #51541305124 passed. Production main/Pages and source settings unchanged. No deterministic production defect established; no production repairs made. No paid feeds, secrets, live Discord, wallet orders or automatic trading.
+
+---
+
 # December 24, 2026 — 14:59 Manila autonomous QA
 
 Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Read current main `PROJECT_STATE.md`, `DECISIONS.md`, `HANDOFF.md`, and `research/VERIFICATION_STATUS.md` before checking source and live Actions. This documentation refresh is on PR #209 only; production source, Pages, schedules and settings are unchanged.
