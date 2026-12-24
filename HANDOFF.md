@@ -1,3 +1,19 @@
+# December 24, 2026 — complete GitHub audit checkpoint
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. This checkpoint is on the existing documentation PR branch only; main, Pages and source settings are unchanged. All four required main documents were read before source/workflow inspection.
+
+- Full Actions API: all 20 pages, 1,920/1,920 unique runs. Events: 719 schedule, 892 pull_request, 307 push, 2 workflow_dispatch. Outcomes: 1,905 success, 15 failure. All 15 failures non-scheduled (7 PR, 8 push); zero scheduled failures. November 21 #44898036259 is push smoke only; #44897289838 is first genuine scheduled capture.
+- 588 successful main/event=schedule captures #2–#594. 587 intervals: min 27.13m, median 61.78m, P90 119.55m, P95 171.00m, max 584.30m; all 587 exceed 15m and 324 exceed 60m. Latest #594 / 51529949670 at Dec 24 06:48:42 UTC; no #595. Latest gap #593→#594 363.75m.
+- Downloaded and CRC/JSON/SHA-256 verified all four actual #594 ZIPs. Raw 15m/30m/1h bars 2,600/1,300/650, zero duplicates, interval gaps or invalid OHLCV. Historical-only archive remains excluded from forward evidence.
+- #594 Classic Macro-Off: bull scores 6/7, 7/7, 6/7; no fresh EMA9/21 crossover on any timeframe; blocked by OUTSIDE_EU_US_SESSION and NO_NEW_EMA_CROSS. ADR14 2,419.0714 USDC. No direction or risk ladder authorized.
+- 33 successful main/event=schedule daily audits #7–#43, no scheduled failures. Latest #43 / 51500880489 at Dec 24 03:29:59 UTC, ~4h02 after nominal 23:28 UTC cron. Its 24h window includes #590–#593, not #594.
+- Downloaded actual #43 JSON ZIP; CRC, JSON and SHA-256 passed. 4 records, 0 duplicates; observed 15m/30m/1h bars 4/4/4 against 96/48/24 expected; missing 92/44/20; internal gaps 67/32/14; coverage 4.17%/8.33%/16.67%. One hypothetical 30m LONG remains OPEN after one forward bar; zero closed/resolved trades. Illustrative fee 7 bps per side. All performance sufficiency/profitability/parity/Discord/automatic-trading flags false.
+- Classic Macro-Off remains EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and experimental Lab remain separate. Pine parity and profitability unverified.
+- New detailed report: `research/QA_2026-12-24_GITHUB_FULL_AUDIT.md`. Full evidence, artifact IDs/digests, failures and assumptions are recorded there.
+- PR #209 remains open/unmerged; documentation-only. Prior exact-head CI #51571133007 passed; new exact-head CI must be checked after this checkpoint. No production code, workflow, schedule, Pages, settings, secrets, Discord, wallet or live trading changes. No paid feeds. No profitability claim.
+
+---
+
 # December 24, 2026 — 18:59 Manila audit refresh
 
 Fresh complete Actions reconciliation: 1,916 unique runs; 718 schedule, 889 pull_request, 307 push, 2 workflow_dispatch; 1,901 successes and 15 failures. All failures are non-scheduled (8 push, 7 pull_request); zero scheduled failures. There are 588 successful main/event=schedule captures (#2–#594), all 587 intervals exceed 15m; median 61.78m, P90 119.07m, max 584.30m. Latest #594 / 51529949670 remains latest at 18:59 Manila, about 4h11m old; no #595. Four #594 artifacts were previously independently verified; raw/compact archives were re-downloaded and rechecked this pass. There are 33 successful main/event=schedule daily audits (#7–#43). Latest #43 / 51500880489 remains delayed ~4h02m; its actual JSON archive re-downloaded and independently verified. Coverage remains 4/96 (15m), 4/48 (30m), 4/24 (1h), with 0 duplicates, internal missing bars 67/32/14, one open 30m LONG with one forward bar, zero closed trades, illustrative 7 bps one-way-per-side fee assumption. No profitability inference is permitted.
