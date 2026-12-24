@@ -26,7 +26,7 @@ Classic Macro-Off #595: bull scores 15m/30m/1h **5/7, 6/7, 7/7**; no fresh EMA9/
 
 ## Scheduled daily paper audit #43 — actual JSON
 
-Latest successful main/event=schedule daily audit remains [#43 / 51500880489](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51500880489). Full Actions inventory: **33** successful scheduled daily audits; no scheduled daily-audit failure. Its creation time was **2026-12-24 03:29:59 UTC**, about **4h02m after** the configured 23:28 UTC cron. Next configured run is Dec 25 23:28 UTC / Dec 26 07:28 Manila; it was not yet due at this cutoff.
+Latest successful main/event=schedule daily audit remains [#43 / 51500880489](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51500880489). Full Actions inventory: **33** successful scheduled daily audits; no scheduled daily-audit failure. Its creation time was **2026-12-24 03:29:59 UTC**, about **4h02m after** the configured 23:28 UTC cron. Next configured run is Dec 24 23:28 UTC / Dec 25 07:28 Manila; it was not yet due at this cutoff.
 
 Downloaded actual `btc-paper-audit-51500880489` artifact **17733556035**, **2,810 B**. ZIP CRC passed, JSON parsed, SHA-256 matched GitHub metadata: `56acdb6f179e6a01e21e9a35dd018c85f4856ee9f4224d77e37da8fad1161d9a`.
 
