@@ -6351,3 +6351,8 @@ Downloaded actual `btc-paper-audit-51237547443` artifact 17623111401 (2,801 B). 
 ## Source and PR status
 
 Re-read main workflows and `research/classic_macro_off.py` / `classic_decision.py`: capture cron and daily cron `28 23 * * *` UTC unchanged; Macro-Off seven-factor and Macro-On eight-factor gates remain separate. No deterministic production defect established; no production code, Pages, cron, settings or permissions changed. PR #209 remains open/unmerged. Exact-head safety CI [#51487649037](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51487649037) passed for preceding PR head `671c5bc5da288d38c900476ec8ad7023c79a752b` (pull_request event, not scheduled market evidence); this new docs commit needs its own exact-head CI. No paid feeds, secrets, live Discord, wallet orders or automatic trading. Profitability and original Pine parity remain unverified.
+
+
+## December 24, 2026 — 11:59 Manila follow-up
+
+See `research/QA_2026-12-24_1159_MANILA.md` for the fresh verified checkpoint. Key correction: daily audit #43 is present and successful (run 51500880489), but was created about 4h02 after its 23:28 UTC cron opportunity; classify it as delayed success, not missing or failed. Its actual JSON archive has 4 reads, zero duplicate observations, 24h coverage 4/96, 4/48, 4/24, one open 30m hypothetical LONG and no closed trades. Capture #593 remains latest; its raw ZIP passed CRC/SHA-256 and candle integrity checks. The 15-minute capture objective remains unmet. No production source/settings/permissions changed; profitability and original Pine parity remain unverified.
