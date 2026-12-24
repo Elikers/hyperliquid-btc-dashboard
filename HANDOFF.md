@@ -1,3 +1,27 @@
+# December 24, 2026 — 14:59 Manila autonomous QA
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Read current main `PROJECT_STATE.md`, `DECISIONS.md`, `HANDOFF.md`, and `research/VERIFICATION_STATUS.md` before checking source and live Actions. This documentation refresh is on PR #209 only; production source, Pages, schedules and settings are unchanged.
+
+## Fresh Actions check
+
+The requested Actions endpoint reports **1,905 total runs**; its latest 100 records were inspected. The newest successful main/event=schedule `Capture BTC research candles` is #594 / 51529949670, created 2026-12-24 06:48:42 UTC (14:48:42 Manila). #593 / 51475882025 was created 2026-12-24 00:44:57 UTC. The #593→#594 run-creation gap is **363.75 minutes**. The newest 100 records contain 6 successful scheduled capture runs and 3 successful scheduled daily audits; this is a bounded recent window, not a complete historical failure count. #44898036259 remains a November 21 **push** smoke, not schedule evidence; #44897289838 remains the first genuine scheduled capture.
+
+Capture #594 completed successfully on main with all 16 job steps successful. Its four artifacts are: raw candles ID 17743849678 (153,270 B, SHA-256 `8f57f87e80f10d00d9b7c32af44565ae9cacb974f5625cbb9368242de00a74de`); historical-only ID 17745451625 (4,601 B, digest `dedc357992858f91ea87dfc24b9b79a1a932fd68280dfac8dbe45094ef97196f`); compact paper evidence ID 17745451641 (948 B, digest `9599772a7e358c8036378b0dab22f4ed8aab0a6db2d2182fbfcad35eddb1d045`); liquidity Lab ID 17745071871 (731 B, digest `02846ce102f78c8d121efcc7137e248a3973eb9f7d0394ac0908335ad42f9b9d`). The raw ZIP was downloaded; ZIP CRC passed, JSON parsed, and recomputed archive SHA-256 matched GitHub metadata. Raw closed bars 15m/30m/1h = 2,600/1,300/650; timestamps ordered and unique, zero interval gaps and zero invalid OHLCV. The compact paper-evidence ZIP was also downloaded and CRC/JSON/SHA-256 verified.
+
+## Latest Classic Macro-Off observation
+
+The #594 compact evidence identifies `VIPRASOL_CLASSIC_MACRO_OFF`, source setting `macroFactorOnInput=false`. Bull scores 15m/30m/1h = **6/7, 7/7, 6/7**; no raw EMA9/21 crossover on any timeframe. All three are blocked by `NO_NEW_EMA_CROSS` and `OUTSIDE_EU_US_SESSION`; no candidate or risk ladder. ADR14 = **2,419.0714 USDC**, UTC Hyperliquid daily scope, Pine session parity not certified. Macro-On eight-factor (including NQ1! provenance gate) and BTC-only experimental Lab remain distinct. Original Pine parity remains unverified.
+
+## Latest scheduled daily audit and actual JSON
+
+Latest daily audit in the newest 100 records remains #43 / 51500880489, a real main/event=schedule success created 2026-12-24 03:29:59 UTC (11:29:59 Manila), delayed versus its configured 23:28 UTC schedule. Its actual `btc-paper-audit-51500880489` artifact ID 17733556035 (2,810 B) was downloaded again: ZIP CRC passed, JSON parsed, computed SHA-256 `56acdb6f179e6a01e21e9a35dd018c85f4856ee9f4224d77e37da8fad1161d9a` matches GitHub metadata. JSON: 4 read records, 0 duplicates; 24h expected/observed/missing = 15m 96/4/92 (4.17%), 30m 48/4/44 (8.33%), 1h 24/4/20 (16.67%); internal missing 67/32/14. One 30m hypothetical LONG remains OPEN at causal entry 47,052 USDC, one forward bar, no target touched, no breakeven, no exit; 15m and 1h have no candidates. No closed/resolved trades. Illustrative fees remain 7 bps one-way per side, not measured. Performance sufficiency, original parity, profitability, Discord and automatic-trading flags remain false. Sparse bars and an open hypothetical trade are not profitability evidence.
+
+## PR/CI and safeguards
+
+PR #209 remains open/unmerged on `audit/2026-12-20-capture576-daily39`, head `dc1001aa9b68ed17e1f8944567578e1f645bf201`. Exact-head `offline-tests` completed successfully at 2026-12-24 06:01:56 UTC (run #51522787178); this is pull_request CI, not scheduled capture evidence. No deterministic source/test failure was found. No production code, cron, Pages, chart, source settings, secrets, Discord, wallet or trading permissions changed. No paid feeds, live alerts, wallet orders or automatic trading. Profitability and original Pine parity remain unverified.
+
+---
+
 # December 24, 2026 — 09:59 Manila autonomous QA
 
 Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Fresh GitHub audit reconciled all 19 Actions API pages (1,895 unique runs; GitHub total_count 1,895). This update is documentation-only on PR #209; no production source, workflows, Pages or settings changed.
