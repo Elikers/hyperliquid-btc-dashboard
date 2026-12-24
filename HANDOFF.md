@@ -1,3 +1,17 @@
+# December 25, 2026 — 01:59 Manila handoff refresh
+
+Production main is still `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Latest complete Actions inventory: **1,928 unique**, **720 schedule**, **899 pull_request**, **307 push**, **2 dispatch**; **1,913 success / 15 failure**, all failures non-scheduled (7 PR, 8 push). Scheduled main capture count **589** (#2–#595); daily audit count **33** (#7–#43). #44898036259 is push smoke; #44897289838 is first scheduled capture.
+
+Latest capture #595 / [51604675219](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51604675219) is ~212 minutes old at cutoff; #596 absent. 588/588 intervals exceed 15 minutes; median 61.86m, P95 173.93m, max 584.30m. Four #595 artifacts were downloaded, CRC/JSON checked and SHA-256 matched GitHub metadata. Candle arrays 2,600/1,300/650, unique/ordered/continuous, valid OHLCV. Cross-timeframe aggregation has no material mismatch using 1e-6 absolute tolerance; apparent strict-equality differences are floating-point noise only.
+
+Daily #43 / [51500880489](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51500880489) actual JSON: 4 records, zero duplicates; observed 4/96, 4/48, 4/24; missing 92/44/20, internal 67/32/14. One 30m hypothetical LONG remains OPEN after one forward bar; zero closed/resolved. 7 bps per-side fee is illustrative. All profitability/performance/parity/live flags false. Daily #44 is not due until Dec 25 07:28 Manila.
+
+PR #209 exact head `c636114a1bc0d9976bb410b89d115898e84c0a39` passed [CI #51630359519](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51630359519) (pull_request, not schedule). PR remains open/unmerged. This checkpoint is being added to the existing PR branch; production Pages, source settings, workflows and permissions remain untouched.
+
+Next: verify capture #596 and daily #44 when due; investigate why GitHub's best-effort cron misses the intended cadence; continue independent original Classic Macro-Off Pine parity. Preserve EMA9/21, 7 factors/5-of-7, ADR14, ATR14×1.5, 1R/2R/3R; keep Macro-On eight-factor and experimental Lab separate. No paid feeds, secrets, live Discord alerts, wallet orders, automatic trading or profitability claims.
+
+---
+
 # December 25, 2026 — 00:59 Manila autonomous audit
 
 Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`, last commit 2026-12-07 19:32:02 UTC. The live repository is materially behind the latest PR documentation: main has not incorporated the Dec 21–25 QA checkpoints. This audit is being committed only to PR #209's existing documentation branch; production main, Pages, workflows, strategy code and settings remain unchanged.
