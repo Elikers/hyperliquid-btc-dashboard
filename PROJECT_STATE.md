@@ -1,3 +1,25 @@
+# PROJECT_STATE — December 25, 2026 06:59 Manila audit
+
+## Verified delta since 00:59 checkpoint
+- Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1` (committed 2026-12-07 19:32:02 UTC). No production source, workflow, Pages, settings or permissions changed.
+- Re-fetched all 20 pages of `actions/runs?per_page=100`: GitHub total_count **1,939**, 1,939 unique IDs. Events: **721 schedule, 909 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **1,924 success, 15 failure**. Failures remain non-scheduled: **7 PR, 8 push, 0 schedule**.
+- Scheduled main capture successes: **590** (#2–#596); scheduled main daily audits: **33** (#7–#43). #44898036259 is push smoke; #44897289838 remains first genuine scheduled capture.
+- Capture interval distribution across 589 intervals: min **27.13m**, median **61.93m**, P90 **119.62m**, P95 **173.93m**, max **584.30m**; **589/589** exceed 15m and **326** exceed 60m. Latest #596 / [51659292892](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51659292892) created 2026-12-24 20:12:09 UTC / Dec 25 04:12:09 Manila; at 06:59:50 Manila it was **2h47m41s** old. No later scheduled capture.
+- #596 four actual archives independently downloaded. ZIP CRC, JSON parsing and SHA-256 vs GitHub artifact digest passed:
+  - Raw candles ID 17797074258, 153,200 B, `2c1bbea6b29c54835e80b7811a82ba3c5594301f1290b5934884e6b6ca30240a`.
+  - Compact evidence ID 17798521224, 910 B, `926e1d6f541fc76909285abf6d2c0927d49555daef86965ed9f6954a7c6458b1`.
+  - Historical-only ID 17797654570, 4,704 B, `7ed44c5e108bcc5efe2f3878eb32332d896668a75d98edbf40552e3802969efa`.
+  - Liquidity Lab ID 17797968337, 705 B, `7896a1099f4c8ce57761633d04be6bc71b1367ff7bbaea6afc9dd8c7c15182b3`.
+- Raw candles 15m/30m/1h **2,600/1,300/650**; timestamp order/uniqueness pass, zero interval gaps, invalid OHLCV or negative volume. Cross-timeframe reconstruction: 1,300 complete 30m groups and 650 complete 1h groups, zero mismatches. Historical-only remains excluded from forward evidence.
+- #596 Classic Macro-Off: ADR14 **2,419.0714 USDC**, used **125.2547%**. Bull/bear 15m **0/6**, 30m **1/5**, 1h **3/3**. All three blocked by `ADR_EXHAUSTED` and `NO_NEW_EMA_CROSS`; no direction/risk ladder. Seven-factor Macro-Off remains distinct from eight-factor Macro-On and BTC-only experimental Lab.
+- Latest actual daily #43 / [51500880489](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51500880489), artifact 17733556035, 2,810 B; ZIP CRC, JSON and SHA-256 matched GitHub digest `56acdb6f179e6a01e21e9a35dd018c85f4856ee9f4224d77e37da8fad1161d9a`. JSON: **4 records, 0 duplicates**. 24h expected/observed/missing: 15m **96/4/92**, 30m **48/4/44**, 1h **24/4/20**; internal missing **67/32/14**; coverage discontinuous. One 30m LONG remains OPEN after one forward bar: entry 47,052; stop 46,628.6414; targets 47,475.3586 / 47,898.7172 / 48,322.0758; no exit, no target, no realized R. 15m/1h no candidates. Illustrative fee **7 bps one-way per side**. All performance, parity, profitability, Discord and automatic-trading flags false.
+- Daily #44 is not yet due at cutoff; configured `28 23 * * *` UTC = Dec 25 07:28 Manila.
+- Current PR #209 head `a31e5a648e20ce1ce94fc2401fe2bff15a359ee7`; exact-head CI [#51674678543](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51674678543) succeeded (pull_request event, not scheduled research).
+- Current production workflows retain best-effort capture cron `7,12,22,27,37,42,52,57 * * * *` UTC and daily audit cron `28 23 * * *` UTC. No deterministic source/test failure found; no speculative repair. Classic settings remain EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R. Pine parity and profitability remain unverified.
+- Next: verify capture #597 and daily #44 when due; investigate reliable no-cost 15-minute collection without altering production schedule; continue independent Pine parity work. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
+
+---
+
 # PROJECT_STATE — December 25, 2026 audit
 
 ## Production baseline
