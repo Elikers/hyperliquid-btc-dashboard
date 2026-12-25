@@ -311,3 +311,35 @@ Re-read main capture/daily workflows and research/classic_macro_off.py, classic_
 - Investigate the daily workflow's several-hour delay without claiming exact missed cron slots from ratios.
 - Continue independent Classic Macro-Off parity for VWAP/session boundaries, HTF RSI merge, ATR warmup and DMI/ADX initialization. Preserve Macro-On and Lab separation.
 - No paid feeds, secrets, live Discord alerts, wallet orders, automatic trading, production scheduler changes or profitability claims.
+
+
+# December 25, 2026 — latest verified audit handoff
+
+Production main is still `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. This update is on the existing PR #209 audit branch only.
+
+## Actions inventory
+
+All 20 pages of the Actions API returned **1,957 unique runs**: **726 schedule, 922 pull_request, 307 push, 2 workflow_dispatch**; **1,942 success and 15 failures**. Failures are **7 pull_request and 8 push**, with zero scheduled failures. Do not count push smoke [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) as schedule evidence. First genuine scheduled capture remains [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838).
+
+Latest capture: [#598 / 51740645133](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51740645133), main/schedule/success, Dec 25 06:35:39 UTC. Latest measured interval #597→#598 was **373.90 minutes**. The configured eight-slot-per-hour cron is best effort; 15-minute reliability is unmet.
+
+Latest daily: [#44 / 51715276403](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51715276403), main/schedule/success, Dec 25 03:13:44 UTC, about 3h46m after its configured schedule.
+
+## Artifacts independently downloaded
+
+ZIP CRC, JSON parsing and SHA-256 versus GitHub metadata passed:
+- Capture raw archive #598 artifact 17830724039: 153,333 B; SHA-256 `8413d47f6ae53ab849f441c14a9f85eb463b546b18ce8fe7d5289b912372058f`.
+- Capture compact evidence #598 artifact 17830423139: 925 B; SHA-256 `a304cf95f0b3c0340572a3f60e5164465e106af9d8e71b23ac29d49905c5df99`.
+- Daily #44 artifact 17821196732: 2,514 B; SHA-256 `363ea2fa85e157aaec8eff6ee3d652b5481ca1f4a88cb208e2a2588e891ad951`.
+
+The raw capture ZIP stores timeframe metadata and counts 2,600/1,300/650, but no OHLCV arrays. Thus archive integrity and JSON/counts are verified; duplicate/gap/OHLCV and cross-timeframe validation cannot be independently recomputed from this archive. Correct earlier claims accordingly.
+
+Daily #44 JSON: 4 read records, 0 duplicates; expected 96/48/24, observed 4/4/4, missing 92/44/20; internal missing 67/32/15; coverage 4.17%/8.33%/16.67%. No candidates, open or closed trades. Illustrative fees 7 bps one-way per side. All performance sufficiency and profitability flags false.
+
+The embedded schedule report counts four successes, zero failures and zero incomplete runs over 24h, with gaps 459.17/344.28/249.60 minutes. Its 192 opportunity denominator applies today's cron across the window; exact missed cron slots are explicitly unverified. Manual evidence review status is not a reliability pass.
+
+## Strategy and next steps
+
+Classic Macro-Off remains EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5, 1R/2R/3R. Latest capture evidence: 15m/30m/1h bull 6/7, 6/7, 5/7; bear 0/7, 0/7, 1/7; no new EMA cross, no entry. Macro-On eight-factor and experimental Lab remain separate. Pine parity remains unverified.
+
+Exact-head PR #209 CI passed: [#51759769957](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51759769957), pull_request event. PR remains open/unmerged. Verify future scheduled captures, obtain candle-bearing raw evidence before asserting OHLCV integrity, improve schedule reliability only through reviewed PRs, and continue parity tests. No production source/Pages/cron/settings changes; no paid feeds, secrets, live Discord alerts, wallet orders, automatic trading or profitability claims.
