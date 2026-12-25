@@ -1,3 +1,22 @@
+# December 25, 2026 — 09:59 Manila live audit refresh
+
+## Verified delta
+- Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; current source/workflows inspected. No production source, Pages, cron, strategy settings, secrets, Discord or wallet permissions changed.
+- Retrieved all 20 pages of the Actions API: **1,943 unique runs** (GitHub total_count 1,943). Events: **722 schedule, 912 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **1,928 success, 15 failure**. All 15 failures are non-scheduled (7 PR, 8 push); zero scheduled failures. [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) remains a push smoke with two observations; [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) remains the first genuine scheduled capture.
+- **591** successful main/event=schedule captures (#2–#597). Latest [#597 / 51693230416](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51693230416) created 2026-12-25 00:21:45 UTC / 08:21:45 Manila; age at 09:59:51 Manila was **98m06s**. #596→#597 gap **249.60m**. All **590/590** capture intervals exceed 15m. Prior interval distribution through #596: min 27.13m, median 61.93m, P90 119.93m, P95 181.95m, max 584.30m. 15-minute cadence remains unmet.
+- Downloaded all four actual #597 ZIPs. ZIP CRC passed, JSON parsed, independently calculated archive SHA-256 matched GitHub artifact digests: raw 153,370 B / `eb31505abebb68fd3b912ca5bf00fe1b5de3e8c371d4ded4b39989e7dc3d9bfc`; historical-only 4,726 B / `735eb71df1f0c6f69a9bec52df36ea1b496163d5ea556d945fce6788c8c0a56e`; Liquidity Lab 724 B / `2edff30115d1ac84d0b911cccbf24a2d4854345fb7a58c4a4b3f44a003329bff`; compact evidence 962 B / `47f01a09f8d57c06a2f4de230b3fa764f437dbd65d4a780cf9c74fbe7eb5f65f`. All four CRC checks passed; JSON parsed; ZIP SHA-256 matched metadata.
+- Raw #597 candles: 15m/30m/1h **2,600/1,300/650**, ordered unique timestamps, zero interval gaps, zero invalid OHLCV or negative volume. Historical-only archive is explicitly excluded from prospective evidence. All 16 capture job steps succeeded.
+- #597 Classic Macro-Off: bull score **5/7 on all three timeframes**, bear score 1/7; no new EMA9/21 crossover. 15m blocked by `OUTSIDE_EU_US_SESSION` and `NO_NEW_EMA_CROSS`; 30m/1h additionally `ADR_EXHAUSTED` (ADR14 2,419.0714 USDC, 125.2547% used). 15m ADR14 2,366.8571 USDC, 5.7883% used. No direction/risk ladder. Baseline unchanged: EMA9/21, 7 factors/5-of-7, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and BTC-only Lab remain separate; original Pine parity remains false.
+- **33** successful main/event=schedule daily audits (#7–#43); latest [#43 / 51500880489](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51500880489). No #44 appears in the current full inventory; configured 07:28 Manila opportunity has passed. Treat this as delayed/missing schedule evidence, not a failed execution. Actual #43 JSON archive (2,810 B) re-downloaded; ZIP CRC, JSON and SHA-256 pass (digest `56acdb6f179e6a01e21e9a35dd018c85f4856ee9f4224d77e37da8fad1161d9a`). It reports 4 read records, 0 duplicate observations; 24h coverage 15m 4/96 (92 missing), 30m 4/48 (44 missing), 1h 4/24 (20 missing); internal missing 67/32/14. One 30m LONG remains OPEN after one forward bar; no resolved/closed trades. Illustrative fee assumption 7 bps one-way per side, not measured. All performance-sufficiency, original parity, profitability, Discord and automatic-trading flags false.
+- Latest PR #209 head `6009d444e637326c251d4747bbcc13beb0d08c9c`; exact-head safety CI [#51698337680](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51698337680) passed (pull_request event, not market-data evidence). PR remains open/unmerged.
+
+## Next
+- Verify the next scheduled capture and daily audit; investigate why daily #44 is absent.
+- Continue a no-cost dependable 15-minute collection architecture investigation without speculative production cron changes.
+- Continue independent Classic Macro-Off Pine parity; keep Macro-On and Lab separate. No profitability claim from sparse samples or zero closed trades.
+
+---
+
 # December 25, 2026 — 08:59 Manila live audit refresh
 
 ## Verified new progress
