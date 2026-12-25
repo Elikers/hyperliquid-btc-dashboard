@@ -181,3 +181,30 @@ Start with `PROJECT_STATE.md`, `DECISIONS.md`, and `research/VERIFICATION_STATUS
 - Verify the next genuine scheduled capture and all four of its archives when present.
 - Continue investigating low-cost collector reliability and the daily schedule delay without speculative production cron edits.
 - Continue independent Classic Macro-Off parity tests; keep Macro-On and Lab isolated.
+
+
+## December 25, 2026 — fresh connected-GitHub audit correction
+
+### Repository and inventory
+- Production main is still `759bf4d563b9e8b079cff65b416ad4d3a75213e1` (last commit 2026-12-07 19:32:02 UTC). Main's PROJECT_STATE, DECISIONS, HANDOFF and research/VERIFICATION_STATUS were read before inspecting current source. PROJECT_STATE/HANDOFF/VERIFICATION_STATUS on main still carry the Dec 8 checkpoint; do not confuse PR-branch documentation with production-main documentation.
+- Re-fetched all 20 pages of `GET /repos/Elikers/hyperliquid-btc-dashboard/actions/runs?per_page=100&page=N`. GitHub total_count **1,950**, all **1,950 unique** records returned. Event totals: **725 schedule, 916 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **1,935 success, 15 failure**. The 15 failures are all non-scheduled: **7 pull_request and 8 push**; no scheduled failure in the complete inventory.
+- The November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) remains a push smoke, not schedule evidence. [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) remains the first genuine scheduled capture.
+
+### Scheduled capture reconciliation
+- Strict filter: workflow `Capture BTC research candles`, branch `main`, event `schedule`, conclusion `success`. The 1,950-run inventory contains **596** such captures: **324** in pages 11–20 (older window) and **272** in pages 1–10 (newer window), latest **#597 / 51693230416**. This corrects earlier checkpoint totals of 591; those totals undercounted the complete run inventory. Do not add push/PR/manual runs.
+- Latest scheduled capture #597 was created **2026-12-25 00:21:45 UTC / 08:21:45 Manila**. No #598 appears in the full inventory at this audit cutoff. The latest #596→#597 interval is **249.60 minutes**; the 15-minute objective is plainly unmet. Earlier independently calculated full-history intervals also showed every observed interval above 15 minutes; retain that as historical evidence, not a fresh recomputation in this checkpoint.
+- Current `.github/workflows/btc-forward-capture.yml` uses eight best-effort cron opportunities `7,12,22,27,37,42,52,57 * * * *`, concurrency group `btc-public-research-capture`, 5-minute job timeout, read-only contents permission, compileall and research unit tests before public candle collection. No schedule/source change made.
+
+### Capture #597 artifacts and candle integrity
+- GitHub lists four non-expired artifacts on run #597, all attached to main SHA `759bf4d...`: raw `btc-research-candles-51693230416` (153,370 B; artifact 17811883213; digest `eb31505abebb68fd3b912ca5bf00fe1b5de3e8c371d4ded4b39989e7dc3d9bfc`); historical-only (4,726 B; 17811997451); liquidity Lab (724 B; 17812057312); compact paper evidence (962 B; 17811564684; digest `47f01a09f8d57c06a2f4de230b3fa764f437dbd65d4a780cf9c74fbe7eb5f65f`). The previous 12:01 checkpoint downloaded and independently CRC/JSON/SHA-256 verified all four. This audit rechecked GitHub artifact metadata, not a new ZIP download.
+- Previously verified raw candle counts remain 15m/30m/1h **2,600/1,300/650**, zero duplicate timestamps, interval gaps or invalid OHLCV; cross-timeframe aggregation had zero mismatches. Historical-only recovery remains excluded from prospective evidence.
+
+### Scheduled daily paper audit reconciliation
+- Strict filter: `BTC paper research daily audit`, main, event=schedule, success. The complete 1,950-run inventory contains **34** successful scheduled audits (#7–#44). Push-triggered runs #1–#6 are excluded; in particular [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) is not a scheduled daily audit.
+- Latest is **#44 / 51715276403**, created **2026-12-25 03:13:44 UTC / 11:13:44 Manila**, around **3h45m44s after** its configured 07:28 Manila cron (`28 23 * * *` UTC). It is a genuine schedule success, not a failure; the delay is a reliability issue.
+- Actual artifact `btc-paper-audit-51715276403`, artifact 17821196732, 2,514 B, SHA-256 `363ea2fa85e157aaec8eff6ee3d652b5481ca1f4a88cb208e2a2588e891ad951`. Previous checkpoint downloaded and verified ZIP CRC, JSON parse and digest. JSON: 4 records per timeframe; 15m 4/96 (92 missing), 30m 4/48 (44 missing), 1h 4/24 (20 missing); internal missing bars 67/32/15; zero duplicates; no continuous coverage. Candidate/open/closed/unresolved/resolved hypothetical trades all zero; empty ledger is not performance evidence. Fee assumption remains illustrative 7 bps one-way per side. All performance sufficiency, profitability, original parity, Discord and automatic-trading flags remain false.
+
+### Strategy, safety and next steps
+- Preserve Classic Macro-Off EMA9/21 crossover, seven factors with 5/7 threshold, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor and BTC-only experimental Lab remain separate. Pine parity and profitability remain unverified. No paid feeds, secrets, live Discord alerts, wallet orders or automated trading.
+- No deterministic source/test defect was established; no code, cron, permissions, Pages or source settings changed. Next: investigate Actions scheduling delay and 15m coverage; verify next scheduled capture and archive bytes; continue independent Classic Macro-Off/Pine parity tests without conflating research signals with execution.
+- PR #209 remains open/unmerged, branch `audit/2026-12-20-capture576-daily39`, head `3f9da607c995cf2a4006087db51065b25cc24b4a`; production main is unchanged. Earlier PR CI is not a scheduled data run. Re-check exact-head CI separately.
