@@ -382,3 +382,44 @@ Inspected main `btc-forward-capture.yml`, `btc-paper-audit.yml`, `research/class
 PR #209 head `6d57b924802ef4a9de69e14cba32adca18df3277` has exact-head research-safety CI success [#51759769957](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51759769957), a pull_request event, not market-data evidence. PR remains open and unmerged.
 
 No paid feeds, secrets, live Discord alerts, wallet orders, automatic trading or profitability claims.
+
+
+# December 25, 2026 — 18:59 Manila full Actions and artifact revalidation
+
+## Actions inventory and provenance
+
+Fetched all 20 pages of `GET /repos/Elikers/hyperliquid-btc-dashboard/actions/runs?per_page=100` and deduplicated by run ID: **1,959 unique runs**, **1,944 success**, **15 failure**. Event counts: **726 schedule**, **924 pull_request**, **307 push**, **2 workflow_dispatch**. All 15 failures are non-scheduled (7 pull_request, 8 push); no scheduled failure in this inventory. There are **592 successful main/event=schedule captures**, #2–#598, and **34 successful main/event=schedule daily audits**, #7–#44. #44898036259 is confirmed `push` daily-audit smoke; #44897289838 is confirmed first `schedule` capture.
+
+Latest capture #598 [run 51740645133](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51740645133) is main/schedule/success, created 2026-12-25 06:35:39 UTC (14:35:39 Manila). No #599 was present by the 18:59 Manila cutoff. Across 591 intervals: min 27.13m, median 62.27m, P90 122.05m, P95 190.13m, max 584.30m; all 591 exceed 15m. Latest #597→#598 gap is 373.90m. The configured eight-slot-per-hour GitHub cron remains best-effort, not an always-on 15-minute collector.
+
+## Actual capture bytes: correction to prior checkpoint
+
+Downloaded all four #598 artifacts and verified ZIP CRC, JSON parsing and SHA-256 against GitHub artifact metadata:
+- Raw `btc-research-candles-51740645133`, artifact 17830724039, 153,333 B, SHA-256 `8413d47f6ae53ab849f441c14a9f85eb463b546b18ce8fe7d5289b912372058f`.
+- Historical-only artifact 17830508857, 4,749 B, SHA-256 `935679aeeb75bfda682b8f6b11a060e6bce8fabedfb4cae2f82a9993c6d02568`.
+- Liquidity Lab artifact 17831396014, 722 B, SHA-256 `fd4372e00482fb95627c79d18208f2f428800e0e3a760d0e347ec21486ae36c1`.
+- Compact evidence artifact 17830423139, 925 B, SHA-256 `a304cf95f0b3c0340572a3f60e5164465e106af9d8e71b23ac29d49905c5df99`.
+
+**Correction:** the previous 17:16 HANDOFF sentence saying the raw ZIP contained only metadata/counts and no OHLCV arrays was incorrect. Direct inspection shows `btc_15m.json`, `btc_30m.json` and `btc_1h.json` each contain the actual `closedCandles` arrays. Independent recomputation now passes: 2,600/1,300/650 bars; zero duplicate timestamps, non-increasing timestamps, interval gaps or invalid OHLCV. Cross-timeframe reconstruction from 15m gives 1,300 complete 30m groups and 649 complete + 1 partial 1h groups; zero OHLCV mismatches. This corrects the prior over-cautious limitation; artifact integrity and actual candle integrity are both verified for #598. Historical-only data remains isolated from prospective evidence.
+
+## Three actual daily audit JSONs
+
+Downloaded #42–#44 artifacts; all three ZIP CRC checks, JSON parses and SHA-256 values matched GitHub metadata:
+- #42 run 51237547443, artifact 17623111401, SHA-256 `e37ada7bd5fe177d8f8fbf6c737fc963097fb4e93bbe15429df41b7f6c78c4f3`.
+- #43 run 51500880489, artifact 17733556035, SHA-256 `56acdb6f179e6a01e21e9a35dd018c85f4856ee9f4224d77e37da8fad1161d9a`.
+- #44 run 51715276403, artifact 17821196732, SHA-256 `363ea2fa85e157aaec8eff6ee3d652b5481ca1f4a88cb208e2a2588e891ad951`.
+
+Each is a genuine completed main/event=schedule success, not push/PR evidence. Each JSON reports 4 read records and zero duplicate observations. Coverage and missing bars:
+- #42: 15m 4/96 (92 missing), 30m 4/48 (44 missing), 1h 4/24 (20 missing); internal missing 66/31/14. One causal 1h LONG remains `DATA_GAP` after one forward bar; TP1 and TP2 touched, TP3 not, breakeven active; no exit price or realized R.
+- #43: 15m 4/96 (92 missing), 30m 4/48 (44 missing), 1h 4/24 (20 missing); internal missing 67/32/14. One causal 30m LONG remains `OPEN` after one forward bar; no targets touched, no exit or realized R.
+- #44: 15m 4/96 (92 missing), 30m 4/48 (44 missing), 1h 4/24 (20 missing); internal missing 67/32/15. No candidates, open or closed trades.
+
+All three use illustrative 7 bps one-way per side, not measured execution. All performanceSufficient, originalViprasolVerified, profitableStrategyVerified, discordEligible, automaticTrading and profitabilityClaimAllowed flags remain false. OPEN and DATA_GAP are unresolved, not wins. Four-record samples and zero trades do not establish profitability. #44's window ended at 03:13:56 UTC, before #598 at 06:35:39 UTC; do not add #598 retrospectively to #44.
+
+## Source, schedule and CI
+
+Read main `.github/workflows/btc-forward-capture.yml`, `.github/workflows/btc-paper-audit.yml`, Classic Macro-Off modules and their tests. Capture cron is `7,12,22,27,37,42,52,57 * * * *`; daily audit cron is `28 23 * * *` UTC. Daily #44 is a genuine scheduled success but created about 3h45m44s after the nominal 07:28 Manila schedule. The embedded 24h schedule report says four observed successes, zero failures, zero incomplete, and three large run-creation gaps; its 192 opportunities use the current cron across the whole window and exact missed slots are explicitly unverified.
+
+Classic Macro-Off remains EMA9/21 crossover, seven factors with 5/7 threshold, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and experimental BTC-only Lab remain separate. VWAP/session, HTF RSI merge, ATR warmup and DMI/ADX Pine parity remain unverified. No deterministic source/test defect established; no source or workflow changes made.
+
+PR #209 remains open/unmerged at head `20537cef5e75948949bf9e324947fdc769c479d3`; exact-head safety CI [#51767224448](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51767224448) completed successfully as a `pull_request` event, not scheduled market evidence. Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; Pages, source settings, cron, permissions and trading behavior unchanged. No paid feeds, secrets, live Discord alerts, wallet orders, automatic trading or profitability claims.
