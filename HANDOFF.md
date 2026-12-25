@@ -558,3 +558,26 @@ A separate alignment reconstruction found a limitation not captured by the per-t
 ### Additional timestamp-bucket verification correction — December 25, 23:59 Manila
 
 A second independent aggregation of the #599 raw ZIP confirms **all 650 hourly candles reconstruct exactly from 1,300 half-hour candles** (650 complete timestamp-keyed groups, zero missing groups, zero OHLCV mismatches). The earlier statement that 649 complete groups plus a partial boundary applied is also superseded. Together with the 1,299 complete 15m→30m pairs, this means the raw three-timeframe dataset is internally consistent on every complete timestamp-aligned group; the two partial 15m buckets are only at the 15m history-window edges. No production data-alignment defect is established.
+
+
+## December 26, 2026 — 01:59 Manila handoff
+
+Latest verified production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; production docs remain stale at Dec 8. Continue work only on existing PR #209 branch `audit/2026-12-20-capture576-daily39`; latest pre-refresh PR head was `0fe8aebee7667047f247445b6731400ad2b87356`, whose exact-head pull_request safety CI #51818695082 passed. This refresh updates documentation only; new exact-head CI must be observed before calling this latest update verified.
+
+### Latest evidence at 01:59 Manila
+
+- All 20 Actions API pages reconciled: **1,971** runs; **728 schedule, 934 pull_request, 307 push, 2 workflow_dispatch**; **1,956 success, 15 failure** (7 PR, 8 push, 0 schedule).
+- Capture #599 / 51798183592 is the latest successful main/event=schedule capture; created Dec 25 22:15:44 Manila and **224.12 minutes old** at cutoff. No #600. #598→#599 gap **460.08 minutes**; 15-minute target remains unmet.
+- All four #599 ZIPs downloaded; CRC, JSON and SHA-256 metadata checks passed. Candle arrays contain 2,600/1,300/650 closed bars (15m/30m/1h), no duplicate timestamps, internal gaps or invalid OHLCV. Timestamp-keyed reconstruction yielded 1,299 complete 15m→30m and 650 complete 30m→1h groups, zero mismatches.
+- Latest scheduled daily audit #44 / 51715276403: 4 read records, 0 duplicates; missing internal ledger bars 67/32/15 (15m/30m/1h); 24h observed 4/4/4 versus expected 96/48/24; candidates/open/closed/resolved 0/0/0/0. Historical #42 DATA_GAP and #43 OPEN remain unresolved. Fee assumption 7 bps one-way per side is illustrative. Performance and profitability flags false. Daily #45 not yet due (07:28 Manila).
+- Historical references: #44898036259 is a push smoke, not schedule; #44897289838 is first true scheduled capture.
+
+### Continue safely
+
+1. Observe next scheduled capture #600 and daily audit #45; classify strictly by main + event=schedule + success.
+2. Investigate Actions schedule reliability; do not claim 15-minute collection from cron configuration alone.
+3. Continue independent Classic Macro-Off parity: EMA9/21, seven factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R. Keep Macro-On eight-factor and experimental Lab separate.
+4. Keep VWAP/session, HTF RSI, DMI/ADX and ATR parity explicitly unverified until independently tested.
+5. Verify the new PR CI after documentation commit `0fb878f289684992ac52bc6d7f57e7557f8e6e46`.
+
+No production code, Pages, source settings, cron, permissions, paid feeds, secrets, live Discord alerts, wallet orders or automatic trading changed. No profitability claim is authorized.
