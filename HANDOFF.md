@@ -581,3 +581,21 @@ Latest verified production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; pro
 5. Verify the new PR CI after documentation commit `0fb878f289684992ac52bc6d7f57e7557f8e6e46`.
 
 No production code, Pages, source settings, cron, permissions, paid feeds, secrets, live Discord alerts, wallet orders or automatic trading changed. No profitability claim is authorized.
+
+## December 26, 2026 — 02:59 Manila handoff
+
+- Actions API: 1,973/1,973 unique runs reconciled; 728 schedule, 936 pull_request, 307 push, 2 dispatch; 1,958 success, 15 failure. Failures: 7 PR + 8 push, zero scheduled.
+- Latest capture #599 / 51798183592 is main/event=schedule/success, created Dec 25 22:15:44 Manila; age 284.1m at cutoff. No #600. #598→#599 gap 460.08m; 593 successful scheduled captures total. Fifteen-minute objective unmet.
+- Re-downloaded all four #599 capture archives and daily #44 archive. All five ZIP CRC/JSON/SHA-256 checks passed against artifact metadata. Raw bars 2,600/1,300/650; no duplicates, internal gaps or invalid OHLCV; timestamp-aligned reconstructions 1,299 15m→30m and 650 30m→1h, zero mismatches.
+- Daily #44 / 51715276403 remains latest scheduled daily audit: 4 records, 0 duplicates, missing internal bars 67/32/15; 24h observed 4/4/4 vs 96/48/24; no trades. #42 DATA_GAP and #43 OPEN unresolved. 7 bps one-way fee is illustrative; profitability flags false. #45 due 07:28 Manila, not due yet.
+- Classic Macro-Off unchanged: EMA9/21, seven factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On and Lab remain separate; Pine parity unverified.
+- PR #209 head 676b3519f04bdd0988ac38c859d98629b88e6919; exact-head CI #51826051802 passed (pull_request). Production main remains 759bf4d563b9e8b079cff65b416ad4d3a75213e1.
+
+### Next
+
+1. Observe capture #600 and daily audit #45; classify only main + event=schedule + success as prospective scheduled evidence.
+2. Investigate best-effort Actions schedule delays; do not equate configured cron with observed cadence.
+3. Continue independent Classic Macro-Off parity without changing source settings; keep Macro-On and experimental Lab isolated.
+4. Do not claim profitability from sparse observations or zero trades.
+
+No production source, Pages, cron, permissions, paid feeds, secrets, Discord alerts, wallet orders or automatic trading changed.
