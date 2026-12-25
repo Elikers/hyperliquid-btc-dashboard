@@ -384,3 +384,12 @@ Read main `.github/workflows/btc-forward-capture.yml`, `.github/workflows/btc-pa
 Classic Macro-Off remains EMA9/21 crossover, seven factors with 5/7 threshold, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and experimental BTC-only Lab remain separate. VWAP/session, HTF RSI merge, ATR warmup and DMI/ADX Pine parity remain unverified. No deterministic source/test defect established; no source or workflow changes made.
 
 PR #209 remains open/unmerged at head `20537cef5e75948949bf9e324947fdc769c479d3`; exact-head safety CI [#51767224448](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51767224448) completed successfully as a `pull_request` event, not scheduled market evidence. Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; Pages, source settings, cron, permissions and trading behavior unchanged. No paid feeds, secrets, live Discord alerts, wallet orders, automatic trading or profitability claims.
+
+
+# December 25, 2026 — 19:59 Manila handoff
+
+Latest full Actions inventory: 1,961 unique; 1,946 success, 15 non-scheduled failures; 727 schedule, 925 pull_request, 307 push, 2 manual. Successful main/schedule captures remain 592 through #598; daily audits remain 34 through #44. No #599 or #45 by cutoff. Capture #598 is 5h23m51s old; last capture interval 373.90m. 15-minute cadence still unmet.
+
+All four actual #598 archives and daily #42–#44 archives were downloaded and ZIP/JSON/SHA-256 verified. Raw OHLCV independently passes duplicate/order/gap/validity checks; counts 2,600/1,300/650, with exact 15m→30m aggregation. Daily #42 DATA_GAP and #43 OPEN are unresolved; #44 has only four observations and no trades. No profitability inference. Full details: [QA report](research/QA_2026-12-25_1959_MANILA.md).
+
+PR #209's previous exact-head CI passed (#51774575369, pull_request). New docs commits require fresh exact-head CI. Keep Classic Macro-Off EMA9/21, 5/7, ADR14, ATR14×1.5, 1R/2R/3R; preserve separate Macro-On and Lab. No production changes or trading permission changes.
