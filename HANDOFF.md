@@ -1,3 +1,14 @@
+# December 25, 2026 — 17:16 Manila daily-ledger cross-check
+
+Downloaded and inspected two additional actual scheduled daily-audit artifacts, in addition to #44:
+- Daily #42 [run 51237547443](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51237547443), artifact **17623111401**, 2,801 B. ZIP CRC and JSON parsing passed; SHA-256 `e37ada7bd5fe177d8f8fbf6c737fc963097fb4e93bbe15429df41b7f6c78c4f3` matched artifact metadata. Four read records, zero duplicates. Missing ledger bars 15m/30m/1h **66/31/14**; unique observed bars 4 each. One 1h LONG candidate remained unresolved as **DATA_GAP** after only one executable forward bar; TP1 and TP2 touch flags were true, TP3 false, breakeven active, no exit price and no realized/net R. This is not a closed win.
+- Daily #43 [run 51500880489](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51500880489), artifact **17733556035**, 2,810 B. ZIP CRC and JSON parsing passed; SHA-256 `56acdb6f179e6a01e21e9a35dd018c85f4856ee9f4224d77e37da8fad1161d9a` matched artifact metadata. Four read records, zero duplicates. Missing ledger bars 15m/30m/1h **67/32/14**; unique observed bars 4 each. One 30m LONG candidate remained **OPEN** after one executable forward bar; no target touched, no exit price and no realized/net R.
+- Both audits use the same causal-entry and stop-first OHLC assumptions and illustrative **7 bps one-way per side**. All timeframe `performanceSufficient` flags, original Viprasol verification, profitability, Discord and automatic trading flags are false. These two sparse unresolved candidates do not establish a win or profitability.
+- Together with #44, the three newest inspected scheduled daily JSON archives (#42–#44) all have four read records and zero duplicate observations. #42/#43 each contain one unresolved candidate; #44 contains none. Coverage remains only 4/96 15m, 4/48 30m and 4/24 1h on #44's window; the records are too sparse to support outcome statistics.
+
+
+---
+
 # December 25, 2026 — 17:10 Manila live audit refresh
 
 ## Verified Actions inventory and provenance
