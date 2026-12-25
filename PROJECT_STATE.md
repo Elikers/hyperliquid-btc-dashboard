@@ -423,3 +423,12 @@ Read main `.github/workflows/btc-forward-capture.yml`, `.github/workflows/btc-pa
 Classic Macro-Off remains EMA9/21 crossover, seven factors with 5/7 threshold, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and experimental BTC-only Lab remain separate. VWAP/session, HTF RSI merge, ATR warmup and DMI/ADX Pine parity remain unverified. No deterministic source/test defect established; no source or workflow changes made.
 
 PR #209 remains open/unmerged at head `20537cef5e75948949bf9e324947fdc769c479d3`; exact-head safety CI [#51767224448](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51767224448) completed successfully as a `pull_request` event, not scheduled market evidence. Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; Pages, source settings, cron, permissions and trading behavior unchanged. No paid feeds, secrets, live Discord alerts, wallet orders, automatic trading or profitability claims.
+
+
+# December 25, 2026 — 19:59 Manila follow-up
+
+Full 20-page Actions inventory now reconciles to **1,961 unique runs**, 1,946 success and 15 failure; events: 727 schedule, 925 pull_request, 307 push, 2 workflow_dispatch. All failures remain non-scheduled. Strict main/schedule/success totals remain 592 captures (#7–#598) and 34 daily audits (#7–#44). No #599 or #45 was present by cutoff. Latest unrelated scheduled run was the liquidity historical Lab, not capture evidence. Latest capture #598 was 5h23m51s old; #597→#598 remained 373.90m. Prior full-history 591-interval cadence statistics unchanged and all exceed 15m.
+
+Re-downloaded all four #598 artifacts and all three daily #42–#44 archives; all seven ZIP CRC, JSON and SHA-256 checks passed. Raw #598 OHLCV arrays independently validated at 2,600/1,300/650 bars, zero duplicate/out-of-order/gapped/invalid candles, 1,300 exact 30m reconstructions and 649 complete + one partial 1h group. Daily #42 remains DATA_GAP; #43 remains OPEN; #44 has four records, zero duplicates, missing bars 92/44/20 and no trades. These do not support performance claims. See [full 19:59 report](research/QA_2026-12-25_1959_MANILA.md).
+
+PR #209 exact-head CI for preceding head 9f11c9fa passed [#51774575369](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51774575369), pull_request only. This documentation update requires its own exact-head CI. Main, Pages, source settings, workflows, permissions and trading behavior unchanged; Classic Macro-Off baseline and Macro-On/Lab separation preserved.
