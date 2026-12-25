@@ -638,3 +638,14 @@ No production code, Pages, source settings, cron, permissions, paid feeds, secre
 4. Do not claim profitability from sparse observations or zero trades.
 
 No production source, Pages, cron, permissions, paid feeds, secrets, Discord alerts, wallet orders or automatic trading changed.
+
+## December 26, 2026 — 05:59 Manila follow-up
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; current PR #209 documentation head before this update passed exact-head CI [#51840399508](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51840399508), but PR remains open/unmerged. Main-branch durable docs are still at Dec 8; this update is on the existing PR branch only.
+
+- Complete Actions API inventory: **1,976** unique runs; **729 schedule / 938 pull_request / 307 push / 2 workflow_dispatch**; **1,961 success / 15 failure**. All 15 failures are non-scheduled (7 PR, 8 push). #44898036259 is a push smoke, #44897289838 the first scheduled capture.
+- **594** successful main/schedule captures through #600. Latest #600 [51839805974](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51839805974) was created Dec 26 03:56:31 Manila and was 123.33m old at 05:59:51; no #601. #599→#600 gap 340.78m. All 593 capture intervals exceed 15m (range 27.13–584.30m).
+- Downloaded #600's four actual ZIPs and daily #44's actual `btc-paper-audit-*` ZIP. All five passed CRC, JSON parsing and SHA-256 metadata comparison. #600 raw candles 2,600/1,300/650 (15m/30m/1h), zero duplicate timestamps/gaps/invalid OHLCV; timestamp-aligned reconstruction had 1,299 complete 30m and 649 complete 1h groups, zero mismatches.
+- Daily #44 [51715276403](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51715276403): 4 records, 0 duplicates; missing ledger bars 67/32/15 and 24h missing 92/44/20 for 15m/30m/1h; 0 candidates/open/closed/resolved; 7 bps per-side illustrative fee; performance and profitability flags false. #45 not yet present; cron 07:28 Manila.
+- Classic Macro-Off unchanged: EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R. #600 scores 15m 3/4, 30m 0/6, 1h 2/4; all blocked by NO_NEW_EMA_CROSS. Macro-On eight-factor and BTC-only Lab remain separate. Pine parity and profitability unverified.
+- No deterministic source/test defect; no production source, schedule, Pages, settings, secrets, Discord or wallet permissions changed. Research-only safeguards preserved.
