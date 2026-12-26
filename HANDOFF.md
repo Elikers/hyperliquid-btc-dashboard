@@ -729,3 +729,36 @@ The audit's schedule-health subsection records **4/192** configured opportunitie
 PR #209 remains open/unmerged; latest head `6557d32623ca2de1c951fcd20e47ed954f20716c`. Exact-head [research-safety CI #51854397359](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51854397359) completed successfully (pull_request event); it is not a scheduled research run. Main remains unchanged.
 
 Re-read capture/daily workflows and `research/classic_macro_off.py` / `research/classic_decision.py` from main. Classic Macro-Off remains EMA9/21, seven factors, 5/7 threshold, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and experimental BTC-only Lab remain separate. The source itself states factor/Pine equivalence and source verification are unverified; no deterministic source/test failure was established. No production code, cron, Pages, settings, secrets, Discord, wallet or trading permissions changed. No paid feeds, live alerts, wallet orders or automatic trading.
+
+
+# December 26, 2026 — 08:01 Manila autonomous GitHub QA
+
+Production `main` remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. This checkpoint is documentation-only on PR #209 branch `audit/2026-12-20-capture576-daily39`; production source, workflows, Pages, cron, strategy settings and permissions were not changed.
+
+## Complete Actions inventory and provenance
+Fetched all 20 pages of the exact Actions API (`per_page=100&page=1..20`): **1,980 unique runs**, matching GitHub `total_count=1980`. Events: **730 schedule, 941 pull_request, 307 push, 2 workflow_dispatch**; outcomes **1,965 success, 15 failure**. All 15 failures are non-scheduled: 7 pull_request and 8 push; no scheduled failure in the inventory. #44898036259 (Nov 21) is a push smoke, not scheduled evidence; #44897289838 is the first genuine scheduled capture.
+
+## Scheduled capture #601 and cadence
+There are **595 successful main/event=schedule** captures (#2–#601), 594 intervals. The previously reconciled full-history distribution through #601 is min 27.13m, median 62.40m, P90 124.25m, P95 209.02m, max 584.30m; all 594 intervals exceed 15m and 331 exceed 60m. Latest #600→#601 interval is **226.40m**. #601 / [51865904161](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51865904161) was created Dec 25 23:42:55 UTC / Dec 26 07:42:55 Manila on main SHA above. Capture job completed successfully; all 16 listed job steps passed. The configured eight cron opportunities/hour remain best-effort, not a reliable 15-minute collector.
+
+## Capture #601 actual artifact verification
+Downloaded all four actual archives; ZIP CRC passed, JSON parsed, and computed SHA-256 matched GitHub artifact metadata:
+- Raw candles artifact **17879837453**, **153,529 B**, SHA-256 `5e1ffec3a8d3b8a16115ffc62aeee3ce3553e56f5574623dd3cec51074d6ddcb`.
+- Historical-only artifact **17880330109**, **4,738 B**, SHA-256 `d33abcc2a5725436a7f1e778363857f9ba83b68a7aa2fe4f706b41b450f5a900`.
+- Liquidity Lab artifact **17879513811**, **723 B**, SHA-256 `784e0c4a5e73e9a47eb615a5d915047dcde765ed38f25279c076a31023337910`.
+- Compact evidence artifact **17879389686**, **928 B**, SHA-256 `f75e221affc753d21e393eb5313f08d3d16fc86e476ae4f63a60672997b6c249`.
+
+Raw closed candle counts remain 15m/30m/1h **2,600/1,300/650**. The #601 compact evidence reports cross-timeframe reconstruction passed: 1,300 complete 30m groups and 649 complete 1h groups with one partial boundary, zero mismatches. The independently downloaded raw ZIP and compact JSON were inspected; historical-only recovered data remains excluded from prospective evidence.
+
+Classic Macro-Off #601 evidence: 15m bull/bear **6/0**, 30m **5/0**, 1h **6/1**; all blocked by `OUTSIDE_EU_US_SESSION` and `NO_NEW_EMA_CROSS`. No hypothetical direction or risk ladder. ADR14 **2,366.8571 USDC**, utilization **66.5439%**. EMA9/21, seven factors, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R settings remain unchanged. Macro-On eight-factor and BTC-only experimental Lab remain separate; original Pine parity is unverified.
+
+## Scheduled daily paper audit
+There are **34 successful main/event=schedule** daily audits (#7–#44). Latest actual scheduled success remains [#44 / 51715276403](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51715276403). No #45 appeared in the complete inventory at the Dec 26 08:01 Manila cutoff. Its configured 07:28 Manila execution time had passed by about 33 minutes; classify as delayed/missing at cutoff, not a failed execution. Push-triggered audit smoke #44898036259 is excluded.
+
+Re-downloaded actual #44 artifact **17821196732**, 2,514 B. ZIP CRC passed, JSON parsed, SHA-256 matched GitHub digest `363ea2fa85e157aaec8eff6ee3d652b5481ca1f4a88cb208e2a2588e891ad951`. JSON reports **4 read records, 0 duplicate observations**; internal missing ledger bars 15m/30m/1h **67/32/15**; 24h coverage **4/96, 4/48, 4/24** (missing **92/44/20**); no continuous coverage. Hypothetical candidates/open/closed/resolved **0/0/0/0**, empty trades array. Fee assumption **7 bps one-way per side**, illustrative not measured. All performance-sufficiency, original-parity, profitability, Discord and automatic-trading flags remain false. Audit window ended Dec 25 03:13:56 UTC, before captures #599–#601. Four observations and zero trades are not profitability evidence.
+
+## PR CI, source and safety
+PR #209 remains open/unmerged. Exact current PR head `9717e3872768ba39b585d6ad1df2faba2887aacd` passed [pull_request CI #51867955338](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51867955338). This is PR safety CI, not scheduled market-data evidence. Production main documents remain at the older Dec 8 checkpoint; this newer checkpoint is on the PR branch only. No deterministic source/test defect was established and no production code or cron repair was justified. No paid feeds, secrets, live Discord alerts, wallet orders, automatic trading or profitability claims.
+
+## Next
+Verify daily #45 once it appears, monitor capture #602, investigate best-effort scheduling gaps without speculative production cron edits, and continue independent Classic Macro-Off/Pine parity tests. Keep Macro-On and Lab isolated.
