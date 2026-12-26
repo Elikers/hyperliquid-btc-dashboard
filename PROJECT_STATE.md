@@ -1362,3 +1362,37 @@ Correction: exact-head PR safety CI **passed** for PR #209 head `a27fae909b5ef9e
 ## Source, parity and safeguards
 
 Main source re-read: `research/classic_macro_off.py`, `research/classic_decision.py`, `research/risk_ladder.py`. Classic Macro-Off remains EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and BTC-only experimental Lab remain separate. VWAP/session anchoring, HTF RSI merge, DMI/ADX initialization, ATR warmup and full independent Pine parity remain unverified. No reproducible production code/test failure was found; #605 completed successfully, so no speculative source or scheduler change was made. Production Pages, source settings, secrets, alerts and trading permissions unchanged. No paid feeds, live Discord alerts, wallet orders or automatic trading.
+
+
+# December 27, 2026 — 06:59 Manila connected-GitHub QA refresh
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. The four required documents were read from main before inspecting workflows and source. Main's copies still carry the Dec 8 checkpoint; this refresh is appended to the existing documentation-only PR #209 branch. No production source, workflow, Pages, strategy settings or permissions changed.
+
+## Current main-commit scheduled Actions sample
+
+GitHub's connected workflow-run lookup for the exact main SHA returned its latest 100 `event=schedule` executions. Within those 100: **64** `Capture BTC research candles` runs and **9** `BTC paper research daily audit` runs were returned; all **73/73** were completed successfully. Latest capture remains #605 / [52003954453](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52003954453); latest daily audit remains #45 / [51888393758](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51888393758). No #606 or daily #46 appears in this returned sample. This is a 100-run commit/event-scoped sample, **not** a complete repository-wide pagination reconciliation. The latest 15-minute capture objective remains unmet: #604 at 16:36:52 UTC to #605 at 20:25:55 UTC was **229.05 minutes**; at 06:59:51 Manila, #605 was about **153m56s** old.
+
+The older complete Actions inventory recorded **15** failures, all non-scheduled (**7 pull_request, 8 push; zero scheduled failures observed**). The November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) is a push smoke with two observations, not scheduled evidence; [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) remains the first genuine scheduled capture. Do not mix push/pull_request results into schedule success counts.
+
+## Capture #605 — independent archive recheck
+
+Downloaded all four actual #605 ZIPs again. All ZIP CRC checks passed, every JSON member parsed, and independently computed SHA-256 matched GitHub artifact metadata:
+
+- Raw candles artifact **17933374734**, **153,348 B**, `c4435cbede8738d43b58833c61fdfa08b1c115b7e1cbb7af9465d64249aec53e`.
+- Historical-only artifact **17934435103**, **4,635 B**, `e0a56b190453b613fff15590274365e162d2624a20d7f19a14fe5e14c87d5389`.
+- Liquidity Lab artifact **17933926242**, **722 B**, `0e2c5ff61ea0203d81cedd6f401ffc4508973122020e365a3f0ba7d238429636`.
+- Compact evidence artifact **17933578761**, **914 B**, `0bfc646d18ad17340043a17574e15cbefa7a126ce84a7a70e4369ad19e6a3976`.
+
+Raw closed candles contain **2,600/1,300/650** 15m/30m/1h bars. Each timeframe has zero duplicate timestamps, strict ordering, zero interval gaps and zero invalid OHLCV/negative volume. Cross-timeframe reconstruction: **1,299** complete 30m groups plus one partial/non-overlap; **649** complete 1h groups plus one partial/non-overlap; zero mismatches. Macro-Off forward observation: 15m bull/bear **2/3**, 30m **5/0**, 1h **5/0**; ADR14 **2,351.93 USDC**, utilization **62.46%**. All frames were blocked by **WEEKEND** and **NO_NEW_EMA_CROSS**; no hypothetical direction or risk ladder. Macro-On's eight-factor output remains separately NQ1!-provenance blocked; BTC-only Lab remains experimental.
+
+## Daily audit #45 — actual JSON re-downloaded
+
+Downloaded actual `btc-paper-audit-51888393758` artifact **17889140076** (**2,510 B**). ZIP CRC passed, JSON parsed, and computed SHA-256 `9ebb17df86f63172ea3da19071460d175912f29c0c3bea83959274b3183ec7c3` matched GitHub metadata.
+
+JSON: **4 read records**, **0 duplicate observations**. In its 24-hour coverage window, unique observed bars were **4/96 (15m), 4/48 (30m), 4/24 (1h)**; missing **92/44/20**. Internal missing bars in the replay ledger were **65/31/14**; leading/trailing gaps also exist, and all three timeframes report non-continuous coverage. Hypothetical candidates/open/unresolved/closed/resolved were **0/0/0/0/0**; trades array empty. Illustrative fee assumption is **7 bps one-way per side**, not measured execution. All `performanceSufficient`, `originalViprasolVerified`, `profitableStrategyVerified`, `profitabilityClaimAllowed`, `discordEligible` and `automaticTrading` flags remain false. The JSON's prior 24h schedule-health sample had 4 successful scheduled runs, zero failures, and run-creation gaps **460.08 / 340.78 / 226.40 minutes**; configured-opportunity ratio is not proof of exact missed cron slots. Four records and zero trades do not establish profitability.
+
+## Source and safeguards
+
+Re-read `.github/workflows/btc-forward-capture.yml`, `.github/workflows/btc-paper-audit.yml`, `research/classic_macro_off.py`, `research/classic_decision.py` and `research/risk_ladder.py`. Capture cron remains best-effort `7,12,22,27,37,42,52,57 * * * *` UTC; daily audit remains `28 23 * * *` UTC. Classic Macro-Off stays EMA9/21, seven factors, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor and experimental Lab remain separate. No reproducible source/test failure was found; #605's compile/unit-test step passed, so no code repair was justified. Original Pine parity and profitability remain unverified. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
+
+PR #209 remains documentation-only and unmerged. This checkpoint does not certify exact-head CI for the newly updated documentation commits. Production main and Pages remain unchanged.
