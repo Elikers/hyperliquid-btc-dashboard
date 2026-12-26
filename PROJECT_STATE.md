@@ -1094,3 +1094,17 @@ Main implementation still specifies EMA9/21 crossover, seven factors, minimum 5/
 Latest prior exact-head PR safety CI [#51912682729](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/51912682729) passed for head `537ffd55be8cb8229b3ce480d43c62526ce2b7d6` (pull_request event). This is CI, not scheduled market-data evidence. This documentation commit will require its own exact-head CI verification. PR #209 remains open/unmerged; production main and Pages remain unchanged.
 
 Next: investigate GitHub's best-effort schedule delays without weakening data gates; verify capture #603 and daily #46 only when their scheduled runs actually occur; continue isolated Macro-Off/Pine parity tests. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
+
+## December 26, 2026 — 17:59:50 Manila verification addendum
+
+All 20 Actions API pages were fetched: 1,993 unique runs, 1,978 success, 15 failures; events 734 schedule, 950 pull_request, 307 push, 2 workflow_dispatch. All 15 failures are non-scheduled (7 pull_request, 8 push). Strict main/schedule/success counts: 596 capture runs (#2–#602), 35 daily paper audits (#7–#45). No capture #603 exists. Daily #46 is not overdue; next schedule is Dec 27 07:28 Manila.
+
+At cutoff, capture #602 (run 51890193167) was 394.02 minutes old; #601→#602 was 222.90 minutes. Across 595 intervals: min 27.13m, median 62.43m, P90 125.72m, P95 213.13m, max 584.30m; all 595 exceed 15m and 332 exceed 60m. Daily #45 (run 51888393758) was 410.47 minutes old.
+
+All five actual #602/#45 ZIP archives were downloaded. CRC passed, all JSON members parsed, and each computed SHA-256 matched GitHub artifact metadata. Raw candle counts were 2,600/1,300/650 (15m/30m/1h); independent checks found zero duplicate timestamps, interval gaps, or invalid OHLCV.
+
+Daily #45 JSON: 4 read records, zero duplicate observations, 4 unique bars per timeframe; ledger missing 65/31/14; 24h expected 96/48/24, observed 4/4/4, missing 92/44/20; coverage 4.17%/8.33%/16.67%, continuous coverage false. Candidates/open/closed/resolved 0/0/0/0; empty trades. Fee hypothesis 7 bps one-way per side. Profitability and authorization flags remain false. This sample and zero trades do not establish profitability.
+
+Classic Macro-Off source confirms seven factors, threshold 5/7, EMA9/21 new crossover, ADR14, ATR14 x1.5 and 1R/2R/3R ladder; macro factor is disabled and NQ1! is not required. Macro-On eight-factor and BTC-only Lab remain separate. Pine parity remains unverified. Current main's capture compile/unit-test step passed. Historical run 46536798032 failed in offline parity tests on an old PR branch, not current main.
+
+Historical references: 44898036259 was a Nov 21 push smoke with two observations, not scheduled; 44897289838 was the first genuine scheduled capture. Previous PR CI 51918965916 passed for head dd590904f77d3b0542d21f1bef99d57c58e7d52e. This documentation update requires its own CI. PR #209 remains open/unmerged; production main and Pages unchanged. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
