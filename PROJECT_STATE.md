@@ -1,3 +1,9 @@
+# December 28, 2026 — 07:59 Manila audit refresh
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Full 21-page Actions inventory: 2,037 unique runs; 747 scheduled successes, zero scheduled failures; 604 scheduled captures and 36 scheduled daily audits. Latest capture #610 is independently verified (all four archives, CRC/JSON/SHA-256, candle integrity); no #611 at cutoff. Latest daily audit #46 JSON verified; daily #47 is not yet observed 31 minutes after its configured 07:28 Manila schedule. Capture gaps remain 206.80–431.77 minutes in the latest five intervals. Full evidence: `research/QA_2026-12-28_0759_MANILA.md`. PR #209 documentation-only; production main and Pages unchanged. No profitability or original Pine parity claim.
+
+---
+
 # December 26, 2026 — 16:59 Manila connected GitHub audit
 
 Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Cutoff: 2026-12-26 16:59:50 Manila (08:59:50 UTC). This is a documentation-only checkpoint on PR #209; no production source, workflows, Pages, schedule, strategy settings or permissions changed.
