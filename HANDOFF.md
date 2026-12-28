@@ -1,3 +1,9 @@
+# December 28, 2026 — 07:59 Manila handoff
+
+Current production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Latest verified scheduled capture #610 / 52173644328 (all 16 steps passed; 4/4 actual ZIPs verified). No #611 at cutoff; latest interval #609→#610 is 259.72 minutes. Latest scheduled daily audit #46 / 52045752510 JSON verified: 5 records, 0 duplicates, missing bars 91/43/19, zero hypothetical trades, illustrative 7 bps/side, all performance/profitability flags false. Daily #47 is 31 minutes past its nominal schedule and not yet observed; treat as delayed, not failed. Full 21-page Actions inventory: 2,037 unique runs, 747 scheduled successes, zero scheduled failures. Continue by checking #611, daily #47, exact-head PR CI, and original Classic Macro-Off Pine parity. Preserve EMA9/21, 5/7, ADR14, ATR14×1.5, 1R/2R/3R; Macro-On eight-factor and experimental Lab stay separate. No paid feeds, secrets, live alerts, wallet orders or automatic trading. See `research/QA_2026-12-28_0759_MANILA.md`.
+
+---
+
 # December 26, 2026 — 16:59 Manila connected GitHub audit
 
 Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Cutoff: 2026-12-26 16:59:50 Manila (08:59:50 UTC). This is a documentation-only checkpoint on PR #209; no production source, workflows, Pages, schedule, strategy settings or permissions changed.
