@@ -1952,3 +1952,8 @@ No deterministic production source/test defect found. No production source, cron
 
 ### Daily schedule dispatch timing note — Dec 28 10:59 Manila
 The daily workflow's configured cron is 23:28 UTC (07:28 Manila). Scheduled run #47 was created at 02:58:27 UTC (10:58:27 Manila), approximately **3h30m after the nominal cron time**. It is a completed genuine schedule-event success, not a failure; however, the late creation is an operational scheduling-delay observation and should not be represented as on-time execution.
+
+
+# December 28, 2026 — 11:59 Manila handoff
+
+Production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Fresh 2,050-run Actions inventory (all 21 pages): 751 schedule events; 15 failures, all non-scheduled (7 PR, 8 push); no scheduled failure. Latest capture #611 / 52202358299 remains the latest genuine main/event=schedule success; #612 absent at cutoff. #610→#611 gap 243.47 minutes. Latest daily audit #47 / 52213352820 is a genuine scheduled success, but created 3h30 after nominal 07:28 Manila schedule. Its actual JSON artifact 18017012788 (2,531 B) was previously verified: 5 records, 0 duplicates, missing bars 91/43/19, 0 hypothetical trades, illustrative 7 bps one-way per-side fee, all performance/profitability flags false. Latest historical-only audit #39 and prospective liquidity ledger #38 also succeeded. Keep Classic Macro-Off EMA9/21, 5/7, ADR14, ATR14×1.5, 1R/2R/3R; preserve separate Macro-On and experimental Lab. Original Pine parity and profitability unverified. Continue checking #612, daily #48, cadence, and PR CI. No production changes, paid feeds, secrets, live Discord, wallet orders or automatic trading.
