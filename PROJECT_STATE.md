@@ -1973,7 +1973,7 @@ Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. All four req
 
 [Run #611 / 52202358299](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52202358299) is main/event=schedule, completed success at 2026-12-28 01:27:29 UTC / 09:27:29 Manila, SHA `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. All 16 job steps passed, including compile/unit-test gate, closed public candle collection, seven-factor evaluation, paper evidence and four uploads. It is the 610th successful scheduled capture (run numbers #2–#611); push and pull_request executions are excluded.
 
-The latest capture interval #610→#611 is **243.48 minutes** (4h03m29s), so the 15-minute objective remains unmet. #611 was 32m23s old at the 09:59 Manila cutoff. Do not infer exact missed cron slots from the run gap.
+The latest capture interval #610→#611 is **243.47 minutes** (4h03m29s), so the 15-minute objective remains unmet. #611 was 32m23s old at the 09:59 Manila cutoff. Do not infer exact missed cron slots from the run gap.
 
 Downloaded all four actual #611 ZIPs and checked ZIP CRC, JSON parsing, actual size and SHA-256 against GitHub artifact metadata; all passed:
 - Raw candles artifact **18012064406**, **153,074 B**, SHA-256 `2e56208975e25fa097f066ef1d4375968b78081705e85bddea411844cbfc80c5`.
