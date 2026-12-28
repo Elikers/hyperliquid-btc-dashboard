@@ -2371,3 +2371,37 @@ Historical provenance controls remain: [#44898036259](https://github.com/Elikers
 ## December 29, 2026 — exact-head CI confirmation
 
 The 01:59 checkpoint documentation head `60b98d46a75c91cb46b9c853064a2aea1f3b3488` passed exact-head research safety CI [#52353510590](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52353510590), completed success, event=pull_request. This is CI only, not a scheduled market-data capture. The Actions API now reports 2,067 runs; the complete paginated inventory has 753 schedule, 1,005 pull_request, 307 push and 2 workflow_dispatch executions, with 2,052 success and 15 failure. The 15 failures remain non-scheduled; no scheduled failure was found. Main/event=schedule successful capture and daily audit totals remain 606 and 37 respectively. Latest capture remains #612 and latest daily remains #47; no new scheduled evidence was created by this CI run. PR #209 remains open/unmerged; production main and Pages remain unchanged.
+
+
+## December 29, 2026 — 05:59 Manila full Actions and artifact audit
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Re-read the four required documents from main before this audit; main's documentation remains older than this PR branch. Fetched all 21 pages of the requested Actions API: GitHub reports **2,070** unique runs. Events: **754 schedule, 1,007 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **2,055 success, 15 failure**. The 15 failures are **7 pull_request and 8 push**; none is scheduled. Separately fetched all eight pages of main/event=schedule runs: **754/754 completed successfully**, including **607** successful scheduled `Capture BTC research candles` runs and **37** successful scheduled `BTC paper research daily audit` runs. This is a complete current inventory, not a 100-run sample.
+
+Historical provenance remains explicit: [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) is the Nov 21 **push** smoke and excluded from scheduled evidence; [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) is the first genuine scheduled capture. No push or pull_request run is counted as prospective capture evidence.
+
+## Capture #613 actual evidence
+
+[Capture #613 / 52368809744](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52368809744) is main/event=schedule/success, created 2026-12-28 19:28:39 UTC (Dec 29 03:28:39 Manila), head SHA `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. It remains the latest capture; #614 is not present in the complete scheduled inventory at the 05:59 Manila cutoff. #612→#613 is **641.50 minutes**; #613 is **151.30 minutes** old at cutoff. Across all **606** consecutive capture intervals: minimum **27.13m**, median **62.60m**, P90 **139.70m**, maximum **641.50m**; **606/606** exceed 15 minutes and **343** exceed 60 minutes. The configured eight-per-hour cron is best-effort and has not achieved a 15-minute collection cadence.
+
+Downloaded all four #613 artifacts again and independently verified ZIP CRC, JSON parsing, byte size and SHA-256 against GitHub artifact metadata:
+
+- Raw candles artifact **18080752857**, 152,988 B, SHA-256 `59f84b33e97a98a091eef6a1adf5c05ad36090f6387637539f1f8d454ff5b84d`.
+- Historical-only artifact **18081401346**, 4,762 B, SHA-256 `f40ece0fa5e6d164ebb3c4745a3c61c1b133098ddc9ce30d10f71464c64e8388`.
+- Liquidity Lab artifact **18081760635**, 720 B, SHA-256 `ab4cd0bc6dc8f9d8feedbb73c27f05b67a621df00908bfe0987520ca1a52d846`.
+- Classic evidence artifact **18081136968**, 903 B, SHA-256 `e47cb0fe3a70a2c51d13be42a948f2787baf629c068a809464e14cc57413fd55`.
+
+Raw closed candles 15m/30m/1h are **2,600/1,300/650**. Each series is ordered with unique timestamps and zero internal interval gaps; ZIP CRC and JSON checks pass. Latest 15m bar ends 2026-12-28 19:14:59.999 UTC, so at audit cutoff it is about 2h45m old. Historical-only recovery is excluded from forward evidence.
+
+Classic Macro-Off #613 observation: 15m bull/bear **2/3**, 30m **2/3**, 1h **1/5**; all blocked by `NO_NEW_EMA_CROSS`. ADR14 **2,375.14 USDC**, utilization **74.27%**. No hypothetical entry/risk ladder. The separate Macro-On eight-factor candidate remains blocked by unverified NQ1! provenance; BTC-only Lab remains experimental and separate.
+
+## Latest scheduled daily audit and actual JSON
+
+Latest remains [daily audit #47 / 52213352820](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52213352820), main/event=schedule/success. Re-downloaded artifact **18017012788**, `btc-paper-audit-52213352820`, 2,531 B; ZIP CRC and JSON pass; SHA-256 `135f7234c8bcb894d5dfd8a56ff8d08d8317725522a00e646b1886c246de2bf3` matches metadata. Its 24h window ended before capture #613, so it does not include #613. Daily #48 is scheduled for Dec 29 07:28 Manila and is not yet due at this cutoff.
+
+Actual JSON: **5** read records, **0** duplicate observations. Expected/observed/unobserved bars: 15m **96/5/91**, 30m **48/5/43**, 1h **24/5/19**. Internal gaps **84/40/18**. Hypothetical candidates/open/closed/resolved/unresolved trades: **0/0/0/0/0**; `trades=[]`. Illustrative fee assumption **7 bps one-way per side**, not measured execution. Causal later-candle entry, stop-first same-bar handling, adverse stop-gap pricing, TP1-to-breakeven and data-gap restrictions remain in the replay assumptions. `performanceSufficient`, `profitableStrategyVerified`, `originalViprasolVerified`, `discordEligible`, `automaticTrading` and `profitabilityClaimAllowed` remain false. Five records and zero trades are not profitability evidence.
+
+## Source and safety
+
+Production capture workflow still configures cron `7,12,22,27,37,42,52,57 * * * *` UTC and runs compileall plus research unit tests before collection. Daily audit cron remains `28 23 * * *` UTC. Classic Macro-Off remains EMA9/21, seven factors with 5/7 threshold, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor and experimental Lab remain separate. Original Pine parity (VWAP/session anchoring, HTF RSI merge, DMI/ADX initialization, ATR warmup) and profitability remain unverified. No deterministic production source/test failure was established, so no production code or schedule change was made.
+
+The preceding documentation head `8d126ef306c1ef3addba367d192bf6dc5eaab6ff` passed exact-head PR safety CI [#52374584755](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52374584755). This is pull_request CI, not a scheduled market-data run. PR #209 remains open/unmerged; production main and Pages are unchanged. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
