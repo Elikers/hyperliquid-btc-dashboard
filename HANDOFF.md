@@ -1898,7 +1898,7 @@ Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. All four req
 
 ## Capture #611 — new actual scheduled evidence
 
-[Run #611 / 52202358299](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52202358299) is main/event=schedule, completed success at 2026-12-28 01:27:29 UTC / 09:27:29 Manila, SHA `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. All 16 job steps passed, including compile/unit-test gate, closed public candle collection, seven-factor evaluation, paper evidence and four uploads. It is the 610th successful scheduled capture (run numbers #2–#611); push and pull_request executions are excluded.
+[Run #611 / 52202358299](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52202358299) is main/event=schedule, completed success at 2026-12-28 01:27:29 UTC / 09:27:29 Manila, SHA `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. All 16 job steps passed, including compile/unit-test gate, closed public candle collection, seven-factor evaluation, paper evidence and four uploads. This is scheduled capture workflow run #611 (run number, not a count of successful captures); push and pull_request executions are excluded.
 
 The latest capture interval #610→#611 is **243.47 minutes** (4h03m29s), so the 15-minute objective remains unmet. #611 was 32m23s old at the 09:59 Manila cutoff. Do not infer exact missed cron slots from the run gap.
 
