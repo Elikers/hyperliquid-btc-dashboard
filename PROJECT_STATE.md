@@ -1,3 +1,67 @@
+# December 28, 2026 — 17:59 Manila connected-GitHub reconciliation
+
+## Repository state and provenance correction
+
+Fresh connected GitHub reads of all four required documents on `main` show that the production documentation still records the December 8 checkpoint. The repository's recorded main commit is `d432f9dbaab1804ad3024bf43d8c4c411c95ec98` (commit message: "docs: refresh Dec 8 BTC research audit"). The connected GitHub repository metadata confirms the default branch is `main`. This audit does not accept later run numbers #611/#612 from prior chat reports as verified evidence: those IDs were not returned by the connected commit-scoped workflow lookup for the recorded main SHA.
+
+The GitHub connector available in this run exposes workflow runs by exact commit SHA and event, not the requested repository-wide paginated Actions endpoint. A public web open of the API URL was inaccessible. Therefore this is an exact-main-commit reconciliation, **not** a claim that all repository Actions pages were enumerated. Do not infer repository-wide scheduled failure totals from this limited query.
+
+## Main-commit scheduled capture audit
+
+Queried connected GitHub Actions for main SHA `d432f9dbaab1804ad3024bf43d8c4c411c95ec98`, event=`schedule`. It returned three successful `Capture BTC research candles` executions:
+
+- #358 / 47867037998
+- #359 / 47879890807
+- #360 / 47891402847
+
+All three capture jobs completed successfully. For #360, the 16-step capture job's substantive steps 1–13 all passed, including compile/unit tests, candle collection, seven-factor evaluation, paper evidence generation, Lab observation, historical archive and all three upload steps. The workflow's post-job steps also succeeded.
+
+The November 21 #44898036259 remains a push smoke (two observations; excluded from scheduled evidence). #44897289838 remains the first genuine scheduled capture. Event provenance must be retained; push and pull_request runs are never prospective scheduled evidence.
+
+The current capture workflow cron is `7,12,22,27,37,42,52,57 * * * *` UTC, explicitly best-effort. The available exact-SHA run records establish successful captures #358–#360 but do not expose enough timestamps in this connector response to recompute the complete interval distribution. The 15-minute objective is not demonstrated.
+
+## Capture #360 artifacts
+
+GitHub lists three unexpired 30-day artifacts for #360; each was downloaded and independently checked in this audit:
+
+- Historical-only archive, ID 16092965523, 4,847 bytes; ZIP CRC passed, JSON parsed, SHA-256 matched `224032e9c30b57d7c3a9c54f80f0333ca43514286d31b6bfbc1a4db6e7bdd2df`.
+- Liquidity Lab archive, ID 16091793483, 724 bytes; ZIP CRC passed, JSON parsed, SHA-256 matched `3d64878fd1cffc5dbd8a83958ea59f31cea70ade7449be8863a33bc8f3343056`.
+- Compact paper evidence, ID 16091577592, 1,059 bytes; ZIP CRC passed, JSON parsed, SHA-256 matched `b5400b2993b46218c8b83f123e54e6951cb166a946c4fbcdb9d33318e079e12c`.
+
+The raw candle archive had a 2-day retention and is now expired; it could not be freshly downloaded for byte-level verification. The #360 job log shows the raw-snapshot upload step succeeded at capture time, but its present bytes are no longer available. Do not describe the raw ZIP as freshly reverified in this audit. Prior December 8 documentation records the original 2,600/1,300/650 raw candle counts and structural checks, but those are historical verification records.
+
+## Scheduled daily paper audit artifact #26
+
+The latest scheduled daily artifact documented on main is #26 / 47720147425 (scheduled success; source SHA b11a2a14f5892f4551fdeb7ca248869f7c7de833). Its actual ZIP was freshly downloaded:
+
+- Artifact ID 16017022981, 2,977 bytes.
+- ZIP CRC passed; contained `daily_forward_audit.json`.
+- JSON parsed successfully.
+- SHA-256 matched GitHub metadata: `18d371c631b3cbcdd7f9fa902444c59a049913e1d00b806c87ee1a222fb0a6dc`.
+
+Actual JSON findings:
+- 26 read records; 2 duplicate observations.
+- 24h unique closed bars: 15m 26/96 (70 missing; 27.08% coverage), 30m 25/48 (23 missing; 52.08%), 1h 23/24 (1 missing; 95.83%).
+- Ledger-specific missing bars: 67/21/0 for 15m/30m/1h; these differ from coverage-window missing counts because the ledger and coverage windows differ.
+- Hypothetical candidates/open/closed/resolved: 0/0/0/0; trades array empty.
+- Illustrative one-way cost hypothesis: 7 bps per side, not measured execution.
+- Entry uses first later observed candle open; gaps produce DATA_GAP; stop wins same-bar stop/target ties; stop gaps are adverse; TP1 moves stop to breakeven on later bars.
+- `performanceSufficient=false` for every timeframe. `originalViprasolVerified`, `discordEligible`, `automaticTrading`, `profitableStrategyVerified`, and `profitabilityClaimAllowed` are false.
+
+The daily workflow schedule remains 23:28 UTC / 07:28 Manila. The exact-main-SHA scheduled lookup returned no daily audit for d432f9d; the verified #26 artifact belongs to the earlier b11a2a14... SHA. The connector's commit-scoped lookup cannot establish whether newer daily runs exist on other SHAs, and the repository-wide endpoint could not be accessed in this run. Do not claim #26 is necessarily the globally latest daily run without a repository-wide Actions inventory.
+
+## Source and strategy safeguards
+
+Re-read the main workflows and Classic research source. Classic Macro-Off remains EMA9/21, seven factors with 5/7 threshold, ADR14, ATR14×1.5, 1R/2R/3R; it enforces session/weekend and ADR gates. The seven-factor calculation still explicitly marks VWAP session anchoring, higher-timeframe RSI merge, DMI/ADX initialization and Pine indicator warmup parity unverified. Macro-On's eight-factor/NQ1! provenance gate and experimental BTC-only Lab remain separate. No deterministic source/test defect was established, so no strategy, production workflow, Pages, source settings or permissions were changed.
+
+## PR #209 verification
+
+PR #209 remains open and unmerged. Its current head is `c839e01ee16d93aaf9054d56ebd466f3037b7805`. Connected GitHub confirms exact-head research-safety CI run #52261959048 completed successfully (pull_request event; not scheduled market evidence). This audit's documentation update is being committed only to the existing PR branch; production main and Pages remain unchanged.
+
+No paid feeds, secrets, live Discord trading alerts, wallet orders or automatic trading. No profitability claim is authorized.
+
+---
+
 # December 28, 2026 — 07:59 Manila audit refresh
 
 Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Full 21-page Actions inventory: 2,037 unique runs; 747 scheduled successes, zero scheduled failures; 604 scheduled captures and 36 scheduled daily audits. Latest capture #610 is independently verified (all four archives, CRC/JSON/SHA-256, candle integrity); no #611 at cutoff. Latest daily audit #46 JSON verified; daily #47 is not yet observed 31 minutes after its configured 07:28 Manila schedule. Capture gaps remain 206.80–431.77 minutes in the latest five intervals. Full evidence: `research/QA_2026-12-28_0759_MANILA.md`. PR #209 documentation-only; production main and Pages unchanged. No profitability or original Pine parity claim.
