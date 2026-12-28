@@ -2030,3 +2030,7 @@ JSON reports **5 read records, 0 duplicate observations**. 24-hour coverage: 15m
 ## Source, safeguards and next work
 
 Current main capture workflow runs compileall and the research unit-test suite before public closed-candle collection; daily audit does likewise before read-only artifact collection. Daily cron is `28 23 * * *` UTC. Classic Macro-Off remains EMA9/21, seven factors, 5/7 threshold, ADR14, ATR14×1.5, targets 1R/2R/3R. Macro-On eight-factor and BTC-only Lab remain separate. No deterministic production source/test defect was established; no production code, scheduler, Pages, source settings, secrets, Discord alerts, wallet orders or trading permissions changed. PR #209 remains open/unmerged and its current head is `37ea927b84f600b9a3eae5ebf80aadc3f5d14eda`; this checkpoint is being added to that documentation branch, not main. Original Pine parity and profitability remain unverified.
+
+
+### Daily schedule dispatch timing note — Dec 28 10:59 Manila
+The daily workflow's configured cron is 23:28 UTC (07:28 Manila). Scheduled run #47 was created at 02:58:27 UTC (10:58:27 Manila), approximately **3h30m after the nominal cron time**. It is a completed genuine schedule-event success, not a failure; however, the late creation is an operational scheduling-delay observation and should not be represented as on-time execution.
