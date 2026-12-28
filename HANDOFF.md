@@ -1966,3 +1966,8 @@ Production main remains 759bf4d563b9e8b079cff65b416ad4d3a75213e1. Full Actions i
 Latest daily audit #47 / 52213352820 succeeded at 10:58:27 Manila, about 3h30 late relative to 07:28 schedule. Actual JSON artifact 18017012788 (2,531 B) verified. Five records, zero duplicates; 24h coverage 5/96, 5/48, 5/24; missing 91/43/19, internal 84/40/18; zero hypothetical candidates/open/closed/resolved/unresolved trades; 7 bps one-way per-side illustrative fee; all performance/profitability/source-parity flags false. Five observations and zero trades are not evidence of profitability. Daily #48 is due 2026-12-29 07:28 Manila, not yet due at this cutoff.
 
 Keep Macro-Off EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5, 1R/2R/3R. Preserve separate Macro-On eight-factor/NQ1! gate and experimental Lab. Pine parity and profitability remain unverified. Exact-head PR #209 safety CI #52221049541 passed for head e6cc55622c06661a104e6b99eb78c3f029a80b18; PR remains open/unmerged. Continue #612 and daily #48 checks, investigate multi-hour capture gaps and daily cron dispatch delay, continue independent Pine parity. No production changes, paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
+
+
+## PR head / CI correction — December 28, 2026 12:59 Manila
+
+After the two documentation commits above, PR #209 head advanced from e6cc55622c06661a104e6b99eb78c3f029a80b18 to d03e27541a18006214272623563711f82d279853. The earlier passing run #52221049541 is exact-head CI for the preceding e6cc commit only. A fresh pull_request workflow-run lookup for the current d03e head returned no run. Therefore CI for the newly updated documentation head is PENDING, not passed. PR #209 remains open and unmerged; production main is unchanged.
