@@ -2062,3 +2062,8 @@ Latest actual scheduled daily paper audit remains #47 / 52213352820, created 202
 Production capture and daily-audit workflow definitions were inspected. All 16 steps of capture #611 and all daily #47 audit steps succeeded, including compileall and unittest discovery. Classic Macro-Off source settings remain EMA9/21, 7 factors with 5/7 threshold, ADR14, ATR14×1.5, 1R/2R/3R. The actual #611 1h SHORT crossover (1/7 bull, 5/7 bear) was blocked by session/weekend; 15m and 30m had no new crossover. Macro-On eight-factor/NQ1! provenance gate and experimental BTC-only Lab remain separate. Original Pine parity and profitability remain unverified. No deterministic code/test failure established; no production code, cron, Pages, source settings or permissions changed.
 
 PR #209 remains open/unmerged on audit/2026-12-20-capture576-daily39 at head e6cc55622c06661a104e6b99eb78c3f029a80b18. Exact-head safety CI #52221049541 completed successfully (pull_request event). This is PR CI, not scheduled research. Main documentation remains at the older production checkpoint; this audit update is on the PR branch only. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
+
+
+## PR head / CI correction — December 28, 2026 12:59 Manila
+
+After the two documentation commits above, PR #209 head advanced from e6cc55622c06661a104e6b99eb78c3f029a80b18 to d03e27541a18006214272623563711f82d279853. The earlier passing run #52221049541 is exact-head CI for the preceding e6cc commit only. A fresh pull_request workflow-run lookup for the current d03e head returned no run. Therefore CI for the newly updated documentation head is PENDING, not passed. PR #209 remains open and unmerged; production main is unchanged.
