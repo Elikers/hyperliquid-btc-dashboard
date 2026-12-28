@@ -1948,3 +1948,7 @@ Five read records, zero duplicate observations. 24h coverage: 15m 5/96 (91 missi
 5. Investigate no-cost reliable collection; GitHub cron remains best-effort and actual capture gaps remain multi-hour.
 
 No deterministic production source/test defect found. No production source, cron, Pages, settings, paid feed, secret, live Discord alert, wallet order or automatic trading changed. PR #209 remains open/unmerged; production main and Pages are unchanged. No profitability claim is authorized.
+
+
+### Daily schedule dispatch timing note — Dec 28 10:59 Manila
+The daily workflow's configured cron is 23:28 UTC (07:28 Manila). Scheduled run #47 was created at 02:58:27 UTC (10:58:27 Manila), approximately **3h30m after the nominal cron time**. It is a completed genuine schedule-event success, not a failure; however, the late creation is an operational scheduling-delay observation and should not be represented as on-time execution.
