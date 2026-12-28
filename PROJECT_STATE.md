@@ -1,3 +1,42 @@
+# December 29, 2026 — 03:59 Manila autonomous QA refresh
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Read PROJECT_STATE.md, DECISIONS.md, HANDOFF.md and research/VERIFICATION_STATUS.md from main before inspecting current capture/daily workflows and Classic Macro-Off modules.
+
+## Complete Actions API inventory
+
+Fetched all 21 pages of `GET /repos/Elikers/hyperliquid-btc-dashboard/actions/runs?per_page=100&page=N`; GitHub total_count **2,069**, all 2,069 unique run IDs returned. Event totals: **754 schedule, 1,006 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **2,054 success, 15 failure**. All 15 failures are non-scheduled: **7 pull_request, 8 push, 0 schedule**. The 15 failures are the previously identified PR research-safety and push historical-backtest/daily-audit/research-safety/Pages runs; no new scheduled failure. November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) is a push smoke, not scheduled evidence; [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) is the first genuine scheduled capture.
+
+There are **607 successful main/event=schedule** Capture BTC research candles runs through **#613**. This corrects the previous #612-only checkpoint: [#613 / 52368809744](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52368809744) is a genuine main/event=schedule success on production SHA, created 2026-12-28 19:28:39 UTC / Dec 29 03:28:39 Manila. The #612→#613 creation gap is **641.50 minutes (10h41m30s)**. Prior recent gaps include #608→#609 392.72m, #609→#610 259.72m, #610→#611 243.47m and #611→#612 439.67m. The 15-minute collection objective remains unmet; GitHub cron is best-effort.
+
+## Capture #613 — four actual archives re-downloaded and verified
+
+Run #613 completed successfully. All four real ZIP artifacts were downloaded using the connected GitHub integration; ZIP CRC passed, JSON members parsed, and computed SHA-256 matched GitHub artifact digest metadata:
+
+| Artifact | ID | Bytes | SHA-256 |
+|---|---:|---:|---|
+| Raw candles | 18080752857 | 152,988 | `59f84b33e97a98a091eef6a1adf5c05ad36090f6387637539f1f8d454ff5b84d` |
+| Historical-only | 18081401346 | 4,762 | `f40ece0fa5e6d164ebb3c4745a3c61c1b133098ddc9ce30d10f71464c64e8388` |
+| Liquidity Lab | 18081760635 | 720 | `ab4cd0bc6dc8f9d8feedbb73c27f05b67a621df00908bfe0987520ca1a52d846` |
+| Compact Classic evidence | 18081136968 | 903 | `e47cb0fe3a70a2c51d13be42a948f2787baf629c068a809464e14cc57413fd55` |
+
+Raw closed candles: 15m/30m/1h **2,600/1,300/650**. Independently checked timestamps, ordering, expected interval continuity, OHLC bounds and nonnegative volume: zero duplicate timestamps, zero gaps, zero out-of-order bars and zero invalid OHLCV. Historical-only recovery is explicitly marked historical and excluded from forward observations.
+
+Classic Macro-Off #613: 15m bull/bear **2/3**, 30m **2/3**, 1h **1/5**; all have `NO_NEW_EMA_CROSS`, no hypothetical direction and no risk ladder. ADR14 **2,375.142857 USDC**, utilization **74.2692%**, calculated on UTC Hyperliquid daily candles; Pine daily-session parity is not certified. `originalViprasolVerified=false`, `discordEligible=false`, `automaticTrading=false`. The separate research candidate file retains the eight-factor Macro-On denominator and NQ1! provenance block; BTC-only Lab remains experimental and isolated.
+
+## Latest daily paper audit #47
+
+Latest successful main/event=schedule daily audit remains [#47 / 52213352820](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52213352820); #48 is not yet due (configured 23:28 UTC / 07:28 Manila on Dec 29). Re-downloaded actual `btc-paper-audit-52213352820` artifact ID **18017012788**, **2,531 B**; ZIP CRC passed, JSON parsed, SHA-256 `135f7234c8bcb894d5dfd8a56ff8d08d8317725522a00e646b1886c246de2bf3` matched metadata.
+
+JSON: **5 read records, 0 duplicate observations**. 24h closed-bar coverage 15m **5/96** (91 unobserved, 84 internal), 30m **5/48** (43 unobserved, 40 internal), 1h **5/24** (19 unobserved, 18 internal); coverage **5.21%/10.42%/20.83%**. Ledger-specific missing counts 84/40/18. Hypothetical candidates/open/closed/resolved/unresolved **0/0/0/0/0**; trades array empty. Fee assumption **7 bps one-way per side**, illustrative, not measured execution. Replay assumptions retain deduplication, causal later-candle-open entry, stop-first same-bar handling, adverse stop-gap pricing, TP1-to-breakeven on later bars and data-gap restrictions. All performance sufficiency, original parity, profitability, Discord and automatic-trading flags false. Five records and zero trades are not profitability evidence.
+
+## Source, safeguards and next work
+
+Main capture workflow retains cron `7,12,22,27,37,42,52,57 * * * *` UTC and runs compileall/unit tests before capture. Daily audit cron remains `28 23 * * *` UTC. Classic Macro-Off baseline remains EMA9/21, seven factors with 5/7 threshold, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor and experimental Lab remain separate. Pine parity remains unverified for VWAP/session anchoring, higher-timeframe RSI merging, DMI/ADX initialization and ATR warmup. No deterministic source/test failure was established; no production code, schedule, Pages, source settings, credentials or trading permissions changed.
+
+PR #209 remains open/unmerged, documentation branch `audit/2026-12-20-capture576-daily39`, prior head `21a819cc5ccbe1bfa496cfec99fd5aa92ef0b9fe`. This checkpoint updates only PROJECT_STATE.md and HANDOFF.md; exact-head CI for the new documentation head must be checked separately. Production main and Pages remain unchanged. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading. Profitability remains unverified.
+
+---
+
 # December 28, 2026 — 22:59 Manila full Actions and artifact audit
 
 Production main ref was independently resolved to `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. The four required main documents were read first; current capture/daily workflows and Classic Macro-Off source modules were inspected.
