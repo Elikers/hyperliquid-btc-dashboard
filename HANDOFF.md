@@ -2766,3 +2766,31 @@ Daily #48 actual JSON: 3 read records, 0 duplicate observations. 24h coverage 15
 Main source keeps Classic Macro-Off EMA9/21, seven factors with 5/7 threshold, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor and experimental BTC-only Lab remain separate. Source explicitly treats factor inputs as independently computed; Pine parity remains unverified, including VWAP/session boundaries, HTF RSI merge, DMI/ADX initialization and ATR warmup. No deterministic source/test failure was established; no production code/workflow/cron/Pages/source settings changed.
 
 PR #209 remains open/unmerged on `audit/2026-12-20-capture576-daily39`. Exact-head pull_request safety CI [#52469260711](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52469260711) passed for preceding head `567bcd79eebbee8708f4bef59eddd0bd625dac5a`, including syntax check, offline market-data/parity tests and check for absence of live alert workflow. This docs refresh creates a new head and requires its own exact-head CI. Production main and Pages unchanged. No paid feeds, secrets, live Discord alerts, wallet orders, automatic trading or profitability claims.
+
+
+## December 29, 2026 — 17:59 Manila follow-up
+
+Fresh GitHub Actions endpoint reports **2,090 total runs**. The latest 500-run window was inspected (not all 2,090 pages/records): 127 main/event=schedule executions, including 79 captures and eight daily audits (#41–#48); no failed runs occurred in this recent window. Do not infer a repository-wide failure count from this 500-run slice. Main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Four required main documents were re-read. The November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) remains a push smoke; [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) remains the first genuine scheduled capture.
+
+### Capture #615 — correction to prior cutoff
+
+A new genuine scheduled execution appeared after the prior 16:59 Manila cutoff: [#615 / run 52496092044](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52496092044), main/event=schedule, success, created 2026-12-29 09:58:03 UTC / 17:58:03 Manila, SHA unchanged at main. This corrects the prior observation of no scheduled executions since #614 at its earlier cutoff; there was a long gap, but the pipeline is not currently silent.
+
+#614 was created 02:34:50 UTC and #615 at 09:58:03 UTC: **443.22 minutes** between successful scheduled captures. #615 was only about 1m50s old at this cutoff. Its four actual artifacts were downloaded; ZIP CRC passed, JSON parsed, and computed SHA-256 matched GitHub artifact metadata:
+
+- Raw candles artifact **18134965027**, **152,841 B**, SHA-256 `463885fc2544c540ad1d439a4a087793b76857e80586bbbbfd87933107db2ff2`.
+- Historical-only artifact **18132564873**, **4,664 B**, SHA-256 `85b7c1b9b66641082fda2309216200c2b4b3ec77d6d32b11f382bb3ccc4aa59f`.
+- Liquidity Lab artifact **18134012882**, **728 B**, SHA-256 `af47c2c4b0a5d907946ca06310965b9c67ec27f5b1e343d39466e1cecaae67d1`.
+- Compact evidence artifact **18134605666**, **912 B**, SHA-256 `37c43c4c66b2ab690f007930d4dcc65fbc694b3727bde4098f2fdcb149280c6b`.
+
+Raw candle checks: 15m/30m/1h **2,600/1,300/650**, zero duplicate timestamps, zero interval gaps, zero invalid OHLCV or negative volume; all arrays ordered. Compact evidence has no new EMA crossover in any timeframe; 15m 0/5 bull vs 5/5 bear, 30m 0/5 vs 5/5, 1h 3/5 vs 3/5; all directions blocked. ADR14 **2,288.3571 USDC**, utilization **44.35%**. No hypothetical direction or risk ladder. Original Viprasol verification remains false.
+
+### Daily audit timing
+
+Latest actual daily audit remains [#48 / run 52450971306](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52450971306), genuine schedule event, successful. Its JSON archive **18116025981** was previously downloaded and SHA-256 verified; it reports 3 read records, zero duplicates, coverage 3/96, 3/48 and 3/24 (missing 93/45/21), zero candidates/open/closed trades, illustrative 7 bps per-side fee and false performance-sufficiency flags. The configured cron is 23:28 UTC (07:28 Manila); daily #49 is not due until Dec 30 07:28 Manila, so its absence at this cutoff is not overdue.
+
+### Source, strategy and CI
+
+Main capture cron remains `7,12,22,27,37,42,52,57 * * * *` UTC (best-effort, not a guaranteed 15-minute service). Daily audit cron remains `28 23 * * *` UTC. Source checks confirm Classic Macro-Off still uses seven factors with 5/7 threshold, EMA9/21, ADR14 and ATR14×1.5; the 1R/2R/3R ladder remains. Macro-On eight-factor and experimental BTC-only Lab remain separate. No deterministic source/test defect established; no production source, workflow, Pages or settings changed.
+
+PR #209 remains open/unmerged. Exact-head pull_request CI [#52486982478](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52486982478) passed for head `6298bdc348841bad515bc562e780da22429c5ee0`. This is documentation safety CI, not scheduled capture evidence. Profitability, Pine parity, Discord eligibility and automatic trading remain unverified/disabled. No paid feeds, secrets, live alerts, wallet orders or automatic trading.
