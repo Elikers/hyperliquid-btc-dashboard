@@ -1,3 +1,52 @@
+# December 29, 2026 — 13:59 Manila autonomous QA refresh
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Re-read the four required documents from main, then inspected current capture/daily workflows and Classic Macro-Off/decision modules. GitHub Actions API currently reports **2,085 total runs**; the latest 100-run page was inspected, with a second page sampled for chronology. This refresh does not claim a fresh 21-page all-event reconciliation.
+
+## Fresh scheduled research evidence
+
+Latest successful main/event=schedule capture remains [#614 / 52434163404](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52434163404), created 2026-12-29 02:34:50 UTC / 10:34:50 Manila on production main SHA. Its capture job and all listed steps passed, including compileall/unit tests, public candle collection, Macro-Off evaluation and four artifact uploads. At the 13:59:51 Manila cutoff it was **205.02 minutes old**; no #615 appeared in the latest Actions inventory. #613→#614 gap was **426.18 minutes**. The 15-minute objective remains unmet; the current eight-opportunity-per-hour GitHub cron is best-effort.
+
+The #614 raw archive has 15m/30m/1h historical rolling snapshots **2,600/1,300/650**. The actual latest closed candle ends at 10:29:59 Manila; it was about **209.9 minutes old** at cutoff. These are historical snapshot counts, not prospective sample sizes. Historical recovery remains explicitly excluded from forward observations.
+
+All four #614 ZIP artifacts were downloaded and independently verified: ZIP CRC passed, JSON parsed, and local SHA-256 matched GitHub artifact metadata.
+
+| Artifact | ID | Bytes | SHA-256 |
+|---|---:|---:|---|
+| Raw candles | 18106264846 | 152,959 | `de53026c34facf90e74da3c32ba3000c761a328cfb34ab112d3d94eb9003be36` |
+| Historical-only | 18107028997 | 4,665 | `91c7b8f4ecffa98371d62a0d8e7b14a65d44c644a691be722bf896567d7300c5` |
+| Liquidity Lab | 18108162917 | 719 | `847a410a392ed141e2e764db128677a68c57532b0b0e3abcc9618cdf4c834e28` |
+| Classic evidence | 18108555904 | 941 | `5f2dfcfd60c7b52d98b58e6b7c91d46117954b890f719a13477fa5dc82884d70` |
+
+Independent raw candle checks: zero duplicate timestamps, out-of-order bars, interval gaps or invalid OHLCV in the 2,600/1,300/650 historical snapshots. Classic Macro-Off #614: 15m bull/bear **4/1**, 30m **6/0**, 1h **5/1**; all blocked by `NO_NEW_EMA_CROSS` and `OUTSIDE_EU_US_SESSION`. ADR14 **2,288.3571 USDC**. No hypothetical direction or risk ladder.
+
+## Daily paper audit #48 — actual scheduled run and JSON
+
+The latest successful daily audit is [#48 / 52450971306](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52450971306), genuine **event=schedule**, branch main, created 2026-12-29 04:44:16 UTC / 12:44:16 Manila. The configured cron is 23:28 UTC / 07:28 Manila; this execution arrived about **5h16m after the nominal schedule**. Job and all listed steps passed.
+
+Downloaded actual `btc-paper-audit-52450971306`, artifact **18116025981**, **2,485 B**. ZIP CRC passed, JSON parsed, and SHA-256 **`d20d4322687ae46cc06f59d710995822f6407b6c18f89170205908d9394bf9a5`** matched GitHub artifact metadata.
+
+Actual JSON: **3 read records, 0 duplicate observations**. Closed-candle coverage in the 24h window:
+
+| Timeframe | Observed / expected | Missing | Internal gaps | Coverage |
+|---|---:|---:|---:|---:|
+| 15m | 3/96 | 93 | 69 | 3.125% |
+| 30m | 3/48 | 45 | 34 | 6.25% |
+| 1h | 3/24 | 21 | 16 | 12.5% |
+
+Leading/trailing unobserved bars are 16/8 (15m), 7/4 (30m), 3/2 (1h). Ledger-specific missing counts are **69/34/16**. Hypothetical candidates/open/closed/resolved/unresolved: **0/0/0/0/0**; trades array empty. Illustrative fee assumption: **7 bps per side**, not measured execution. Replay preserves deduplication, causal later-candle-open entry, ATR14×1.5 risk distance, stop-first same-bar handling, adverse stop-gap pricing, TP1-to-breakeven on later bars and data-gap restrictions. All performance-sufficiency, original Viprasol verification, profitability, Discord and automatic-trading flags are false. Three observations and zero trades do not establish profitability.
+
+The daily JSON's own 24h schedule audit reports **3 scheduled captures** versus 192 opportunities counted using the current cron for the entire window, with 641.50m and 426.18m creation gaps. It explicitly warns that exact missed cron slots are not verified and current-cron comparison can mislead across cron changes.
+
+## Current Actions/PR status and safeguards
+
+GitHub Actions reports **2,085 total executions**. The latest page includes successful scheduled daily #48 and historical/Lab schedules; #615 is absent. Historical references remain correctly classified: [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) is a **push** smoke, not scheduled evidence; [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) is the first genuine scheduled capture. Do not mix push/pull_request with scheduled research counts.
+
+PR #209 remains open/unmerged on `audit/2026-12-20-capture576-daily39`, current head `5c8a90bd9f3c8568629fa5ee09596fff0c911b54`. Exact-head research-safety CI [#52453195442](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52453195442) passed (pull_request event); it is not a scheduled capture. Production main, Pages and source settings are unchanged.
+
+Classic Macro-Off baseline remains EMA9/21, seven factors with 5/7 threshold, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and experimental Lab remain separate. Pine parity remains unverified for VWAP/session anchoring, HTF RSI merge, DMI/ADX initialization and ATR warmup. No deterministic source/test failure was established; no production code or schedule changes. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading. Profitability remains unverified.
+
+---
+
 # December 29, 2026 — 03:59 Manila autonomous QA refresh
 
 Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Read PROJECT_STATE.md, DECISIONS.md, HANDOFF.md and research/VERIFICATION_STATUS.md from main before inspecting current capture/daily workflows and Classic Macro-Off modules.
