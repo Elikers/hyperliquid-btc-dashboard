@@ -3064,3 +3064,43 @@ Re-read main capture and daily-audit workflow YAML plus `research/classic_macro_
 ## Documentation PR CI
 
 PR #209 remains open/unmerged on `audit/2026-12-20-capture576-daily39`. Exact-head research safety CI [#52612785490](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52612785490) passed for prior branch head `7938c501412c382e3c16441e022f66bed79eaaa5`. This documentation refresh creates a newer head; its exact-head CI must run before it is called verified. Production main and Pages remain unchanged.
+
+
+---
+
+# December 30, 2026 — 06:59 Manila scheduled capture #617 audit
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Re-read the four required state/decision/handoff/verification documents from main, then inspected main capture and daily-audit workflows, Classic Macro-Off source and current Actions API. The repository Actions API reports **2,106 total runs**; the latest 100 unfiltered records were inspected. The separate `event=schedule&per_page=100` inventory was paginated through all 8 pages (**762 scheduled executions**): **611** successful main capture runs, **38** successful main daily paper audits and **113** other scheduled research runs. No scheduled non-success was found. The separate all-failure query returned **15 failures**, all non-scheduled: 7 pull_request and 8 push. This pass does not claim a full all-event 2,106-run pagination. 
+
+The November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) remains a **push** smoke, not scheduled evidence; [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) remains the first genuine scheduled capture. Push, pull_request and manual runs are excluded from prospective evidence.
+
+## Capture #617 — latest genuine scheduled main success
+
+[Capture #617 / run 52631916316](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52631916316) is completed success, `event=schedule`, branch `main`, production SHA above; created **2026-12-29 22:56:03 UTC / Dec 30 06:56:03 Manila**. #616 / 52579433350 was created 17:52:45 UTC; #616→#617 interval **303.30 minutes**. Prior #615→#616 interval was **474.70 minutes**. At 06:59:52 Manila, #617 was 3m49s old. The 15-minute collection objective remains unmet.
+
+Downloaded all four actual #617 ZIPs. All passed ZIP CRC and JSON parsing; computed SHA-256 matched GitHub artifact metadata:
+
+- Raw candles artifact **18192385923**, **152,887 B**, SHA-256 `50d940df5014a22c86edc0a1ceb066581f19b0f9605a12ef615123a256f6de21`.
+- Historical-only artifact **18191857056**, **4,681 B**, SHA-256 `5c3908ba1e64df11667aba5b2cd72e1c56678a9a67b05bee890eb6852c9919a1`.
+- Compact Classic evidence artifact **18191742203**, **951 B**, SHA-256 `c89bf0d960aa71e88a5c906176c9f67544b146809f64fb2ab0b0c6c38a33237e`.
+- Liquidity Lab artifact **18191112336**, **731 B**, SHA-256 `f3778dc80396c8c5420d6058693d5507342826dbae34406e8b51bff1e2a06eec`.
+
+Raw closed candles 15m/30m/1h: **2,600/1,300/650**. Independent validation: unique timestamps, chronological ordering, zero interval gaps and zero invalid OHLCV/negative volume. Cross-timeframe reconstruction passed with 1,299 complete 30m groups plus one partial boundary and 649 complete 1h groups plus one partial boundary, zero mismatches. Historical-only archive explicitly keeps recovered data out of forward observations.
+
+## Classic Macro-Off observation and separation
+
+Compact `forward_observation.json` reports no new EMA9/21 crossover and no hypothetical direction/risk ladder on 15m/30m/1h. Seven-factor Macro-Off scores: 15m bull/bear **4/2**, 30m **3/3**, 1h **2/4**; threshold **5/7**. ADR14 **2,288.3571 USDC**, utilization **68.30%**. Source verification remains false. The separate `research_candidates.json` also contains an eight-factor Macro-On path blocked by unverified NQ1! provenance; it is not the seven-factor Macro-Off result. BTC-only Lab remains separate and experimental. Do not conflate these paths.
+
+## Latest scheduled daily paper audit #48
+
+Latest observed genuine scheduled daily audit remains [#48 / 52450971306](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52450971306); no #49 appears in the latest Actions page as of 06:59 Manila. Daily cron `28 23 * * *` UTC means #49 is due **07:28 Manila**, still 28m08s in the future at cutoff.
+
+Downloaded actual `btc-paper-audit-52450971306` ZIP (artifact **18116025981**, **2,485 B**). CRC passed, JSON parsed, SHA-256 `d20d4322687ae46cc06f59d710995822f6407b6c18f89170205908d9394bf9a5` matched GitHub metadata. Actual JSON: **3 read records, 0 duplicate observations**. 24h expected/observed/missing: 15m **96/3/93**, 30m **48/3/45**, 1h **24/3/21**; internal gaps **69/34/16**; coverage **3.125%/6.25%/12.5%**. Hypothetical candidates/open/closed/resolved/unresolved **0/0/0/0/0**; trades array empty. Illustrative one-way cost **7 bps per side**, not measured execution. `performanceSufficient`, `originalViprasolVerified`, `profitableStrategyVerified`, `discordEligible` and `automaticTrading` remain false. Three observations and zero trades are not profitability evidence. Audit window ended before captures #615–#617.
+
+## Workflow, CI and safety
+
+Main capture workflow still uses best-effort cron `7,12,22,27,37,42,52,57 * * * *` UTC; daily audit cron remains `28 23 * * *` UTC. Latest PR #209 exact-head safety CI for `898a832c` passed: [run #52623126931](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52623126931), event=pull_request. PR #209 remains open/unmerged; main and Pages unchanged. Classic Macro-Off remains EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R. Original Pine parity remains unverified (VWAP/session anchoring, HTF RSI merge, DMI/ADX initialization, ATR warmup). No deterministic production defect was established, so no production source, cron, Pages, settings, secrets, paid feeds, Discord alerts, wallet orders or trading permissions changed. Profitability remains unverified.
+
+## Next work
+
+Verify daily #49 after 07:28 Manila and the next genuine scheduled capture; prioritize dependable forward collection over changing strategy logic. Continue independent Classic Macro-Off parity tests while keeping Macro-On and Lab isolated.
