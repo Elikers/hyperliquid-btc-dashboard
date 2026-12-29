@@ -2794,3 +2794,8 @@ Latest actual daily audit remains [#48 / run 52450971306](https://github.com/Eli
 Main capture cron remains `7,12,22,27,37,42,52,57 * * * *` UTC (best-effort, not a guaranteed 15-minute service). Daily audit cron remains `28 23 * * *` UTC. Source checks confirm Classic Macro-Off still uses seven factors with 5/7 threshold, EMA9/21, ADR14 and ATR14×1.5; the 1R/2R/3R ladder remains. Macro-On eight-factor and experimental BTC-only Lab remain separate. No deterministic source/test defect established; no production source, workflow, Pages or settings changed.
 
 PR #209 remains open/unmerged. Exact-head pull_request CI [#52486982478](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52486982478) passed for head `6298bdc348841bad515bc562e780da22429c5ee0`. This is documentation safety CI, not scheduled capture evidence. Profitability, Pine parity, Discord eligibility and automatic trading remain unverified/disabled. No paid feeds, secrets, live alerts, wallet orders or automatic trading.
+
+
+### Inventory reconciliation correction — 17:59 Manila
+
+Completed all 21 pages of the Actions endpoint and deduplicated the page-boundary overlap: **2,090 unique runs**. Event counts: **759 schedule, 1,022 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **2,075 success, 15 failure**; all 15 failures are non-scheduled (**7 pull_request, 8 push; zero schedule failures**). The latest 500-run slice contains **127 schedule runs**, including **79 captures and 12 daily audits (#37–#48)**; the earlier appended count of eight daily audits was too low. Successful scheduled capture total is now **609 through #615**; successful scheduled daily audits remain **38 through #48**. This corrects the immediately preceding paragraph's daily count.
