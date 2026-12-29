@@ -2827,3 +2827,34 @@ PR #209 remains open/unmerged. Exact-head pull_request CI [#52486982478](https:/
 ### Inventory reconciliation correction — 17:59 Manila
 
 Completed all 21 pages of the Actions endpoint and deduplicated the page-boundary overlap: **2,090 unique runs**. Event counts: **759 schedule, 1,022 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **2,075 success, 15 failure**; all 15 failures are non-scheduled (**7 pull_request, 8 push; zero schedule failures**). The latest 500-run slice contains **127 schedule runs**, including **79 captures and 12 daily audits (#37–#48)**; the earlier appended count of eight daily audits was too low. Successful scheduled capture total is now **609 through #615**; successful scheduled daily audits remain **38 through #48**. This corrects the immediately preceding paragraph's daily count.
+
+
+# December 29, 2026 — 20:59:51 Manila autonomous QA refresh
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Re-read main `PROJECT_STATE.md`, `DECISIONS.md`, `HANDOFF.md`, and `research/VERIFICATION_STATUS.md`; inspected all 21 pages of the requested Actions API (2,094 unique runs), current capture/daily workflows, Classic Macro-Off and decision modules, and forward artifact collector/ledger.
+
+## Full Actions inventory
+
+GitHub reports **2,094** total runs; all 2,094 were fetched and deduplicated across 21 pages. Events: **760 schedule, 1,025 pull_request, 307 push, 2 workflow_dispatch**. Outcomes: **2,079 success, 15 failure**. The 15 failures are **7 pull_request and 8 push**, with **zero scheduled failures**. Successful main/event=schedule workflows include **609 Capture BTC research candles** runs and **38 BTC paper research daily audit** runs. Zero scheduled failures does not mean reliable cadence; missing cron opportunities do not necessarily create failed run records.
+
+The November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) remains a push smoke, not scheduled evidence. [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) remains the first genuine scheduled capture. Push, pull_request and workflow_dispatch are excluded from prospective evidence.
+
+## Capture status and gaps
+
+Latest successful main/event=schedule capture is [#615 / 52496092044](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52496092044), created **2026-12-29 09:58:03 UTC / 17:58:03 Manila**. At the 20:59:51 Manila cutoff it was about **3h02m old**; #616 was absent from the complete 2,094-run inventory. The #614→#615 creation gap was **443.22 minutes**. Capture cron remains `7,12,22,27,37,42,52,57 * * * *` UTC and best-effort; 15-minute service objective is unmet. No exact cause for missing executions is established.
+
+Downloaded actual #615 raw archive **18134965027** (152,841 B). ZIP CRC passed; seven JSON members parsed; SHA-256 **463885fc2544c540ad1d439a4a087793b76857e80586bbbbfd87933107db2ff2** matched GitHub artifact metadata. Raw candle counts 15m/30m/1h **2,600/1,300/650**, zero duplicate timestamps, zero interval gaps, chronological ordering and valid OHLCV/nonnegative volume. Classic forward observation captured 2026-12-29T09:58:13.632Z: 15m bull/bear **0/5**, 30m **0/5**, 1h **3/3**; all frames blocked by `NO_NEW_EMA_CROSS`; no hypothetical direction or ladder. The other three #615 artifacts are listed in metadata but were not downloaded in this pass.
+
+## Daily paper audit #48 actual JSON
+
+Latest successful main/event=schedule daily audit remains [#48 / 52450971306](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52450971306); #49 is not yet due (configured 23:28 UTC / 07:28 Manila on Dec 30). Downloaded actual `btc-paper-audit-52450971306` artifact **18116025981** (2,485 B). ZIP CRC passed; JSON parsed; SHA-256 **d20d4322687ae46cc06f59d710995822f6407b6c18f89170205908d9394bf9a5** matched GitHub metadata.
+
+The JSON cutoff is **2026-12-29T04:44:43.782914Z** (generated 04:44:43Z), so it predates #615 and must not be presented as a current-window audit. It reports **3 read records**, **0 duplicate observations**. 24h coverage: 15m **3/96** (93 missing; 69 internal, 16 leading, 8 trailing; 3.125%); 30m **3/48** (45 missing; 34 internal, 7 leading, 4 trailing; 6.25%); 1h **3/24** (21 missing; 16 internal, 3 leading, 2 trailing; 12.5%). Each timeframe has 3 unique closed bars. Hypothetical candidates/open/closed/resolved/unresolved all **0**; trades array empty. Illustrative cost is **7 bps one-way per side**, not measured execution. Assumptions include first observation per closed bar, causal later-candle-open entry, ATR14×1.5, stop-first same-bar handling, adverse stop-gap pricing, TP1-to-breakeven on later bars, data-gap restrictions and no portfolio equity model. All performanceSufficient, original parity, profitable strategy, Discord, automatic trading and profitability-claim flags are false.
+
+Its schedule audit sees **3 successful scheduled captures / 192 configured opportunities** in the window, run-creation gaps **641.50m** and **426.18m**, zero completed failures and zero not-completed records. Ratio **1.5625%** is a comparison to the current cron applied across the full window, explicitly marked potentially misleading across cron changes; exact missed cron slots are not verified. It says all three successful runs had verifiable forward artifacts. Three observations and zero trades do not demonstrate profitability.
+
+## Source and research boundaries
+
+Main workflow sources confirm capture cron and daily audit cron `28 23 * * *` UTC. Classic Macro-Off remains EMA9/21, seven factors with 5/7 threshold, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and experimental BTC-only Lab remain separate. Source documents UTC Hyperliquid day/session handling and explicitly leave Pine VWAP/session, lower-timeframe security merge, DMI/ADX and ATR parity unverified. No deterministic source/test defect was established; no production source, cron, Pages, settings, secrets, Discord, wallet or trading permissions changed.
+
+PR #209 remains open/unmerged; production main and Pages unchanged. Exact-head CI for the documentation update below must be checked separately; prior CI is not evidence for a new head. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
