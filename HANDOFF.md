@@ -2577,3 +2577,10 @@ Downloaded actual `btc-paper-audit-52213352820` artifact **18017012788**, **2,53
 ## Source, safeguards and next work
 
 Main capture workflow cron remains `7,12,22,27,37,42,52,57 * * * *` UTC and runs compileall plus unit tests before collection. Daily audit cron remains `28 23 * * *` UTC. Capture #614 and daily #47 jobs show their safety/test steps succeeded; no deterministic source/test failure was established, so no speculative production code repair was made. Classic Macro-Off baseline remains EMA9/21, seven factors with 5/7 threshold, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor and experimental Lab remain separate. Original Pine parity and profitability remain unverified. PR #209 remains open/unmerged; this is documentation-only. Production main, Pages, workflows, strategy settings, secrets and trading permissions remain unchanged. No paid feeds, live Discord alerts, wallet orders or automatic trading.
+
+
+## December 29, 2026 — 12:02 Manila follow-up
+
+A fresh latest-run check at 2026-12-29 04:01:51 UTC / 12:01:51 Manila found no newer scheduled capture or daily audit. Capture #614 / 52434163404 remains latest and is now **87m01s old**; #615 is not present. Daily #47 / 52213352820 remains latest; #48 remains absent, approximately **4h34m past** the configured 07:28 Manila opportunity. These are delayed/missing observations, not failed scheduled executions; the 21-page inventory still has zero schedule-event failures.
+
+The new documentation head `4ece5e2f5e5650710ca6c02dded275255a0fa956` triggered exact-head PR safety CI [#52445527378](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52445527378), event=pull_request, currently **in_progress** at this check. This is CI, not scheduled market-data evidence. PR #209 remains open/unmerged and production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`.
