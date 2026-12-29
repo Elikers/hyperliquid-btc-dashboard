@@ -2958,3 +2958,18 @@ Main capture cron remains `7,12,22,27,37,42,52,57 * * * *` UTC (best-effort); da
 ## PR / CI status
 
 PR #209 remains open/unmerged at head `7883b01fe3d79a1fd5e445b7700ae9c8e747ebfb`. Exact-head [research safety CI #52547696883](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52547696883) passed with `event=pull_request`; this is documentation CI, not a scheduled research run. This checkpoint appends only audit evidence to PROJECT_STATE.md and HANDOFF.md on the existing documentation branch; each resulting head requires its own CI. Production main and Pages remain unchanged. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading. Profitability remains unverified.
+
+
+# December 30, 2026 — 00:59 Manila handoff
+
+Latest actual main/event=schedule capture remains #615 (`52496092044`, Dec 29 17:58:03 Manila); #616 is absent at this cutoff and #615 is about 7h02m old. Latest actual main/event=schedule daily audit remains #48 (`52450971306`); #49 is not due until Dec 30 07:28 Manila. Do not treat the November 21 push smoke #44898036259 as schedule evidence; first scheduled capture is #44897289838.
+
+Daily #48 metadata: artifact `btc-paper-audit-52450971306` / 18116025981 / 2,485 B / SHA-256 `d20d4322687ae46cc06f59d710995822f6407b6c18f89170205908d9394bf9a5`. Previously inspected content: 3 read records, zero duplicates, observed 3/96 15m, 3/48 30m, 3/24 1h, missing 93/45/21, zero hypothetical candidates/open/closed/resolved, illustrative 7 bps per side, all performance flags false. Do not infer profitability from this sample or zero trades. This pass rechecked metadata, not binary archive contents.
+
+Capture #615 retains four unexpired artifact metadata records. Prior QA verified raw historical candle counts 2,600/1,300/650 and zero timestamp duplicates/gaps/invalid OHLCV; those historical snapshot bars are not forward observations. Current run did not re-download binaries. Capture cadence remains far below 15 minutes; missing schedule slots are not necessarily recorded as failed Actions runs.
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Main PROJECT_STATE.md, HANDOFF.md and research/VERIFICATION_STATUS.md still contain the older Dec 8 checkpoint. This update is on open/unmerged PR #209. The existing full-history baseline is 609 successful scheduled captures, 38 scheduled daily audits, 15 historical failures (7 PR, 8 push, zero scheduled). Current Actions total is 2,098.
+
+Classic Macro-Off remains EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and experimental Lab stay separate. Pine parity and profitability remain unverified. No production source, scheduler, Pages, source settings or trading permissions changed.
+
+Exact-head CI #52558896198 passed for previous PR head `4918705c82a06b20f6d62ba369e4ab7c80180e77`. The new documentation head created by this checkpoint requires its own CI. Keep all work research-only: no paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
