@@ -3104,3 +3104,15 @@ Main capture workflow still uses best-effort cron `7,12,22,27,37,42,52,57 * * * 
 ## Next work
 
 Verify daily #49 after 07:28 Manila and the next genuine scheduled capture; prioritize dependable forward collection over changing strategy logic. Continue independent Classic Macro-Off parity tests while keeping Macro-On and Lab isolated.
+
+# December 30, 2026 — 07:59 Manila connected GitHub verification
+
+Fresh main run inventory page reports 2,107 total Actions runs. Latest genuine main/event=schedule capture remains #617 / 52631916316 (created 2026-12-29 22:56:03 UTC); no #618 appears in the latest 100 unfiltered runs by 2026-12-29 23:02:08 UTC. Thus #617 was about 63 minutes old at the 07:59 Manila cutoff. Do not claim a complete 2,107-run reconciliation in this pass: the connected fetch returned the latest 100-run page; the earlier historical all-pages inventory is retained as historical context only.
+
+Downloaded actual #617 raw-candle ZIP artifact 18192385923 (152,887 bytes). ZIP CRC passed; all JSON members parsed. SHA-256 of downloaded ZIP 50d940df5014a22c86edc0a1ceb066581f19b0f9605a12ef615123a256f6de21 matches GitHub artifact digest. Closed candle arrays: 15m/30m/1h 2,600/1,300/650; timestamps unique and ordered, zero interval anomalies and zero invalid OHLCV. #617 forward observation has no new EMA crossover; scores 15m bull/bear 4/2, 30m 3/3, 1h 2/4; no hypothetical direction or risk ladder. ADR14 2,288.3571 USDC, utilization 68.3023%. Original Viprasol verification remains false.
+
+Re-downloaded actual daily #48 JSON ZIP artifact 18116025981 (2,485 bytes). ZIP CRC passed; JSON parsed; SHA-256 d20d4322687ae46cc06f59d710995822f6407b6c18f89170205908d9394bf9a5 matches GitHub metadata. JSON: 3 read records, 0 duplicates; 24h observed/missing 15m 3/93, 30m 3/45, 1h 3/21; internal gaps 69/34/16; coverage 3.125%/6.25%/12.5%. Candidates/open/closed/resolved/unresolved 0/0/0/0/0. Illustrative 7 bps one-way per side; all performance sufficiency and profitability flags false. Its window ends Dec 29 04:44:43 UTC and does not include #617.
+
+Daily #49 is overdue at 07:59 Manila relative to configured 07:28 Manila (23:28 UTC); no #49 appeared in the latest 100 unfiltered Actions runs. This is a missing observed scheduled execution, not a recorded failed run. Capture #618 is also not present in that latest page. Do not infer exact missed cron slots from absent workflow runs.
+
+Latest exact-head PR safety CI for prior head aec4ffe passed: https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52632847949, event=pull_request, created Dec 29 23:02:08 UTC. PR #209 remains open/unmerged; production main documents still show Dec 8 / d432f9d, while PR branch is newer. Main source cron remains best-effort capture 7,12,22,27,37,42,52,57 UTC and daily audit 28 23 UTC. Classic Macro-Off EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R preserved; Macro-On and Lab separate. No production code, schedule, Pages, settings or permissions changed. No profitability claim.
