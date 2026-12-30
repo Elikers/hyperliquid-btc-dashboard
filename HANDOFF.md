@@ -1,3 +1,25 @@
+# December 30, 2026 — 18:59 Manila audit refresh
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Latest GitHub Actions API reports **2,125** runs. Full 22-page reconciliation: **767 schedule, 1,049 pull_request, 307 push, 2 workflow_dispatch**; **15 historical failures**, all non-scheduled (**7 pull_request, 8 push, 0 schedule**). The November 21 #44898036259 remains a push smoke, not schedule evidence; #44897289838 remains the first genuine scheduled capture.
+
+A new genuine scheduled main capture **#619 / 52735389494** completed successfully at **2026-12-30 10:56:23 UTC / 18:56:23 Manila**, on production main SHA above. This is the first new capture after #618. #618 was created at 03:15:08 UTC; #618→#619 gap is **461.25 minutes (7h41m15s)**. The capture workflow job and all 16 steps passed. The newest capture does not restore 15-minute cadence; the objective remains unmet. Current complete inventory contains **612 successful main/event=schedule capture runs**. The returned inventory contains **39 successful main/event=schedule daily audits**, latest #49 / 52672067425; no scheduled failure was found.
+
+Downloaded all four actual #619 artifact ZIPs; ZIP CRC, JSON parsing and computed SHA-256 vs GitHub artifact metadata passed:
+- Raw candles artifact **18233478164**, **152,618 B**, SHA-256 `e044a4e282c6db1c91eed42dbc92772275871e1d521bc7dfb83bc4a148da054a`.
+- Historical-only artifact **18233747495**, **4,646 B**, SHA-256 `47bc0d5cc39dcad961cc5eb0eb949a213b49bcb274569b16f3b82b722c1ad02b`.
+- Liquidity Lab artifact **18234515968**, **728 B**, SHA-256 `39c714701b0afca8400a664ca05751fc46301f52f7af8e2c686224996ea48b39`.
+- Compact evidence artifact **18235000221**, **914 B**, SHA-256 `18a32c72a69865e0e5f4312e016fcfcfdd11ecc7ca92ca2954db648940faa32c`.
+
+Raw closed candles: 15m/30m/1h **2,600/1,300/650**, ordered, unique, zero interval gaps and zero invalid OHLCV/negative volume. Historical archive explicitly says `historicalOnly=true` and `recoveredCandlesAreForwardObservations=false`. Classic Macro-Off #619 evidence: bull/bear 15m **4/1**, 30m **5/0**, 1h **5/0**; all have `NO_NEW_EMA_CROSS`, no hypothetical direction or risk ladder. ADR14 **2,222.93 USDC**, utilization **58.08%**. Original Viprasol verification remains false. Macro-On eight-factor and experimental BTC-only Lab remain separate.
+
+Latest scheduled daily audit #49 / 52672067425 remains successful; its audit job and all steps passed. Downloaded actual `btc-paper-audit-52672067425` artifact **18206764068**, **2,517 B**; ZIP CRC and JSON parse passed, SHA-256 `f53fa55673e18b2aa3a81886aa00d5564c78bca54ba7347411cdfeff58d8bd5e` matches GitHub metadata. JSON: **4 read records, 0 duplicates**. 24h coverage 15m/30m/1h **4/96, 4/48, 4/24**; missing **92/44/20**; internal missing **67/32/15**; coverage **4.17%/8.33%/16.67%**. Hypothetical candidates/open/closed/resolved/unresolved **0/0/0/0/0**; trades empty. Illustrative fee assumption **7 bps per side**, not measured execution. All performance-sufficiency, original-parity, profitability, Discord and automatic-trading flags remain false. Zero trades and sparse observations are not profitability evidence. Schedule-health block records four observed successful captures and a maximum gap of **474.70 minutes**; exact missed cron slots are not verified.
+
+Source inspection confirms capture cron remains `7,12,22,27,37,42,52,57 * * * *` UTC and daily cron `28 23 * * *` UTC. Classic Macro-Off remains EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R. No deterministic production defect was established; no production source, workflow schedule, Pages, strategy settings, secrets or permissions changed.
+
+PR #209 remains open/unmerged. Current head `b1920c7e207a16db7eded06b06425d0156806984` has exact-head safety CI [#52726615154](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52726615154) passed with `event=pull_request` (not scheduled capture evidence). Production main and Pages remain unchanged. Original Pine parity and profitability remain unverified. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
+
+---
+
 # December 30, 2026 — 13:59 Manila live audit checkpoint
 
 Production main is still `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; the public Pages source and both production workflows are unchanged. I re-read all four required main-branch documents. Important provenance correction: main's PROJECT_STATE.md, HANDOFF.md and research/VERIFICATION_STATUS.md still end at the December 8 #360 checkpoint. The newer audit notes are on PR #209's documentation branch, not merged to main. PR #209 is open, head `68a448534bd30ba6fa2ea94de69a5e5619e0416f`; prior assistant claims of newer PR heads/commits are not supported by the live PR API.
