@@ -3447,3 +3447,8 @@ The latest successful capture #618 was created 03:15:08 UTC; #617→#618 gap is 
 Classic Macro-Off remains EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor and experimental BTC-only Lab remain separate. Original Pine parity and profitability remain unverified. No production source, workflow, Pages, settings, permissions, secrets, Discord or wallet execution changed. No deterministic code defect was established.
 
 Next: investigate long collection gaps; verify #619 and next daily audit when available; continue independent original Pine parity. No paid feeds, secrets, live alerts, wallet orders or automatic trading.
+
+
+### Actions failure filter — 16:59 Manila
+
+A separate live `status=failure` query returned **15** failed runs: **7 pull_request, 8 push, 0 schedule**. The November 21 failed daily push run #44897739711 is not a scheduled daily-audit failure; the successful push smoke #44898036259 is also excluded from scheduled evidence. No scheduled failure is present in GitHub's current failure-filtered result.
