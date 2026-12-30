@@ -3614,3 +3614,37 @@ Raw #620 candle JSON: 15m/30m/1h 2,600/1,300/650; timestamp-unique, ordered, zer
 Daily #49 actual JSON: 4 read records, 0 duplicate observations; unique bars 4/4/4 for 15m/30m/1h; missing 67/32/15; hypothetical candidates/open/closed/resolved/unresolved all zero; 7 bps one-way illustrative fee assumption. All performance sufficiency, original parity, profitability, Discord and automatic-trading flags remain false. Coverage and sample size are inadequate; zero trades are not evidence of profitability.
 
 Capture #619 to #620 elapsed 441.03 minutes (7h21m); the 15-minute objective remains unmet. Historical references remain #44898036259 (push smoke, excluded from scheduled evidence) and #44897289838 (first genuine scheduled capture). This follow-up checked the latest 100 Actions runs, not a new full 22-page historical failure reconciliation; prior complete inventory findings should not be presented as newly re-counted. No production code, scheduler, Pages, strategy setting or permission changed. No deterministic production defect was established. Macro-On eight-factor and experimental Lab remain separate; Classic Macro-Off remains EMA9/21, 5/7, ADR14, ATR14×1.5, 1R/2R/3R.
+
+
+## December 31, 2026 — 04:59 Manila fresh GitHub audit
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1` (commit dated Dec 7 19:32:02 UTC). The main branch's four requested documents remain on the Dec 8 #360 checkpoint; these updates are on PR #209's existing documentation branch only. PR #209 remains open and unmerged; latest PR head before this checkpoint was `d0434f6447b7d84b29b9fbfc7fbbb7b113158312`. Exact-head PR CI for that head was not returned. Prior PR CI #1335 (`c074bce64f6a396a14485cdd370ec159f99ab729`) passed, but it is not the current PR head.
+
+### Full Actions inventory and event provenance
+
+Fetched all 22 pages of `GET /repos/Elikers/hyperliquid-btc-dashboard/actions/runs?per_page=100&page=N`: **2,140 total runs**, 2,140 unique returned. Event totals: **769 schedule, 1,062 pull_request, 307 push, 2 workflow_dispatch**. All **15 failures** are non-scheduled: **7 pull_request and 8 push**; no scheduled failure was returned. The scheduled main inventory contains **614 successful Capture BTC research candles** runs and **39 successful BTC paper research daily audit** runs. November 21 #44898036259 is a push smoke, not scheduled evidence; #44897289838 remains the first genuine scheduled capture. Push, pull_request and workflow_dispatch are excluded from prospective evidence.
+
+Latest capture is **#620 / 52811262804**, successful `event=schedule`, `head_branch=main`, created **2026-12-30 18:17:25 UTC / Dec 31 02:17:25 Manila**. Latest daily audit remains **#49 / 52672067425**, successful `event=schedule`, created **2026-12-30 03:34:40 UTC / Dec 30 11:34:40 Manila**. At the 04:59 Manila cutoff, capture #621 and daily #50 were not yet present; daily #50's cron is 23:28 UTC (07:28 Manila), so it was not overdue.
+
+Capture #619→#620 gap is **441.03 minutes (7h21m02s)**. The previous 612 capture intervals all exceeded 15 minutes; adding this interval means **613/613 intervals exceed 15 minutes**. The capture cron remains eight best-effort opportunities per hour (`7,12,22,27,37,42,52,57 * * * *` UTC); GitHub Actions is not a dependable 15-minute collector. No exact missed cron slots are claimed.
+
+### Capture #620 actual archive integrity
+
+Downloaded all four actual ZIP artifacts and independently checked ZIP CRC, JSON parsing and SHA-256 against GitHub artifact metadata; **4/4 passed**:
+
+- Raw candles artifact **18265399933**, **152,486 B**, SHA-256 `980a196b3f6a6161678bc89b108e66e3ebb01787a23f029415968b278f15e794`.
+- Historical-only artifact **18264823321**, **4,688 B**, SHA-256 `9cc33433e155c346376b60cc53145546c263a7289efc665aa3d92147f2696800`.
+- Liquidity Lab artifact **18265222592**, **728 B**, SHA-256 `140d7abf606237a9b6d29c12cc388311bf4772ee9e41e1bd3cf63b17dafae04a`.
+- Compact evidence artifact **18266670289**, **916 B**, SHA-256 `143f639899e5dbae9f2d5811b80394c95ba76f9e6a6ea19fa17c03c9efa4315d`.
+
+Raw closed candles: 15m/30m/1h **2,600/1,300/650**, all ordered and timestamp-unique, zero interval gaps and zero invalid OHLC. Cross-timeframe reconstruction reports 1,299 complete 30m groups and 649 complete 1h groups, one partial boundary in each and zero mismatches. Historical-only archive remains excluded from forward observations.
+
+Classic Macro-Off #620: 15m bull/bear **0/6**, 30m **1/5**, 1h **2/4**; all blocked by `NO_NEW_EMA_CROSS`. ADR14 **2,222.93 USDC**, utilization **69.82%**. No hypothetical entry or risk ladder. Original Pine parity remains unverified.
+
+### Daily #49 actual JSON audit
+
+Downloaded `btc-paper-audit-52672067425`, artifact **18206764068**, **2,517 B**. ZIP CRC and JSON parse passed; SHA-256 `f53fa55673e18b2aa3a81886aa00d5564c78bca54ba7347411cdfeff58d8bd5e` matched artifact metadata. JSON reports **4 read records**, **0 duplicate observations**. 24h coverage: 15m **4/96** (92 missing), 30m **4/48** (44 missing), 1h **4/24** (20 missing); internal gaps **67/32/15**, continuous coverage false on all frames. Ledger missing counts are **67/32/15**. Hypothetical candidates/open/closed/resolved/unresolved are all **0**; trades array empty. Illustrative one-way fee hypothesis is **7 bps per side**, not measured execution cost. All `performanceSufficient`, original Viprasol verification, profitability, Discord and automatic-trading flags remain false. Zero trades and sparse observations are not profitability evidence. No daily #50 artifact exists yet.
+
+### Source and safety
+
+Re-read main capture/daily workflows and `research/classic_macro_off.py` / `research/classic_decision.py`. Classic Macro-Off remains EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor remains separately gated by NQ1! provenance; experimental BTC-only Lab remains separate. No deterministic production source/test failure was established; no production strategy, workflow, schedule, Pages, source settings, credentials or trading permissions changed. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
