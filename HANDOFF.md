@@ -3648,3 +3648,18 @@ Downloaded `btc-paper-audit-52672067425`, artifact **18206764068**, **2,517 B**.
 ### Source and safety
 
 Re-read main capture/daily workflows and `research/classic_macro_off.py` / `research/classic_decision.py`. Classic Macro-Off remains EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor remains separately gated by NQ1! provenance; experimental BTC-only Lab remains separate. No deterministic production source/test failure was established; no production strategy, workflow, schedule, Pages, source settings, credentials or trading permissions changed. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
+
+
+# December 31, 2026 — 05:59 Manila connected GitHub audit
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. Fresh Actions inventory was paginated across 22 pages: 2,141 unique workflow runs (769 schedule, 1,062 pull_request, 307 push, 2 workflow_dispatch). Fifteen historical failures were found, all non-scheduled (7 pull_request, 8 push); no scheduled failure was found. Of scheduled main successes, 614 capture runs and 39 daily audits are present. The November 21 #44898036259 is a push smoke, not scheduled evidence; #44897289838 is the first genuine scheduled capture.
+
+Latest capture #620 / 52811262804 is main/event=schedule/success, created 2026-12-30 18:17:25 UTC (Dec 31 02:17:25 Manila); no #621 was present at 05:59 Manila. #619→#620 was 441.03 minutes. The capture workflow cron remains `7,12,22,27,37,42,52,57 * * * *` UTC and best-effort; the 15-minute objective remains unmet.
+
+Downloaded all four actual #620 archives and independently checked ZIP CRC, JSON parsing and SHA-256 against GitHub artifact metadata. Raw archive 152,486 B; historical-only 4,688 B; Liquidity Lab 728 B; compact evidence 916 B. Raw 15m/30m/1h closed candles are 2,600/1,300/650, ordered, timestamp-unique, gap-free and have zero invalid OHLCV/negative volume after numeric parsing. Macro-Off observations: 15m bull/bear 0/6, 30m 1/5, 1h 2/4; all blocked by NO_NEW_EMA_CROSS. ADR14 2,222.93 USDC; utilization 69.82%. No hypothetical trade generated.
+
+Daily #49 / 52672067425 is a real main/event=schedule/success. Downloaded actual `btc-paper-audit-52672067425` JSON ZIP (2,517 B); CRC, JSON and SHA-256 verified. Four records, zero duplicates; 24h coverage 4/96 (15m), 4/48 (30m), 4/24 (1h); missing 92/44/20, internal gaps 67/32/15. Hypothetical candidates/open/closed/resolved 0/0/0/0. Illustrative cost 7 bps per side, not measured. Performance sufficiency, original Viprasol verification, profitability, Discord and automatic trading flags remain false. Zero trades and four observations are not profitability evidence. Daily #50 is scheduled for Dec 31 07:28 Manila and was not yet due at this cutoff.
+
+Main source review confirms separate Classic Macro-Off EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R; Macro-On eight-factor and BTC-only experimental Lab remain distinct. Original Pine parity remains unverified. No reproducible production source/test failure was established; no production source, schedule, Pages, settings or permissions changed.
+
+Important repository-state correction: current main versions of PROJECT_STATE.md, HANDOFF.md and research/VERIFICATION_STATUS.md still carry the Dec 8 checkpoint. PR #209 is open/unmerged and its live head remains `e7813b7bc7c6002886116ab07c40e402af674b9f`; prior chat claims of later documentation commits were not reflected in the current GitHub branch. This checkpoint is being committed to the existing PR branch. Exact-head CI must be checked after these documentation commits.
