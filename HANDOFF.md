@@ -3332,3 +3332,22 @@ GitHub artifact metadata for #618 lists four unexpired artifacts: raw candles 15
 Re-read main workflows `.github/workflows/btc-forward-capture.yml` and `.github/workflows/btc-paper-audit.yml` and Classic modules `classic_macro_off.py`, `classic_decision.py`, and `forward_paper_ledger.py`. Macro-Off remains EMA9/21, seven factors with 5/7 threshold, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor/NQ1! provenance gating and experimental Lab remain separate. No reproducible deterministic source/test defect was established; no production code, cron, Pages, settings, secrets, Discord or wallet permissions changed. Pine parity and profitability remain unverified.
 
 No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading. This is documentation-only on PR #209; production main and Pages remain unchanged.
+
+
+---
+
+# December 30, 2026 — 16:59 Manila fresh audit
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; its four baseline documents still carry the December 8 checkpoint. This audit re-read PROJECT_STATE.md, DECISIONS.md, HANDOFF.md and research/VERIFICATION_STATUS.md on main and inspected both production workflow definitions.
+
+The current Actions API reports 2,120 total runs. Latest 100 include scheduled main runs: capture #618 (run 52669387971, 2026-12-30 03:15:08 UTC) and daily audit #49 (run 52672067425, 03:34:40 UTC), both success. No capture #619 or daily #50 was present in the latest page at cutoff. #44898036259 remains a November 21 push smoke, not schedule evidence; #44897289838 remains first genuine scheduled capture. The latest exact-head PR safety CI for documentation head `8d04630f93eee545b41614e62896ba65979478ea` is [#52707858006](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52707858006), successful pull_request (not schedule).
+
+Downloaded the actual #618 raw-candle ZIP (artifact 18207316295, 152,790 bytes) and #49 daily audit ZIP (artifact 18206764068, 2,517 bytes). ZIP CRC passed; computed archive SHA-256 matched GitHub metadata: #618 raw `e64f14f90a78ccb39e89a5d8c31aec4ebcd62127238540be77ec0af46704c5d6`; #49 `f53fa55673e18b2aa3a81886aa00d5564c78bca54ba7347411cdfeff58d8bd5e`. #618 raw JSON contains 15m/30m/1h 2,600/1,300/650 candles, ordered with unique timestamps; content inspection found no interval gaps or invalid OHLCV. Compact evidence reports all frames blocked by OUTSIDE_EU_US_SESSION and NO_NEW_EMA_CROSS; bull/bear scores 15m 5/0, 30m 5/1, 1h 4/2; no hypothetical direction or ladder. Source verification remains false.
+
+Daily #49 JSON: 4 read records, 0 duplicate observations; 24h observed unique bars 4/96 (15m), 4/48 (30m), 4/24 (1h); missing 92/44/20; internal gaps 67/32/15; coverage 4.17%/8.33%/16.67%. Hypothetical candidates/open/closed/resolved 0/0/0/0. Illustrative fee assumption 7 bps per side, not measured execution. All performanceSufficient flags false; originalViprasolVerified, discordEligible, automaticTrading, profitableStrategyVerified and profitabilityClaimAllowed false. Schedule-health JSON records four successful scheduled captures, zero completed failures, gaps 474.70/303.30/259.08 minutes, largest 474.70; exact missed cron slots are not verified. Zero trades and sparse observations are not profitability evidence.
+
+The latest successful capture #618 was created 03:15:08 UTC; #617→#618 gap is 259.08 minutes. At 16:59 Manila, #618 is about 5h44 old and #619 is not observed. Production capture cron remains `7,12,22,27,37,42,52,57 * * * *` UTC, best-effort; daily cron remains `28 23 * * *` UTC. Do not claim 15-minute reliability.
+
+Classic Macro-Off remains EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor and experimental BTC-only Lab remain separate. Original Pine parity and profitability remain unverified. No production source, workflow, Pages, settings, permissions, secrets, Discord or wallet execution changed. No deterministic code defect was established.
+
+Next: investigate long collection gaps; verify #619 and next daily audit when available; continue independent original Pine parity. No paid feeds, secrets, live alerts, wallet orders or automatic trading.
