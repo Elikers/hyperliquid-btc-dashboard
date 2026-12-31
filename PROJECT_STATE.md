@@ -1,3 +1,43 @@
+# December 31, 2026 — 07:59 Manila autonomous audit
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; the latest scheduled capture is now **#621**, not #620. This checkpoint is committed to PR #209's existing documentation branch only. Production main and Pages are unchanged.
+
+## Capture #621 — genuine scheduled success and actual archives
+
+[Run #621 / 52864688197](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52864688197) completed successfully on main with `event=schedule`, created 2026-12-30 23:46:03 UTC / 2026-12-31 07:46:03 Manila. All 16 job steps passed, including compile/test, candle collection, Classic evaluation and all four uploads. At the 07:59:52 Manila cutoff it was 13m49s old.
+
+All four actual ZIP archives were downloaded. ZIP CRC and JSON parsing passed; computed archive SHA-256 matched GitHub artifact digests:
+- Raw candles artifact **18287873687**, **152,524 B**, SHA-256 `e631084a269a10da683fd6739c7ff2199291ee1833758c3a4a7f3bba64318ccb`.
+- Historical-only artifact **18287901933**, **4,695 B**, SHA-256 `8eec9a94a86cc0c095c18b326209a81ecc3ce153888b373da9705319cc0616b1`.
+- Liquidity Lab artifact **18288162647**, **736 B**, SHA-256 `7e10ec8f9cec7c05a56d36cd1bd0dbc95e3bee6d327eb49976c2faba5fbaea2e`.
+- Compact evidence artifact **18287587811**, **968 B**, SHA-256 `d4e5f58b3f038fff830d265255de50d6ad47a4151419287e3239b00c740483bc`.
+
+Raw closed candles: 15m/30m/1h **2,600/1,300/650**; all timestamps unique and ordered, zero interval gaps, zero invalid OHLCV. Historical-only content explicitly sets `historicalOnly=true` and `recoveredCandlesAreForwardObservations=false`.
+
+## Classic Macro-Off #621
+
+All timeframes retain the seven-factor denominator and 5/7 threshold. Scores: 15m bull/bear **7/0**, 30m **6/0**, 1h **6/0**. No new EMA9/21 crossover; no hypothetical direction or risk ladder. ADR14 **2,222.93 USDC**; utilization **112.24%** on 15m and **104.23%** on 30m/1h. The decision is blocked by outside-session, ADR-exhausted and no-new-crossover gates. Original Viprasol parity remains false. Macro-On eight-factor and BTC-only experimental Lab remain separate.
+
+## Daily paper audit — #50 not yet observed
+
+The latest daily audit visible in the current Actions listing remains [#49 / 52672067425](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52672067425), a genuine main/event=schedule success. Its actual `btc-paper-audit-52672067425` archive (artifact **18206764068**, **2,517 B**) was downloaded again; ZIP CRC passed, JSON parsed, and SHA-256 `f53fa55673e18b2aa3a81886aa00d5564c78bca54ba7347411cdfeff58d8bd5e` matched GitHub metadata.
+
+JSON: **4 read records**, **0 duplicate observations**. 24h unique coverage 15m/30m/1h **4/96, 4/48, 4/24**, missing **92/44/20**, internal gaps **67/32/15**, coverage **4.17%/8.33%/16.67%**. Hypothetical candidates/open/closed/resolved **0/0/0/0**. Illustrative fee hypothesis **7 bps per side**, not measured execution cost. Every performance-sufficiency flag is false; original-source, profitability, Discord and automatic-trading flags remain false. Four observations and zero trades are not profitability evidence.
+
+Daily cron is `28 23 * * *` UTC (07:28 Manila). At 07:59:52 Manila on Dec 31, daily #50 was not present in the latest Actions results, 31m52s after its nominal schedule. This is an **unobserved/delayed scheduled execution**, not a recorded failed run; monitor for a late run before classifying it as missed.
+
+## Capture cadence and historical provenance
+
+Capture #620 was created 2026-12-30 18:17:25 UTC; #621 at 23:46:03 UTC. The latest gap is **328.63 minutes (5h28m38s)**, so the 15-minute collection objective remains unmet. GitHub cron is best-effort; no exact missed cron-slot count is claimed. The #44898036259 Nov 21 push smoke remains excluded from scheduled evidence; #44897289838 remains the first genuine scheduled capture.
+
+## CI and safeguards
+
+[Research safety CI #52858106206 / #1340](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52858106206) completed successfully for PR #209 head `8c707cb0a4720e43228a06b95c5bbbd5d784c931`; all nine steps passed. It is pull_request CI, not scheduled research evidence.
+
+Re-read main PROJECT_STATE, DECISIONS, HANDOFF, VERIFICATION_STATUS, both workflows and Classic Macro-Off/decision modules. No reproducible deterministic production defect was established; no production code, cron, Pages, strategy settings or permissions changed. Classic baseline remains EMA9/21, seven factors with 5/7 threshold, ADR14, ATR14×1.5, 1R/2R/3R. No paid feeds, secrets, live Discord alerts, wallet orders, automatic trading or profitability claims.
+
+---
+
 # December 30, 2026 — 22:59 Manila autonomous audit
 
 Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; its latest commit is still the December 7 documentation refresh for capture #360. Main's four requested documents remain stale at the December 8 #360 checkpoint. This refresh is recorded on PR #209's existing documentation branch only; production main and Pages are unchanged.
