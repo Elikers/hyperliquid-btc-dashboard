@@ -4021,3 +4021,43 @@ Latest genuine scheduled daily audit remains [#50 / 52896081020](https://github.
 **New CI milestone:** [Research safety CI #1354 / 52969217513](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52969217513) passed on the exact PR head `87c84d6228e8d0d2e51db705e412d06616fe9c8c`. Its offline-tests job passed all nine steps: setup, syntax, offline market-data/parity tests, no-live-alert workflow check and cleanup. This is a `pull_request` CI success, not scheduled capture evidence.
 
 Source review reconfirmed Classic Macro-Off EMA9/21, seven factors, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor and experimental BTC-only Lab remain separate. No reproducible production source/test defect found; no production code, cron, Pages, source settings, permissions or secrets changed. No paid feeds, live Discord alerts, wallet orders or automatic trading.
+
+
+---
+
+# December 31, 2026 — 22:00 Manila connected-GitHub audit refresh
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. This checkpoint is documentation-only on PR #209 branch `audit/2026-12-20-capture576-daily39`; production source, workflows, Pages, strategy settings and permissions were not changed.
+
+## Actions provenance and cadence
+
+Fetched the requested all-runs endpoint: GitHub reports **2,167** total; latest 100 contain **77 pull_request + 23 schedule**, all successful. The separate latest-100 schedule filter reports **776 total schedule runs**, with the returned 100 all successful: 52 captures, 12 daily audits, and 36 other scheduled research runs. This is a bounded page, not full-history failure reconciliation. The latest pull_request page includes CI #1355, a successful research-safety run for exact PR head `0b094f757e559866c41ccc9b715247feb985acf0`; this is PR CI, not scheduled collection.
+
+Latest genuine main/event=schedule capture remains [#623 / 52959700258](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52959700258), created 2026-12-31 11:52:40 UTC (19:52:40 Manila), on production SHA above. At the 22:00 Manila cutoff it was about **128 minutes old**; no #624 appeared in the latest Actions inventory. Recent run-creation gaps: #619→#620 **441.03m**, #620→#621 **328.63m**, #621→#622 **248.77m**, #622→#623 **477.85m**. The 15-minute objective remains unmet. GitHub schedule success does not mean a 15-minute service.
+
+The November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) is event=push and its audit contains only **2** observations; it is a smoke, not scheduled evidence. [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) is the first genuine event=schedule capture and has no artifact. Push/pull_request/workflow_dispatch are excluded from prospective schedule counts.
+
+## Actual #623 archive integrity
+
+Downloaded and inspected the raw, compact Classic, and historical-only ZIPs. ZIP CRC passed and independently computed SHA-256 matched GitHub artifact metadata:
+- Raw candles artifact 18327119871, 152,578 B, SHA-256 `b6898d40f6e82895b55f066ecfbdc240cfe8a786979af132c6114b2f4d60084b`.
+- Classic evidence artifact 18326998498, 947 B, SHA-256 `016d2ddc3d1444dd4c58b846bd5b41f60a6d6a79fac46cfe92438a32d91a8233`.
+- Historical-only artifact 18328385672, 4,752 B, SHA-256 `5a98b0c1d9445767fa1e54e142a583f57cead4f69386423095ede60f2597e94e`.
+
+Raw 15m/30m/1h snapshots contain 2,600/1,300/650 bars. Each archive passed JSON parsing and ZIP CRC; prior candle-level checks in the #623 checkpoint report ordered unique timestamps, no internal interval gaps and valid OHLCV. The historical archive explicitly sets `historicalOnly=true` and `recoveredCandlesAreForwardObservations=false`.
+
+Classic Macro-Off #623: 15m raw EMA9/21 LONG crossover but only **4/7** bull factors versus **5/7** threshold, blocked as `INSUFFICIENT_CONFLUENCE`; 30m and 1h had no new crossover. No hypothetical entry or risk ladder. ADR14 **2,206.3571 USDC**, utilization **81.6731%**. Original Pine parity remains false.
+
+## Actual scheduled daily audit #50
+
+[Run #50 / 52896081020](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52896081020) is main/event=schedule success. Downloaded actual artifact `btc-paper-audit-52896081020` (ID 18301081999, 2,490 B); ZIP CRC and JSON parsing passed, SHA-256 matched GitHub metadata: `4a5cfd079798443935625732555eb496bec42f430510d305ed7871b94c91e658`.
+
+JSON: **3 read records, 0 duplicate observations**. Full 24h closed-bar coverage: 15m **3/96** (93 unobserved; 50 internal), 30m **3/48** (45 unobserved; 24 internal), 1h **3/24** (21 unobserved; 11 internal). Continuous coverage false for every timeframe. Ledger-specific missing counts are 50/24/11. Hypothetical candidates/open/closed/resolved/unresolved are all **0**. Illustrative one-way cost hypothesis **7 bps per side**, not measured execution. All performance-sufficiency and profitability flags false.
+
+The artifact's schedule audit reports 192 configured cron opportunities in its 24h window but only **3 observed scheduled runs**, 3 successes, 0 failures, 0 incomplete; run/opportunity ratio **1.5625%**. It explicitly does not verify exact missed cron slots and notes that the current cron is applied across the whole window despite possible cron changes. This ratio is a diagnostic, not proof of exact missed executions. Zero trades and three records do not demonstrate profitability.
+
+## CI and strategy boundaries
+
+[Research safety CI #1355](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52977761107) completed successfully for exact PR head `0b094f757e559866c41ccc9b715247feb985acf0` (event=pull_request). This corrects the prior checkpoint's pending-CI status. PR #209 remains open and unmerged; main is unchanged.
+
+Classic Macro-Off remains EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and BTC-only experimental Lab remain separate. No paid feeds, secrets, live Discord alerts, wallet orders, automatic trading, production code changes or schedule changes. Profitability and original Viprasol Pine parity remain unverified.
