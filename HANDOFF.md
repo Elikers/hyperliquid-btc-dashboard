@@ -3718,3 +3718,22 @@ Latest actual daily audit remains #49 / [52672067425](https://github.com/Elikers
 Main source review: capture cron is `7,12,22,27,37,42,52,57 * * * *`; daily audit cron is `28 23 * * *` UTC. Classic Macro-Off remains EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor provenance-gated path and BTC-only experimental Lab remain separate. Original Pine parity remains unverified. No reproducible deterministic source/test failure found; no production code, cron, Pages, settings or permissions changed.
 
 Repository/CI correction: production main is still `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; main project docs still carry the Dec 8 checkpoint. PR #209 is open/unmerged; the audit documentation commits advanced its head. [CI #1337 / 52848766420](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52848766420) passed for the preceding PR head `6e3164f2bcd9087e76f6aab034e6faa84e9b9392` (pull_request, not schedule). No exact-head CI for the current documentation head was returned at cutoff. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading.
+
+
+---
+
+# December 31, 2026 — 08:59 Manila autonomous audit
+
+Fresh check of the Actions API (`GET /repos/Elikers/hyperliquid-btc-dashboard/actions/runs?per_page=100`) reports **2,147** total executions. The latest 100 returned runs include successful main/event=schedule capture #621 / run **52864688197** (07:46:03 Manila), but no capture #622 and no daily audit #50. The latest daily run remains #49 / **52672067425**, successful main/event=schedule. This is a latest-100 observation, not a new all-pages inventory.
+
+## Consequential schedule delay
+
+The daily workflow's source cron is `28 23 * * *` UTC (07:28 Manila). At the 08:59:51 Manila cutoff, daily #50 was **91m51s past its nominal schedule** and was not present in the Actions run listing or latest artifact listing. Classify this as **not observed / delayed**, not a confirmed failed run; no run exists from which to infer a workflow conclusion. The previous daily #49 was also created at 03:34:40 UTC (11:34:40 Manila), roughly 4h06m after its nominal 23:28 UTC schedule on the preceding day, indicating recurring schedule lateness worth investigating.
+
+Capture #621 is 73m48s old at this cutoff; #622 is not observed. The #620→#621 scheduled interval was **328.63 minutes (5h28m38s)**. The 15-minute prospective collection objective remains unmet. Capture #621's run metadata and four artifact metadata records are present; this pass did not download binary archives, so it does not add a new independent CRC/SHA recomputation. The prior 07:59 checkpoint records the actual archive verification.
+
+## Provenance and safety
+
+The November 21 #44898036259 push smoke remains excluded from schedule counts; #44897289838 remains the first genuine scheduled capture. Current main is `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. The capture and daily workflows remain read-only. Macro-Off EMA9/21, 7 factors with 5/7 threshold, ADR14, ATR14×1.5 and 1R/2R/3R are unchanged; Macro-On eight-factor and experimental Lab remain separate. Original Viprasol parity and profitability remain unverified. No production source, cron, Pages, secrets, Discord alerts, wallet orders or trading permissions changed.
+
+PR #209 remains open/unmerged on `audit/2026-12-20-capture576-daily39`. CI #1341 passed for the preceding head `bba02fc48a830d5a117ca406155a7359b77c90f7`; the documentation updates below require a new exact-head CI run.
