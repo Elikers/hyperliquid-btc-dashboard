@@ -4027,3 +4027,38 @@ Downloaded and independently checked actual archives: capture #622 raw candle ZI
 Daily #50 JSON: 3 read records, 0 duplicate observations, unique bars 3/3/3; missing bars 93/45/21 of 96/48/24 expected; internal gaps 50/24/11. Candidates/open/closed/resolved/unresolved = 0. Fee hypothesis 7 bps per side, illustrative only. All performance sufficiency and profitability/source-verification/Discord/automatic-trading flags remain false. Its 24h collection window ended before capture #622. Additional daily artifacts #49 and #48 were downloaded and verified: #49 SHA-256 `f53fa55673e18b2aa3a81886aa00d5564c78bca54ba7347411cdfeff58d8bd5e`, 4 records, 0 duplicates, missing 67/32/15; #48 SHA-256 `d20d4322687ae46cc06f59d710995822f6407b6c18f89170205908d9394bf9a5`, 3 records, 0 duplicates, missing 69/34/16. Both have zero hypothetical candidates/resolved trades and all sufficiency/profitability flags false.
 
 CI #1351 / 52944230009 passed for the exact prior PR head `1d6c04a2fd63e5fc94b70f5ce3884bc678bd0a89` (pull_request event, not scheduled research). No newer source or reproducible test defect was established. Capture cron remains `7,12,22,27,37,42,52,57 * * * *` UTC; daily cron remains `28 23 * * *` UTC. Classic Macro-Off remains EMA9/21, seven factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R; Macro-On eight-factor and BTC-only Lab remain separate. Original Pine parity and profitability remain unverified. No production source, schedule, Pages, settings, secrets, Discord, wallet or automatic-trading permissions changed.
+
+
+# December 31, 2026 — 19:59 Manila connected GitHub audit: scheduled capture #623
+
+Audit cutoff 2026-12-31 19:59:57 Manila (11:59:57 UTC). Re-read the four required documents from production main before inspecting source and Actions. Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; the four main-branch docs are still on the older Dec 8 checkpoint. PR #209 remains open/unmerged; its current head is `a2f03fc0d7c499275dc3b08408d0b191ec81f162`. Exact-head CI [#1352 / 52952611941](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52952611941) passed on a pull_request event; it is not scheduled research.
+
+## Actions and cadence
+
+The required unfiltered Actions endpoint reports **2,163 total runs**. A separate `event=schedule&per_page=100` request returned 100 of **775** scheduled runs; no failed completed run appeared in that latest 100. This is a bounded latest-page result, not a full historical failure reconciliation. Latest 100 unfiltered records likewise include PR and scheduled runs; event provenance is kept separate.
+
+Capture #623 [run 52959700258](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52959700258) is a genuine **main/event=schedule/success** execution created **2026-12-31 11:52:40 UTC / 19:52:40 Manila**. Its single capture job completed successfully; code compilation, unit tests, public candle collection, seven-factor evaluation, compact paper evidence, separate liquidity Lab evidence, historical-only archive and all four artifact uploads passed. Capture #622 was created 03:54:49 UTC / 11:54:49 Manila. The #622→#623 run-creation gap is **477m51s (7h57m51s)**. The 15-minute objective remains unmet; this is a run-creation gap, not proof of exact missed cron slots. The current capture cron remains `7,12,22,27,37,42,52,57 * * * *` UTC.
+
+The November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) remains a push-triggered smoke, not scheduled evidence; [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) remains the first genuine scheduled capture. Push/pull_request/workflow_dispatch runs are not counted as scheduled capture success.
+
+## Capture #623 actual archives
+
+All four artifact ZIPs were downloaded, ZIP CRC-tested, JSON-parsed and SHA-256 compared with GitHub artifact metadata. All four passed:
+- Raw candles `btc-research-candles-52959700258`, artifact **18327119871**, **152,578 B**, SHA-256 `b6898d40f6e82895b55f066ecfbdc240cfe8a786979af132c6114b2f4d60084b`.
+- Historical-only `btc-historical-candles-52959700258`, artifact **18328385672**, **4,752 B**, SHA-256 `5a98b0c1d9445767fa1e54e142a583f57cead4f69386423095ede60f2597e94e`.
+- Compact Classic evidence `btc-paper-evidence-52959700258`, artifact **18326998498**, **947 B**, SHA-256 `016d2ddc3d1444dd4c58b846bd5b41f60a6d6a79fac46cfe92438a32d91a8233`.
+- Liquidity Lab `btc-liquidity-forward-52959700258`, artifact **18326998496**, **730 B**, SHA-256 `4d07fb438b812c41eeeefa3dc739f8cc5944e595215e5f8585970484bd34033b`.
+
+Raw closed bars 15m/30m/1h: **2,600/1,300/650**. Independent validation found zero duplicate timestamps, out-of-order timestamps, interval gaps or invalid OHLCV/negative volume in each timeframe. Historical archive is explicitly `historicalOnly=true` and `recoveredCandlesAreForwardObservations=false`; it is not prospective evidence.
+
+Classic Macro-Off evidence at #623: 15m raw EMA9/21 crossover **LONG**, bull/bear **4/7 and 1/7**, below 5/7 threshold and blocked by `INSUFFICIENT_CONFLUENCE`; no hypothetical direction or risk ladder. 30m and 1h have no new EMA crossover (bull/bear 4/7 and 2/7). ADR14 **2,206.3571 USDC**, utilization **81.6731%**. Original source parity remains false. Macro-On eight-factor and experimental BTC-only Lab remain separate.
+
+## Daily paper audit #50
+
+Latest genuine main/event=schedule daily audit remains [#50 / 52896081020](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/52896081020). #51 is not due at this cutoff; daily cron is `28 23 * * *` UTC (07:28 Manila). Its actual `btc-paper-audit-52896081020` ZIP, artifact **18301081999**, **2,490 B**, was downloaded; CRC passed, JSON parsed and SHA-256 `4a5cfd079798443935625732555eb496bec42f430510d305ed7871b94c91e658` matched metadata.
+
+JSON: **3 read records**, **0 duplicate observations**. Ledger missing counts 15m/30m/1h **50/24/11**. Separate 24h coverage: observed **3/96, 3/48, 3/24**; unobserved **93/45/21**; internal gaps **50/24/11**; leading gaps **28/13/6**; trailing gaps **15/8/4**. Hypothetical candidates/open/closed/resolved/unresolved **0/0/0/0/0**; trades array empty. Illustrative cost hypothesis **7 bps one-way per side**, not measured execution. All `performanceSufficient` flags false; `originalViprasolVerified`, `discordEligible`, `automaticTrading`, `profitableStrategyVerified` and `profitabilityClaimAllowed` false. The daily artifact window ended at 03:44:58 UTC, before capture #623, so it does not include #623. Its schedule-health subsection saw only three runs in its own preceding 24h window and explicitly says exact missed cron slots are not verified. Three observations/zero trades are not profitability evidence.
+
+## Source and safety
+
+Main capture workflow and `research/classic_macro_off.py` were inspected. Classic Macro-Off remains EMA9/21, seven factors, 5/7, ADR14, ATR14×1.5, targets 1R/2R/3R. Macro-On eight-factor and experimental Lab remain separate. No reproducible source/test failure was found; no production code, cron, Pages, source settings, permissions or secrets changed. No paid feeds, live Discord alerts, wallet orders or automatic trading.
