@@ -1,3 +1,55 @@
+# January 1, 2027 — 13:59 Manila verification refresh
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; latest main documentation is still the December 8 checkpoint. The January 1 13:59 audit is recorded on PR #209's documentation branch only.
+
+
+
+# January 1, 2027 — 13:59 Manila autonomous QA refresh
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1` (last main commit 2026-12-07 19:32:02 UTC). This is a documentation-only checkpoint on PR #209; no production code, workflow, Pages, strategy settings, secrets, Discord permissions or wallet permissions changed.
+
+## Fresh Actions and CI
+
+Fetched the requested latest-100 Actions endpoint at 2027-01-01 05:59:51 UTC: total_count **2,191**, 100 returned. The latest 100 include successful scheduled main-branch capture #625 (run **53064634260**), scheduled daily audit #51 (**53084735934**), and research-safety PR CI #1374 (**53091747502**). All 100 returned runs are completed successfully; event counts in the latest 100 are 20 schedule and 80 pull_request. This is a bounded latest-100 view, not a full historical failure audit. PR CI #1374 passed on exact head `a5aa40cd4561134e7a436ee9c7b28fb99715fa3f`; it is not scheduled market-data evidence.
+
+Historical provenance remains: [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) was a **push** smoke with only two observations, not a scheduled success; [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) remains the first genuine scheduled capture. Push, pull_request, workflow_dispatch and non-main runs are excluded from prospective scheduled evidence.
+
+## Capture #625 and actual archives
+
+Latest successful main/event=schedule capture remains [#625 / 53064634260](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/53064634260), created 2027-01-01 00:48:20 UTC / 08:48:20 Manila. At the 13:59:51 Manila cutoff it was **311.5 minutes old**; #626 was not present. #624→#625 was **335.17 minutes**. The latest 100 Actions view contains ten recent scheduled capture successes (#616–#625); no failed execution appears in that bounded view. The 15-minute objective remains unmet; do not infer exact missed cron slots from the run-creation ratio.
+
+Downloaded the four actual #625 ZIP artifacts and independently checked ZIP CRC, JSON parsing and SHA-256 against GitHub artifact metadata. All four passed:
+- Raw candles artifact **18369764262**, 152,408 B, SHA-256 `441403ff9581e9d9e92dca6cb46c811fa3a8296810c62a8b5de72fc705f2adab`.
+- Historical-only artifact **18370138366**, 4,758 B, SHA-256 `dc45a711c77cba55c3ed4bdbf12c62a35df06f49fdb49dd460374e2f86a3e953`.
+- Liquidity Lab artifact **18369774232**, 727 B, SHA-256 `3ad81a08a06c2b78faa4d7c6bcdf2be9f68672b8a75b3ce942312bb3fd6d56a5`.
+- Compact Classic evidence artifact **18370881501**, 992 B, SHA-256 `7a4746cae16fdfabc978804bf542f1ff0d8eb083bde6c6ed2cf7f3ba96215539`.
+
+Raw closed candle arrays contain 15m/30m/1h **2,600/1,300/650** bars; each is ordered and timestamp-unique, with zero interval gaps and zero invalid OHLCV/negative volume after numeric parsing. Historical-only archive is explicitly excluded from prospective observations.
+
+Classic Macro-Off #625: 15m bull/bear **1/5**, 30m **3/3**, 1h **0/6**; no new EMA9/21 crossover and no hypothetical direction. 1h ADR14 utilization **130.03%**, with `ADR_EXHAUSTED`; session and no-crossover blockers remain. Pine parity is not certified.
+
+## Daily paper audit #51 — actual JSON
+
+[Daily #51 / 53084735934](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/53084735934) is a successful main/event=schedule run. Downloaded actual `btc-paper-audit-53084735934` artifact **18380000308**, 2,531 B; ZIP CRC and JSON parse passed; SHA-256 **343d972d27be05c8fd1caee7ee1a9cbedd06deee58fe067c2d1c567d60f25edb** matches GitHub metadata.
+
+JSON reports **4 read records**, **0 duplicate observations**. Ledger unique bars/missing: 15m **4/81**, 30m **4/39**, 1h **4/18**. Its separate 24-hour coverage window reports **3/96**, **3/48**, **3/24** observed/expected; missing **93/45/21**; coverage **3.125%/6.25%/12.5%**; internal gaps **50/24/11**; leading gaps **31/15/7**; trailing gaps **12/6/3**. Four records include a bar outside the 24-hour coverage window, explaining why ledger and 24-hour coverage counts differ. Hypothetical candidates/open/closed/resolved/unresolved are all **0**; trades array is empty. Illustrative cost is **7 bps per side**, not measured execution. All performanceSufficient, original parity, profitability, Discord and automatic-trading flags remain false. Sparse bars and zero trades are not profitability evidence.
+
+The daily workflow is configured for 23:28 UTC (07:28 Manila); #51's creation timestamp is 03:51:46 UTC. Preserve the distinction between configured schedule and observed execution timestamp; investigate scheduling delay rather than assume a missed/failed audit. The latest 100 Actions include #51, not a later daily #52.
+
+## Source and safeguards
+
+Main capture workflow retains best-effort cron `7,12,22,27,37,42,52,57 * * * *` UTC; daily audit cron remains `28 23 * * *` UTC. Classic Macro-Off source remains EMA9/21, seven factors, 5/7 threshold, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor path and experimental Lab remain separate. No deterministic production source/test failure was established; no speculative source or cron changes were made. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading. Original Pine parity and profitability remain unverified.
+
+## Next work
+
+1. Investigate long gaps in scheduled capture; verify #626 and actual forward coverage before claiming cadence improvement.
+2. Verify the next genuine scheduled daily audit and inspect its JSON artifact.
+3. Continue independent Classic Macro-Off Pine parity work without merging Macro-On or Lab logic.
+4. Keep PR #209 documentation-only and production main/Pages unchanged unless separately authorized.
+
+
+---
+
 # December 25, 2026 — 00:59 Manila autonomous audit
 
 Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`, last commit 2026-12-07 19:32:02 UTC. The live repository is materially behind the latest PR documentation: main has not incorporated the Dec 21–25 QA checkpoints. This audit is being committed only to PR #209's existing documentation branch; production main, Pages, workflows, strategy code and settings remain unchanged.
