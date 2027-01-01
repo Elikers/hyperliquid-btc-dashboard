@@ -6230,3 +6230,16 @@ Re-read main capture and daily-audit workflows and `research/classic_macro_off.p
 ## PR verification
 
 PR #209 remains open and unmerged. CI [#1378](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/53104088425) passed for prior head `5900cb964a1eeec1d1595f0bf296263a950808b3`; a newer PR CI run [#1380 / 53110288427](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/53110288427) was in progress for intermediate head `3e89988bbf84e5a72e49f2544de9e56f1b1091ff` at read-back. Neither result certifies the final documentation head created after those runs. This is pull_request CI, not scheduled capture evidence.
+
+
+# January 2, 2027 — 05:59 Manila connected GitHub audit
+
+The exact repository-wide latest-100 Actions endpoint is accessible through the connected GitHub fetch. GitHub reports 2,215 total workflow runs; latest 100 contain 82 pull_request and 18 schedule events, all successful, with zero failures in that page. A separate schedule+failure query returned zero. This is not a full historical all-event failure census.
+
+Latest successful main/event=schedule capture is [#627 / 53163568505](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/53163568505), created 2027-01-01 16:08:22 UTC; no #628 appears. Latest genuine scheduled daily audit is [#51 / 53084735934], with #52 not yet due at the cutoff (07:28 Manila). Capture #619–#627 yield eight gaps: minimum 248.77m, median 427.42m, maximum 505.70m; 8/8 exceed both 15m and 60m. #627 was 351.5m old at cutoff. The capture objective remains unmet.
+
+Downloaded actual raw #627 ZIP (artifact 18411088555, 151,847 B): CRC and JSON parsing passed; SHA-256 `030132ec1497ec40491577d6b050beeff8adccdc435b5538d15a42740e60c95c` matched GitHub metadata. Closed bars 15m/30m/1h 2,600/1,300/650; unique ordered timestamps, zero interval gaps and invalid OHLCV. All 16 job steps passed. Other three #627 archives were metadata-checked but not byte-downloaded in this pass.
+
+Downloaded actual daily #51 JSON ZIP (artifact 18380000308, 2,531 B): CRC and JSON passed; SHA-256 `343d972d27be05c8fd1caee7ee1a9cbedd06deee58fe067c2d1c567d60f25edb` matched metadata. Four records, zero duplicates; ledger missing bars 81/39/18; 24h unique observations 3/96, 3/48, 3/24, missing 93/45/21, coverage 3.125%/6.25%/12.5%. Hypothetical candidates/open/closed/resolved/unresolved 0/0/0/0/0; illustrative 7 bps per-side fee; performance and profitability flags false. No profitability inference.
+
+Historical [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) is push smoke; [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) is first genuine schedule capture. PR #209 safety CI #1395 passed on previous PR head 8bdfcc51; exact-head CI for the new docs is pending. Classic Macro-Off remains EMA9/21, 7 factors/5-of-7, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor and experimental Lab remain separate. Production source, Pages, settings and permissions unchanged; no paid feeds, secrets, live alerts, wallet orders or auto-trading. Original Pine parity and profitability remain unverified.
