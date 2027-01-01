@@ -4799,3 +4799,14 @@ Daily #51 / 53084735934 is a genuine main/schedule success. Its actual 2,531-byt
 PR CI #1388 / 53148717108 passed on exact head `acbe0538d4c214b1db4be05a32144c60e5fea1f1`; it is pull_request CI, not scheduled data evidence. Historical #44898036259 is push smoke; #44897289838 is first genuine scheduled capture.
 
 Next: investigate multi-hour capture gaps; verify #627 and actual artifacts; verify daily #52 after its 23:28 UTC schedule; continue independent Classic Macro-Off parity. Keep Macro-On and Lab separate. Do not change production source, Pages or strategy settings without evidence. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading. Pine parity and profitability remain unverified.
+
+
+# January 1, 2027 — 23:59 Manila handoff
+
+Main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; PR #209 remains open/unmerged at exact head `4a92c158c50a3add61f1884b9be5ef1bc41b2c04`. Latest-100 Actions API: 2,208 total, 79 pull_request + 21 schedule, 100 successes / 0 failures in that page. Separate historical-failure query found 15 failures, all push or pull_request; schedule failure query found zero. Do not confuse push/PR successes with scheduled evidence.
+
+Latest genuine scheduled capture is #626 / 53108442270; #627 is absent. Fifty successful schedule captures #577–#626 show 49 intervals, min 173.93m, median 365.37m, P90 464.52m, max 641.50m; all 49 exceed both 15m and 60m. Latest gap #625→#626 is 414.33m; #626 is about 497m old at cutoff. Actual raw archive was re-downloaded; CRC/JSON/SHA-256 passed. 15m/30m/1h bars 2,600/1,300/650, zero duplicates/gaps/invalid OHLCV. The other three artifact metadata records were rechecked.
+
+Daily #51 / 53084735934 remains latest genuine scheduled audit; #52 is not due until Jan 2 07:28 Manila. Actual JSON ZIP CRC, parse and SHA-256 passed. 4 records, 0 duplicates; ledger missing bars 81/39/18; 24h observed 3/96, 3/48, 3/24; missing 93/45/21; zero hypothetical candidates/open/closed/resolved/unresolved trades; 7 bps per-side illustrative fee assumption; all performance sufficiency flags false. This is inadequate evidence, not profitability.
+
+PR safety CI #1389 / 53155609431 passed on exact head 4a92c158. It is pull_request CI, not scheduled capture. #44898036259 remains push smoke; #44897289838 remains first genuine scheduled capture. Keep Classic Macro-Off (EMA9/21, 5/7 of seven factors, ADR14, ATR14×1.5, 1R/2R/3R), Macro-On eight-factor and experimental Lab separate. No source/settings/Pages changes, paid feeds, secrets, live Discord alerts, wallet orders or automatic trading. Next: investigate collector gaps, verify #627 and daily #52 when due, continue independent Pine parity. Profitability and original parity remain unverified.
