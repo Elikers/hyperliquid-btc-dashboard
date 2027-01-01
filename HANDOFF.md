@@ -1,3 +1,24 @@
+# January 1, 2027 — 10:59 Manila handoff
+
+Current production main: `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. PR #209 documentation branch only; latest previous head `5b46dd1ed0b037d4d17af5f333c59afeaae0b88a` passed exact-head research safety CI #1370. The update below requires its own PR CI.
+
+## Latest verified state
+
+- Capture #625 / `53064634260` is the latest successful main/event=schedule capture; #626 not present at 10:59 Manila. Latest interval #624→#625 was 335.17 minutes. The recent 229 intervals all exceed 15 minutes (median 87.53 minutes); cadence remains inadequate.
+- Four actual #625 archives were downloaded, CRC-tested, JSON-parsed and SHA-256 matched to GitHub metadata. Candle counts 2,600/1,300/650 at 15m/30m/1h; no duplicates, interval gaps or invalid OHLCV.
+- Daily #50 / `52896081020` is the latest successful scheduled daily audit. Its actual JSON has 3 records, 0 duplicates, missing bars 93/45/21, 0 hypothetical candidates/open/closed/resolved trades, and illustrative 7 bps-per-side fees. Performance sufficiency and all profitability/parity/automation permissions remain false. #51 is not yet due; next nominal run Jan 2 07:28 Manila.
+- Historical provenance: #44898036259 is push smoke; #44897289838 is first actual scheduled capture. Never mix push or pull_request with prospective scheduled evidence.
+- Preserve Classic Macro-Off EMA9/21, seven factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R. Macro-On eight-factor and experimental Lab remain isolated. Original Pine parity and profitability unverified.
+
+## Next actions
+
+1. Verify #626 and subsequent capture intervals; do not claim 15-minute reliability from a single successful run.
+2. Inspect daily #51 after its actual schedule and verify the real `btc-paper-audit-*` JSON archive.
+3. Confirm CI for this new documentation head before treating the handoff as CI-verified.
+4. Continue source-parity work only in research scope; no live alerts, secrets, paid feeds, wallet orders or automatic trading.
+
+---
+
 # December 31, 2026 — 20:59 Manila autonomous QA refresh
 
 Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. This checkpoint is documentation-only on PR #209 branch `audit/2026-12-20-capture576-daily39`; production source, Pages, workflows, strategy settings and permissions were not changed.
