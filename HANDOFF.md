@@ -4467,3 +4467,12 @@ Classic Macro-Off remains EMA9/21, seven factors with 5/7 threshold, ADR14, ATR1
 ## CI and handoff
 
 Research-safety CI [#1371 / 53079427323](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/53079427323) passed on PR head `8469b5244e48d3815c8a6a15fb14a2e80a09121b` (event=pull_request, not scheduled research evidence). The new documentation head requires its own CI. PR #209 remains open/unmerged; production main and Pages unchanged.
+
+
+# January 1, 2027 — 12:59 Manila handoff
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; its audit docs are still stale at Dec 8. This is a documentation-only PR #209 update. Latest-100 Actions API reports 2,190 total; 78 pull_request and 22 schedule in the sample, all 100 successful. Ten successful main/event=schedule captures #616–#625 have nine gaps, min 248.77m, median 335.17m, max 477.85m; every gap exceeds 15m. Latest #625 / 53064634260 was 251.5m old at cutoff and #626 was absent. Push smoke #44898036259 is not scheduled evidence; first scheduled capture remains #44897289838.
+
+Daily #51 / 53084735934 is a genuine main/event=schedule success. Its actual 2,531-byte JSON artifact was downloaded and SHA-256 matched GitHub. It has 4 records, zero duplicates, zero candidates/trades; 24h coverage only 3/96, 3/48, 3/24 observed (missing 93/45/21). Illustrative fees are 7 bps per side. All profitability and authorization flags remain false. Capture #625's four actual archives were also downloaded and CRC/JSON/SHA checked; raw candles 2,600/1,300/650 have no duplicate timestamps, interval gaps or invalid OHLCV. Full details are in `research/QA_2027-01-01_1259_MANILA.md`.
+
+Classic Macro-Off remains EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5 and 1R/2R/3R; Macro-On eight-factor and experimental Lab remain separate. No production code defect was established and no production source, cron, Pages or settings were changed. Pine parity and profitability remain unverified. Exact-head CI for this documentation update is pending.
