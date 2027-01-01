@@ -1,3 +1,32 @@
+# January 2, 2027 — 00:59 Manila connected-GitHub QA follow-up
+
+## Fresh verification and connector boundary
+
+Re-read the four requested files from the default branch. The main-branch PROJECT_STATE/HANDOFF/VERIFICATION_STATUS snapshots identify production main as `d432f9dbaab1804ad3024bf43d8c4c411c95ec98`; DECISIONS preserves the research-only and strategy-separation constraints. Re-read capture and daily-audit workflow source. Capture cron is `7,12,22,27,37,42,52,57 * * * *` UTC (best-effort); daily audit cron is `28 23 * * *` UTC.
+
+The connected GitHub action available in this run fetches workflow runs by a specified commit SHA and event, but does not expose the repository-wide `actions/runs?per_page=100` listing or pagination. For main SHA above, its schedule query returned only three runs: capture #360 / 47891402847, #359 / 47879890807, and #358 / 47867037998, all successful. This is not a current repository-wide latest-100 inventory and cannot establish the January 2 latest capture, latest daily audit, or full current failure count. Public web access to the exact API URL was also unavailable. Do not infer #361/#42 status or claim the repository is current through this cutoff.
+
+## Reverified retained artifacts
+
+Capture #360 is a genuine main/event=schedule success on the main SHA above. The raw candle artifact ID 16091462782 is no longer listed in the retained artifact response (the workflow sets raw-candle retention to 2 days), so its ZIP could not be independently re-downloaded in this run. Three retained archives were downloaded, CRC-tested, JSON-parsed and SHA-256 matched GitHub metadata:
+- Historical-only ID 16092965523, 4,847 B, SHA-256 `224032e9c30b57d7c3a9c54f80f0333ca43514286d31b6bfbc1a4db6e7bdd2df`.
+- Liquidity Lab ID 16091793483, 724 B, SHA-256 `3d64878fd1cffc5dbd8a83958ea59f31cea70ade7449be8863a33bc8f3343056`.
+- Compact forward evidence ID 16091577592, 1,059 B, SHA-256 `b5400b2993b46218c8b83f123e54e6951cb166a946c4fbcdb9d33318e079e12c`.
+
+Historical main documentation records the raw #360 artifact digest and 2,600/1,300/650 closed bars with zero duplicates, gaps and invalid OHLCV, but because the raw ZIP has expired, those raw bytes were not revalidated in this run.
+
+Daily audit #26 / run 47720147425 is confirmed in the schedule-event query for its commit. Actual artifact 16017022981 (`btc-paper-audit-47720147425`, 2,977 B) was downloaded and inspected: ZIP CRC passed; JSON parsed; SHA-256 `18d371c631b3cbcdd7f9fa902444c59a049913e1d00b806c87ee1a222fb0a6dc` matched GitHub metadata. JSON reports 26 read records, 2 duplicate observations; 24h observed unique bars 26/96, 25/48, 23/24 (missing 70/23/1; coverage 27.08%/52.08%/95.83%). Ledger-specific missing bars 67/21/0. Hypothetical candidates/open/closed/resolved 0/0/0/0; trades array empty. Illustrative fee assumption 7 bps per side, not measured. All performanceSufficient flags false; originalViprasolVerified, profitableStrategyVerified, discordEligible and automaticTrading false. Zero trades and incomplete data are not profitability evidence.
+
+## Exact-head CI and safeguards
+
+PR #209 remains open and unmerged on `audit/2026-12-20-capture576-daily39`, head `7b6c3cdd483bbafc7a0d71209c513ba931fa4e4d`. Fresh exact-head pull_request query returned CI #1390 / run 53162715418, completed successfully. This is PR safety CI, not scheduled market-data evidence. Production main and Pages remain untouched.
+
+Classic Macro-Off remains EMA9/21, seven factors with 5/7 threshold, ADR14, ATR14×1.5 and 1R/2R/3R. Macro-On eight-factor and experimental Lab remain separate. Original Pine parity and profitability remain unverified. No source, cron, Pages, settings, paid feeds, secrets, live Discord alerts, wallet orders or automatic trading permissions changed.
+
+Next required lookup: obtain repository-wide Actions endpoint access or a connector action supporting list workflow runs with pagination, then verify current capture and daily-audit schedule executions and artifacts. Until then, current January 2 cadence/failure status is unverified.
+
+---
+
 
 
 # January 1, 2027 — 18:59 Manila scheduled audit refresh
