@@ -6229,4 +6229,4 @@ Re-read main capture and daily-audit workflows and `research/classic_macro_off.p
 
 ## PR verification
 
-PR #209 remains open and unmerged at head `5900cb964a1eeec1d1595f0bf296263a950808b3`. Exact-head research-safety CI [#1378](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/53104088425) passed for that head. This is pull_request CI, not scheduled capture evidence.
+PR #209 remains open and unmerged. CI [#1378](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/53104088425) passed for prior head `5900cb964a1eeec1d1595f0bf296263a950808b3`; a newer PR CI run [#1380 / 53110288427](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/53110288427) was in progress for intermediate head `3e89988bbf84e5a72e49f2544de9e56f1b1091ff` at read-back. Neither result certifies the final documentation head created after those runs. This is pull_request CI, not scheduled capture evidence.
