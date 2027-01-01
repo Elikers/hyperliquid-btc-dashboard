@@ -4786,3 +4786,16 @@ Hypothetical candidates/open/closed/resolved/unresolved = **0/0/0/0/0**; trades 
 Latest-100 contains successful PR safety run #1387 [run 53141994684](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/53141994684), testing exact PR head **7ac66d960eb3736c68b6c0395f0ff6bd8f567d9a**. Its offline-tests job passed syntax check, offline market-data/parity tests, and the check that no live alert workflow exists. This is a pull_request CI success, not a scheduled capture. PR #209 remains open/unmerged; production main and Pages remain unchanged.
 
 No deterministic production source/test defect was identified. No production source, cron, Pages, strategy settings, secrets, Discord permissions, wallet orders or trading permissions changed. No paid feeds, secrets, live Discord alerts or automatic trading were introduced. Original Viprasol parity and profitability remain unverified.
+
+
+# January 1, 2027 — 22:01 Manila handoff
+
+Fresh connected-GitHub audit: production main `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; PR #209 remains open/unmerged at `acbe0538d4c214b1db4be05a32144c60e5fea1f1`. Latest-100 Actions API: 2,207 total runs; 79 pull_request + 21 schedule; 100/100 successes and zero failures in this bounded page only. Main scheduled capture #626 / 53108442270 is still the latest; no #627. Eight recent capture intervals are 248.77–477.85 minutes (median 427.42); all eight exceed 15 and 60 minutes. The 15-minute objective is unmet.
+
+Capture #626's four actual ZIPs were downloaded, CRC-tested and JSON-parsed; all four SHA-256 digests matched GitHub artifact metadata. Raw closed candles: 2,600/1,300/650 (15m/30m/1h), zero duplicate timestamps, gaps or invalid OHLCV. Classic Macro-Off recorded no new EMA9/21 cross; no candidate/risk ladder.
+
+Daily #51 / 53084735934 is a genuine main/schedule success. Its actual 2,531-byte JSON archive passed CRC, parse and SHA-256 verification. It has 4 records, 0 duplicates, ledger missing bars 81/39/18; 24h observations 3/96, 3/48, 3/24; 0 candidates/open/closed/resolved trades; 7 bps per-side illustrative fee assumption; all performance sufficiency/profitability flags false. Daily #52 not present and not yet due at cutoff.
+
+PR CI #1388 / 53148717108 passed on exact head `acbe0538d4c214b1db4be05a32144c60e5fea1f1`; it is pull_request CI, not scheduled data evidence. Historical #44898036259 is push smoke; #44897289838 is first genuine scheduled capture.
+
+Next: investigate multi-hour capture gaps; verify #627 and actual artifacts; verify daily #52 after its 23:28 UTC schedule; continue independent Classic Macro-Off parity. Keep Macro-On and Lab separate. Do not change production source, Pages or strategy settings without evidence. No paid feeds, secrets, live Discord alerts, wallet orders or automatic trading. Pine parity and profitability remain unverified.
