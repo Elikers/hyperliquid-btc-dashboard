@@ -4600,3 +4600,17 @@ Re-read main capture and daily-audit workflows and `research/classic_macro_off.p
 ## PR verification
 
 PR #209 remains open and unmerged. CI [#1378](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/53104088425) passed for prior head `5900cb964a1eeec1d1595f0bf296263a950808b3`; a newer PR CI run [#1380 / 53110288427](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/53110288427) was in progress for intermediate head `3e89988bbf84e5a72e49f2544de9e56f1b1091ff` at read-back. Neither result certifies the final documentation head created after those runs. This is pull_request CI, not scheduled capture evidence.
+
+
+---
+
+# January 1, 2027 — 16:59 Manila handoff
+
+- Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`; PR #209 is open/unmerged at actual head `c279bd90f1c93b59cad4b79622ac82769c6c5b8d`. Exact-head PR safety CI #1382 passed; it is not schedule evidence.
+- Latest genuine capture is #626 / `53108442270`, main/event=schedule, created 15:42:40 Manila. #625→#626 gap **414.33 minutes**; #626 age about **77.3 minutes** at cutoff and #627 absent. 15-minute collection remains unmet.
+- All four actual #626 archives passed ZIP CRC, JSON parse and independent SHA-256 comparison against GitHub artifact metadata. Raw candle counts are 2,600/1,300/650 at 15m/30m/1h; timestamps ordered and unique.
+- Daily #51 / `53084735934` is genuine main/event=schedule. Actual JSON archive passed CRC, parse and SHA-256. Four read records, zero duplicates; ledger unique/missing 4/81, 4/39, 4/18; separate 24h observed/expected 3/96, 3/48, 3/24. Zero candidates/open/closed/resolved trades; 7 bps per-side illustrative fee. All performance and authorization flags false.
+- #44898036259 is a push smoke; #44897289838 is first genuine scheduled capture. Never mix push/pull_request into prospective scheduled evidence.
+- Preserve Classic Macro-Off EMA9/21, 7 factors, 5/7, ADR14, ATR14×1.5, 1R/2R/3R; Macro-On eight-factor and experimental Lab remain separate. Original Pine parity and profitability unverified.
+
+Next: verify #627 and next actual daily audit, investigate multi-hour schedule gaps, and continue parity tests in research scope. No production source, Pages, workflow schedule, credentials or trading permissions changed.
