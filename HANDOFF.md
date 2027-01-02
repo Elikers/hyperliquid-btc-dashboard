@@ -5057,3 +5057,37 @@ Re-inspected main capture/daily-audit workflows and Classic Macro-Off decision/p
 ### Daily schedule-delay interpretation correction — 07:59 Manila
 
 Daily #52 is absent 31m51s after its nominal 23:28 UTC cron, but this alone is not evidence of a missed/failed execution: the preceding genuine scheduled daily runs were also delayed. #50 was created 2026-12-31 03:44:47 UTC, about **4h16m47s** after its nominal 2026-12-30 23:28 UTC slot; #51 was created 2027-01-01 03:51:46 UTC, about **4h23m46s** after its nominal 2026-12-31 23:28 UTC slot. Continue treating #52 as pending/delayed, not failed, unless a failure or a materially longer absence is observed. The workflow's `sourceRunsMayBeDelayed=true` flag is consistent with this caution.
+
+
+# January 2, 2027 — 08:59 Manila connected GitHub audit
+
+Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. At the 08:59:51 Manila cutoff, fetched the exact latest-100 Actions endpoint: GitHub total **2,222**; the returned 100 contain **81 pull_request successes and 19 schedule successes**, with no failures in this bounded page. All scheduled entries are classified by workflow name, event, branch and conclusion. The November 21 [#44898036259](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44898036259) remains a push smoke; [#44897289838](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/44897289838) remains the first genuine scheduled capture.
+
+## Capture cadence and current gap
+
+Latest successful main/event=schedule capture remains [#628 / 53207671831](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/53207671831), created **2027-01-02 06:13:37 Manila** on main. The latest-100 inventory contains #628, #627 and #626, but no #629 by **08:59:51 Manila**. #628 is **166m14s old** at cutoff. #627→#628 was **365m15s**; #626→#627 was **505m42s**. The latest ten captures #619–#628 span nine intervals, all above 15 minutes; the previously calculated median is about **427.4m** and maximum **505.7m**. This is a persistent severe cadence failure relative to the 15-minute goal, but run-creation gaps do not prove the exact number of missed cron slots. No scheduled failure is present in the latest-100 page.
+
+## Capture #628 actual artifact verification
+
+Downloaded all four actual ZIPs again, ran ZIP CRC tests, parsed JSON and independently matched each ZIP SHA-256 against GitHub artifact metadata:
+
+- Raw candles artifact **18428961699**, **151,748 B**, SHA-256 `379cb61066993a6a094599da55cebedda13cc6cf90c94a21a4476130b12d4b8c`.
+- Historical-only artifact **18429046524**, **4,637 B**, SHA-256 `cddf9de7d4c42888b65beb451be149b73c131d520552fd3a2710d2519fb1da42`.
+- Liquidity Lab artifact **18428249138**, **716 B**, SHA-256 `ce64d93e5f88ed60f0f74016ad8a66e81a17a57e60d2e2ad458aa850985a6f8f`.
+- Classic evidence artifact **18427784549**, **894 B**, SHA-256 `4969022794023ea4c0f88677d3218e5af75f36b7a9819db56f54cda718a7353a`.
+
+Raw closed candles: 15m/30m/1h **2,600/1,300/650**. Rechecked timestamps with correct timeframe-specific intervals (900,000/1,800,000/3,600,000 ms): each is ordered, unique, gap-free, and has no invalid OHLCV or negative volume. Cross-timeframe reconstruction reports 1,300 complete 30m groups and 650 complete 1h groups, zero partial groups and zero mismatches. Historical-only data is excluded from forward observations.
+
+Classic Macro-Off #628: bull/bear scores 15m **1/6**, 30m **0/7**, 1h **0/6**; no new EMA9/21 crossover and no hypothetical direction/risk ladder. ADR14 **2,224.2857 USDC**, utilization **99.043%**. Original Pine parity remains unverified.
+
+## Daily paper audit #51 and #52 delay
+
+Latest actual main/event=schedule daily audit remains [#51 / 53084735934](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/53084735934). No #52 appears by **08:59:51 Manila**, about **91m51s after** its nominal 07:28 Manila / 23:28 UTC schedule. This is an overdue/pending execution, not a recorded failure; the latest-100 inventory has no schedule conclusion=failure. The previous #50 and #51 executions were themselves created roughly 4h17m and 4h24m after their respective nominal daily cron times, so retain the workflow's delayed-run caution.
+
+Downloaded the actual `btc-paper-audit-53084735934` ZIP (artifact **18380000308**, **2,531 B**). ZIP CRC and JSON parsing passed; SHA-256 **`343d972d27be05c8fd1caee7ee1a9cbedd06deee58fe067c2d1c567d60f25edb`** matched GitHub artifact metadata. JSON: **4 read records**, **0 duplicate observations**; ledger unique bars 15m/30m/1h **4/4/4**, ledger missing **81/39/18**. Separate 24h coverage **3/96, 3/48, 3/24**, missing **93/45/21**, coverage **3.125%/6.25%/12.5%**. Hypothetical candidates/open/closed/resolved/unresolved **0/0/0/0/0**, empty trades array. Illustrative fee assumption **7 bps per side**, not measured execution cost. All performance-sufficiency, original-parity, profitability, Discord and automatic-trading flags false. Its schedule audit reports four successful captures, zero completed failures and zero incomplete runs in its own 24-hour window, with exact missed cron slots unverified. Sparse sample and zero trades are not profitability evidence.
+
+## CI and source boundaries
+
+Research safety CI [#1401 / 53220029814](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/53220029814) passed on exact PR head `f19283067ff29cf9e5f3ebc06c9471b07c563c14`. This is pull_request CI, not scheduled market-data evidence. PR #209 remains open/unmerged; production main is unchanged.
+
+Re-read main capture/daily workflows and `research/classic_macro_off.py` / `research/classic_decision.py`. Classic Macro-Off remains EMA9/21, seven factors, 5/7 threshold, ADR14, ATR14×1.5, 1R/2R/3R; Macro-On eight-factor/NQ1! provenance and experimental Lab remain separate. Capture cron remains best-effort. No deterministic source/test defect was established, so no production code, cron, Pages chart, strategy settings, secrets or permissions changed. No paid feeds, live Discord alerts, wallet orders or automatic trading. Original Pine parity and profitability remain unverified.
