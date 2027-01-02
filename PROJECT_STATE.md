@@ -5232,7 +5232,7 @@ Production main remains `759bf4d563b9e8b079cff65b416ad4d3a75213e1`. At the 08:59
 
 ## Capture cadence and current gap
 
-Latest successful main/event=schedule capture remains [#628 / 53207671831](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/53207671831), created **2027-01-02 06:13:37 Manila** on main. The latest-100 inventory contains #628, #627 and #626, but no #629 by **08:59:51 Manila**. #628 is **166m14s old** at cutoff. #627→#628 was **365m15s**; #626→#627 was **505m42s**. The latest ten captures #619–#628 span nine intervals, all above 15 minutes; the previously calculated median is about **427.4m** and maximum **505.7m**. This is a persistent severe cadence failure relative to the 15-minute goal, but run-creation gaps do not prove the exact number of missed cron slots. No scheduled failure is present in the latest-100 page.
+Latest successful main/event=schedule capture remains [#628 / 53207671831](https://github.com/Elikers/hyperliquid-btc-dashboard/actions/runs/53207671831), created **2027-01-02 06:13:37 Manila** on main. The latest-100 inventory contains #628, #627 and #626, but no #629 by **08:59:51 Manila**. #628 is **166m14s old** at cutoff. #627→#628 was **365m15s**; #626→#627 was **505m42s**. The latest ten captures #619–#628 span nine intervals, all above 15 minutes; the previously calculated median is **414.33m** and maximum **505.7m**. This is a persistent severe cadence failure relative to the 15-minute goal, but run-creation gaps do not prove the exact number of missed cron slots. No scheduled failure is present in the latest-100 page.
 
 ## Capture #628 actual artifact verification
 
